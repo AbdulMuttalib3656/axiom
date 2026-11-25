@@ -1,0 +1,23 @@
+# AXIOM — Limitations
+
+* A run with no divergence is evidence about the sampled cases, not a proof of agreement.
+* The oracle is a reading of `IR_SPEC.md`, not a formally verified artifact. The built-in implementations and the oracle share one author; correlated misreadings of the specification are possible. The 88 conformance vectors, exhaustive small-domain agreement and a different execution substrate (SQL) reduce but do not remove this risk.
+* The conformance vectors were written by hand from the specification and cross-checked with a throwaway evaluator that is deliberately not included. They pin boundary decisions; they are not a proof.
+* Seeded faults are authored by the tool's author. T1 faults are expected to be easy for boundary generation, so strategy claims are limited to T2/T3 faults and to the three benchmark policies.
+* H2 (auditability) is not measured; only witness size is.
+* Exhaustive agreement holds only on declared small domains.
+* The IR is small by design (no floats, string operations, nested structures or delegation chains). Real systems using richer features cannot be fully expressed; adapters declare unsupported operations and are skipped for such policies.
+* External adapters are exercised through the contract only; AXIOM cannot see their internals, and an adapter that translates the IR incorrectly is indistinguishable from an adapter with a real authorization bug.
+* No user authentication; loopback bind by default. Not designed for hosted or multi-user use.
+* `ERROR` outcomes are excluded from detection metrics and may hide adapter bugs that surface as errors; they are always reported separately.
+* The prior-art list is a verified selection, not a systematic survey.
+
+## Implementation limitations (recorded at build time)
+* The policy editor is a JSON editor with live validation and a read-only readable view of the rules; there is no form-based rule builder.
+* The UI was verified by integration tests against the real backend in a simulated DOM and by a production build. It was not inspected in a real browser during the build, so visual polish and responsive layout are unverified.
+* Metamorphic relation MR7 permutes rule order only (conditions within a rule are not permuted). Metamorphic-violation findings are recorded but cannot be minimized; minimization applies to semantic divergences on non-metamorphic cases.
+* The generators and the seeded faults were developed by the same author. During development the boundary generator was tuned using a probe of fault first-detection ordinals (seed 1, 3,000 cases) **before** the manifest was frozen; benchmark results for the boundary strategy are therefore likely optimistic relative to unseen faults.
+* The benchmark ran on a single-CPU machine; timing figures are specific to it. Boundary-coverage and policy-feature-coverage metrics are not implemented and show as not measured. Ablation A4 (Groq scenarios) was not executed.
+* Faults are policy mutations or input misreadings applied to the reference engines (`backend/axiom/faults/`), not independently written implementations.
+* The Groq code paths were not exercised against the live service during the build (no key); they are covered only by the not-configured behavior and input validation.
+* Docker and hosted deployment were not tested.
