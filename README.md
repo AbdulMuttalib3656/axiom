@@ -3,19 +3,23 @@
 **Differential testing for authorization policies.** AXIOM finds the cases where an authorization implementation (Open Policy Agent, a gateway rule, your own service code) decides ALLOW/DENY differently from the written policy, and shrinks each one to a small, reproducible witness.
 
 [![ci](https://github.com/AbdulMuttalib3656/axiom/actions/workflows/ci.yml/badge.svg)](https://github.com/AbdulMuttalib3656/axiom/actions/workflows/ci.yml)
-![python](https://img.shields.io/badge/python-3.11%2B-3776ab) ![react](https://img.shields.io/badge/react-18-61dafb) ![opa](https://img.shields.io/badge/Open%20Policy%20Agent-1.22-7d9199) ![tests](https://img.shields.io/badge/tests-239%20passing-2ea44f)
+![python](https://img.shields.io/badge/python-3.11%2B-3776ab) ![react](https://img.shields.io/badge/react-18-61dafb) ![opa](https://img.shields.io/badge/Open%20Policy%20Agent-1.22-7d9199) ![tests](https://img.shields.io/badge/tests-242%20passing-2ea44f)
 
 Authorization rules are written once and implemented several times. Bugs hide at the boundaries: `<=` versus `<`, an approval accepted at its exact expiry second, a rolling window that includes the edge event, two identical events counted once. Example-based tests rarely probe these systematically. AXIOM generates boundary-directed cases from the policy itself, runs every implementation against an independent reference oracle, and reports each disagreement with its direction (*over-permissive* or *over-restrictive*).
 
 ## Demo
 
-[![AXIOM demo: real Open Policy Agent versus a naive Rego translation](docs/media/results-cases.png)](docs/media/axiom-demo.mp4)
+[![AXIOM run summary: real Open Policy Agent agrees with the policy, a hand-written Rego version allows 26 requests it should deny](docs/media/run.png)](docs/media/axiom-demo.mp4)
 
-**[Watch the 2-minute demo (MP4)](docs/media/axiom-demo.mp4).** A production-deploy policy is run against the oracle, AXIOM's reference VM, a real OPA server, and the same policy hand-written in Rego with three common mistakes. Over 1,500 boundary cases, OPA agrees with the oracle on every case. The naive Rego **allows 26 deploys the policy forbids**, and each one is minimized into a witness that reproduces 3 of 3 times.
+**[Watch the demo (MP4, 1 min 43 s)](docs/media/axiom-demo.mp4).** A production-deploy policy is run against the oracle, AXIOM's reference VM, a real OPA server, and the same policy hand-written in Rego with three common mistakes. Over 1,500 boundary cases, OPA agrees with the oracle on every case. The naive Rego **allows 26 deploys the policy forbids**, and each one is minimized into a witness that reproduces 3 of 3 times.
 
-| Policy workspace | Witness explorer | Agreement matrix |
+**New here?** Open the app and press **Run the sample check** on the start page. It runs a funds-transfer policy against two correct implementations and one buggy copy in a few seconds, then walks you from the summary to the smallest failing input.
+
+| Start page | Witness explorer | Agreement matrix |
 |---|---|---|
-| ![policy](docs/media/policy.png) | ![witness](docs/media/witness.png) | ![comparison](docs/media/comparison.png) |
+| ![start page](docs/media/overview.png) | ![witness](docs/media/witness.png) | ![comparison](docs/media/comparison.png) |
+| **Policy workspace** | **Every case, filtered to disagreements** | **On a phone** |
+| ![policy](docs/media/policy.png) | ![results](docs/media/results-cases.png) | ![mobile](docs/media/overview-mobile.png) |
 
 ## Results
 
@@ -45,7 +49,7 @@ All figures come from stored runs: the frozen benchmark (`benchmarks/results/REP
 | Real OPA vs oracle | **0 disagreements in ~28,500 cases** (5 policies; random, boundary and metamorphic strategies) |
 | Hand-written Rego with common mistakes | caught in **3 of 3** bug classes, all over-permissive (table below) |
 | External adapter call latency | ~2,800 ms → **~3 ms** after reusing the HTTP client (Windows) |
-| Test suite | **239 tests** (190 backend, 49 frontend), CI on Linux and Windows |
+| Test suite | **242 tests** (190 backend, 52 frontend), CI on Linux and Windows |
 
 Naive Rego translation (`opa_adapter.py --translation naive`, boundary strategy, seed 7, 1,000 cases):
 
@@ -157,7 +161,7 @@ Implement three JSON messages (`manifest`, optional `load`, `evaluate`) over HTT
 ```bash
 python scripts/setup.py --dev
 cd backend && ../.venv/bin/python -m pytest          # 190 tests; the live OPA tests run when opa is installed
-cd ../frontend && npm ci && npm test                 # 49 tests against the real backend (no mocks)
+cd ../frontend && npm ci && npm test                 # 52 tests against the real backend (no mocks)
 python scripts/demo_tour.py --reset                  # optional: real-browser tour (needs Playwright + Chromium)
 ```
 

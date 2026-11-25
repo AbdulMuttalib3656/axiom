@@ -96,10 +96,11 @@ def run(t: Tour, base: str, cases: int, policy_id: str, seed: int):
     t.say("3. Run a differential experiment: generated boundary cases, every decision compared with an independent oracle", 3.0)
     p.get_by_label("Name").fill(f"{policy_id}: OPA vs naive Rego")
     for n in ("ref_vm", "opa", "opa-naive"):
-        p.locator("label.item").filter(has=p.locator("span.grow", has_text=re.compile(f"^{re.escape(n)}$"))).locator("input").check(); t.wait(0.3)
+        p.locator("label.item").filter(has=p.locator("span.grow", has_text=re.compile(f"^{re.escape(n)}( ·|$)"))).locator("input").check(); t.wait(0.3)
     p.get_by_label("Strategy").select_option("boundary"); p.get_by_label("Seed", exact=True).fill(str(seed))
     p.get_by_label("Number of cases").fill(str(cases))
-    p.get_by_label("Minimize witnesses").check(); p.get_by_label("Per-call timeout (ms)").fill("5000")
+    p.get_by_label("Minimize witnesses").check()
+    p.get_by_text("Advanced settings", exact=True).click(); p.get_by_label("Per-call timeout (ms)").fill("5000")
     t.say(f"{cases:,} boundary-directed cases, witness minimization on", 2.0)
     p.get_by_role("button", name="Create and run").click()
     expect(p.get_by_role("progressbar")).to_be_visible(timeout=15000)
