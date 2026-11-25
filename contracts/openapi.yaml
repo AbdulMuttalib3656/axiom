@@ -1,0 +1,5290 @@
+openapi: 3.1.0
+info:
+  title: AXIOM API
+  version: 1.0.0
+  description: Local-first authorization differential testing. Loopback bind, no user authentication in v1; Host/Origin validated. See docs/09_API_CONTRACT.md.
+servers:
+- url: http://127.0.0.1:8000/api/v1
+tags:
+- name: System
+- name: Policies
+- name: Policy versions
+- name: Optional provider
+- name: Adapters
+- name: Experiments
+- name: Results
+- name: Findings
+- name: Witnesses
+- name: Benchmarks
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      tags:
+      - System
+      summary: Process, database and worker status.
+      description: 'Process, database and worker status.
+
+
+        Validation: Path ids must be UUIDs.
+
+
+        Side effects: None (read-only).
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+              example:
+                status: ok
+                version: 1.0.0
+                db:
+                  ok: false
+                  schema_version: 0
+                uptime_s: 0
+                worker:
+                  state: idle
+                  active_experiment_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+  /config:
+    get:
+      operationId: getConfig
+      tags:
+      - System
+      summary: Non-secret runtime configuration and limits.
+      description: 'Non-secret runtime configuration and limits.
+
+
+        Validation: Path ids must be UUIDs.
+
+
+        Side effects: None (read-only).
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Config'
+              example:
+                version: 1.0.0
+                schema_version: 0
+                ir_version: ir_version
+                adapter_protocol_version: adapter_protocol_version
+                python_version: python_version
+                platform: platform
+                db_file: db_file
+                bind: bind
+                limits:
+                  max_cases: 0
+                  default_cases: 0
+                  max_wall_seconds: 0
+                  max_adapters: 0
+                  max_history_events: 0
+                  max_approvals: 0
+                  max_request_bytes: 0
+                  adapter_timeout_ms_default: 0
+                  adapter_timeout_ms_max: 0
+                  minimizer_max_evals: 0
+                  minimizer_max_seconds: 0
+                  page_size_max: 0
+                adapter_allowed_hosts:
+                - adapter_allowed_hosts
+  /providers/status:
+    get:
+      operationId: getProviderStatus
+      tags:
+      - System
+      summary: Whether the optional Groq provider is configured. Never returns the key.
+      description: 'Whether the optional Groq provider is configured. Never returns the key.
+
+
+        Validation: Path ids must be UUIDs.
+
+
+        Side effects: None (read-only).
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProviderStatus'
+              example:
+                groq:
+                  configured: false
+                  model: (configured model id)
+  /overview:
+    get:
+      operationId: getOverview
+      tags:
+      - System
+      summary: Counts, recent experiments, recent findings, adapter status and system health in one call.
+      description: 'Counts, recent experiments, recent findings, adapter status and system health in one call.
+
+
+        Validation: Path ids must be UUIDs.
+
+
+        Side effects: None (read-only).
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Overview'
+              example:
+                counts:
+                  policies: 0
+                  policy_versions: 0
+                  adapters: 0
+                  experiments:
+                    queued: 0
+                    running: 0
+                    completed: 0
+                    failed: 0
+                    cancelled: 0
+                  findings:
+                    semantic_divergence: 0
+                    metamorphic_violation: 0
+                    adapter_error: 0
+                    oracle_inconsistency: 0
+                  witnesses: 0
+                recent_experiments:
+                - id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  name: transfer-v1
+                  policy_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  policy_name: policy_name
+                  policy_version: 0
+                  status: queued
+                  strategy: random
+                  seed: 42
+                  case_budget: 1
+                  counts:
+                    cases: 0
+                    divergences: 0
+                    adapter_errors: 0
+                    metamorphic_violations: 0
+                    witnesses: 0
+                  created_at: '2026-10-01T12:00:00Z'
+                  completed_at: '2026-10-01T12:00:00Z'
+                recent_findings:
+                - id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  experiment_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  experiment_name: experiment_name
+                  case_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  ordinal: 0
+                  adapter_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  adapter_name: adapter_name
+                  class: semantic_divergence
+                  direction: over_permissive
+                  mr_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  oracle_outcome: ALLOW
+                  adapter_outcome: ALLOW
+                  reproducibility: reproduced
+                  has_witness: false
+                  created_at: '2026-10-01T12:00:00Z'
+                adapters:
+                - id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  name: transfer-v1
+                  kind: builtin
+                  category: reference
+                  enabled: false
+                  health: unknown
+                  last_check_at: '2026-10-01T12:00:00Z'
+                system:
+                  status: ok
+                  version: 1.0.0
+                  db:
+                    ok: false
+                    schema_version: 0
+                  uptime_s: 0
+                  worker:
+                    state: idle
+                    active_experiment_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+  /policies:
+    get:
+      operationId: listPolicies
+      tags:
+      - Policies
+      summary: List policies.
+      description: 'List policies.
+
+
+        Validation: limit 1-500; sort field must be allowed.
+
+
+        Side effects: None (read-only).
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: q
+        in: query
+        required: false
+        description: Case-insensitive substring match on name.
+        schema:
+          type: string
+      - name: sort
+        in: query
+        required: false
+        description: 'field:asc|desc. Allowed fields: name, created_at, updated_at.'
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        description: Page size, 1-500, default 50.
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 500
+          default: 50
+      - name: cursor
+        in: query
+        required: false
+        description: Opaque cursor from next_cursor.
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PolicyPage'
+              example:
+                items:
+                - id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  name: transfer-v1
+                  description: Agent funds transfer
+                  created_at: '2026-10-01T12:00:00Z'
+                  updated_at: '2026-10-01T12:00:00Z'
+                  latest_version: 0
+                  version_count: 0
+                  experiment_count: 0
+                next_cursor: next_cursor
+        '400':
+          description: bad_request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: &id001
+                error:
+                  code: validation_error
+                  message: Policy failed validation.
+                  details:
+                  - path: rules[0].conditions[2]
+                    issue: const 'daily_limit' is not defined
+    post:
+      operationId: createPolicy
+      tags:
+      - Policies
+      summary: Create a policy container (no versions yet).
+      description: 'Create a policy container (no versions yet).
+
+
+        Validation: name 1-128 chars, unique (case-insensitive).
+
+
+        Side effects: Inserts policies row.
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters: []
+      responses:
+        '201':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Policy'
+              example:
+                id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                name: transfer-v1
+                description: Agent funds transfer
+                created_at: '2026-10-01T12:00:00Z'
+                updated_at: '2026-10-01T12:00:00Z'
+                latest_version: 0
+                version_count: 0
+                experiment_count: 0
+        '422':
+          description: validation_error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '409':
+          description: conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '415':
+          description: unsupported_media_type
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PolicyCreate'
+            example:
+              name: transfer-v1
+              description: Agent funds transfer limits
+  /policies/{policy_id}:
+    get:
+      operationId: getPolicy
+      tags:
+      - Policies
+      summary: Get one policy.
+      description: 'Get one policy.
+
+
+        Validation: Path ids must be UUIDs.
+
+
+        Side effects: None (read-only).
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: policy_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Policy'
+              example:
+                id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                name: transfer-v1
+                description: Agent funds transfer
+                created_at: '2026-10-01T12:00:00Z'
+                updated_at: '2026-10-01T12:00:00Z'
+                latest_version: 0
+                version_count: 0
+                experiment_count: 0
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+    patch:
+      operationId: updatePolicy
+      tags:
+      - Policies
+      summary: Rename or re-describe a policy. The IR is changed only by creating a version.
+      description: 'Rename or re-describe a policy. The IR is changed only by creating a version.
+
+
+        Validation: At least one field; name unique.
+
+
+        Side effects: Updates policies row.
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: policy_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Policy'
+              example:
+                id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                name: transfer-v1
+                description: Agent funds transfer
+                created_at: '2026-10-01T12:00:00Z'
+                updated_at: '2026-10-01T12:00:00Z'
+                latest_version: 0
+                version_count: 0
+                experiment_count: 0
+        '422':
+          description: validation_error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '409':
+          description: conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PolicyUpdate'
+            example:
+              name: transfer-v1
+              description: Agent funds transfer
+    delete:
+      operationId: deletePolicy
+      tags:
+      - Policies
+      summary: Delete a policy and its versions if no experiment references them.
+      description: 'Delete a policy and its versions if no experiment references them.
+
+
+        Validation: 409 conflict if any experiment references a version.
+
+
+        Side effects: Deletes policies and policy_versions rows.
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: policy_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '204':
+          description: No content.
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '409':
+          description: conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+  /policies/{policy_id}/versions:
+    get:
+      operationId: listPolicyVersions
+      tags:
+      - Policy versions
+      summary: List versions, newest first.
+      description: 'List versions, newest first.
+
+
+        Validation: Path ids must be UUIDs.
+
+
+        Side effects: None (read-only).
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: policy_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: sort
+        in: query
+        required: false
+        description: 'field:asc|desc. Allowed fields: version, created_at.'
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        description: Page size, 1-500, default 50.
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 500
+          default: 50
+      - name: cursor
+        in: query
+        required: false
+        description: Opaque cursor from next_cursor.
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PolicyVersionPage'
+              example:
+                items:
+                - id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  policy_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  version: 0
+                  checksum: 9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c
+                  ir_version: ir_version
+                  rule_count: 0
+                  ops_used:
+                  - ops_used
+                  note: note
+                  created_at: '2026-10-01T12:00:00Z'
+                next_cursor: next_cursor
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+    post:
+      operationId: createPolicyVersion
+      tags:
+      - Policy versions
+      summary: Validate, canonicalize and store a new immutable version. Returns the existing version (200) when the checksum already exists.
+      description: 'Validate, canonicalize and store a new immutable version. Returns the existing version (200) when the checksum already exists.
+
+
+        Validation: IR must pass docs/IR_SPEC.md section 8 and the schema; limits from docs/RUNTIME_AND_LIMITS.md.
+
+
+        Side effects: Inserts policy_versions row (idempotent on checksum).
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: policy_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: An existing version with the same checksum is returned unchanged.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PolicyVersion'
+              example:
+                id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                policy_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                version: 0
+                checksum: 9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c
+                ir_version: ir_version
+                rule_count: 0
+                ops_used:
+                - ops_used
+                note: note
+                created_at: '2026-10-01T12:00:00Z'
+                ir: {}
+                canonical_json: canonical_json
+        '201':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PolicyVersion'
+              example:
+                id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                policy_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                version: 0
+                checksum: 9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c
+                ir_version: ir_version
+                rule_count: 0
+                ops_used:
+                - ops_used
+                note: note
+                created_at: '2026-10-01T12:00:00Z'
+                ir: {}
+                canonical_json: canonical_json
+        '422':
+          description: validation_error, limit_exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '415':
+          description: unsupported_media_type
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PolicyVersionCreate'
+            example:
+              ir: {}
+              note: note
+  /policy-versions/{version_id}:
+    get:
+      operationId: getPolicyVersion
+      tags:
+      - Policy versions
+      summary: Full IR, canonical JSON and checksum of one version.
+      description: 'Full IR, canonical JSON and checksum of one version.
+
+
+        Validation: Path ids must be UUIDs.
+
+
+        Side effects: None (read-only).
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: version_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PolicyVersion'
+              example:
+                id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                policy_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                version: 0
+                checksum: 9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c
+                ir_version: ir_version
+                rule_count: 0
+                ops_used:
+                - ops_used
+                note: note
+                created_at: '2026-10-01T12:00:00Z'
+                ir: {}
+                canonical_json: canonical_json
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+  /policies/validate:
+    post:
+      operationId: validatePolicy
+      tags:
+      - Policy versions
+      summary: Validate an IR document without storing it.
+      description: 'Validate an IR document without storing it.
+
+
+        Validation: Body size limit applies; invalid IR is a 200 response with valid=false, not an error.
+
+
+        Side effects: None (read-only).
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationResult'
+              example:
+                valid: false
+                errors:
+                - path: path
+                  code: code
+                  message: Human-readable message
+                  severity: error
+                warnings:
+                - path: path
+                  code: code
+                  message: Human-readable message
+                  severity: error
+                checksum: 9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c
+                ops_used:
+                - ops_used
+                node_count: 0
+        '415':
+          description: unsupported_media_type
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '422':
+          description: limit_exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ValidateRequest'
+            example:
+              ir: {}
+  /policy-versions/{version_id}/evaluate:
+    post:
+      operationId: evaluateCase
+      tags:
+      - Policy versions
+      summary: Evaluate one state/action with the oracle and the selected adapters. Nothing is persisted.
+      description: 'Evaluate one state/action with the oracle and the selected adapters. Nothing is persisted.
+
+
+        Validation: state/action validated against the policy schema (docs/IR_SPEC.md section 8); at most 5 adapters, each enabled and compatible.
+
+
+        Side effects: Calls selected adapters (side effects as declared by each adapter); no database writes.
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: version_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EvaluateResult'
+              example:
+                oracle:
+                  outcome: ALLOW
+                  trace:
+                    decision: ALLOW
+                    applicable_rules:
+                    - rule_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                      effect: permit
+                    conditions:
+                    - rule_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                      index: 0
+                      value: false
+                  duration_us: 0
+                adapters:
+                - adapter_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  adapter_name: adapter_name
+                  outcome: ALLOW
+                  error_kind: UNSUPPORTED_FEATURE
+                  error_message: error_message
+                  duration_us: 0
+                  diverges: false
+                  metadata: {}
+        '422':
+          description: validation_error, limit_exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '502':
+          description: adapter_unreachable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '403':
+          description: adapter_not_allowed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EvaluateRequest'
+            example:
+              state:
+                now: 1000000
+                facts:
+                  recipient_verified: true
+                  account_frozen: false
+                history: []
+                approvals: []
+              action:
+                type: transfer
+                subject: alice
+                resource: acct-1
+                params:
+                  amount: 500
+              adapter_ids:
+              - 0a5d1c34-77b2-4a7f-8d8e-3c1f4f6b9a10
+  /ai/policy-draft:
+    post:
+      operationId: draftPolicy
+      tags:
+      - Optional provider
+      summary: Optional (Groq). Turn a description into a candidate IR; always re-validated and labelled unverified.
+      description: 'Optional (Groq). Turn a description into a candidate IR; always re-validated and labelled unverified.
+
+
+        Validation: description 10-4000 chars. Fails with 503 provider_not_configured when no key is set.
+
+
+        Side effects: Outbound call to Groq with the description text. No database writes.
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PolicyDraft'
+              example:
+                candidate_ir: {}
+                validation:
+                  valid: false
+                  errors:
+                  - path: path
+                    code: code
+                    message: Human-readable message
+                    severity: error
+                  warnings:
+                  - path: path
+                    code: code
+                    message: Human-readable message
+                    severity: error
+                  checksum: 9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c
+                  ops_used:
+                  - ops_used
+                  node_count: 0
+                model: (configured model id)
+                notice: notice
+        '503':
+          description: provider_not_configured
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '502':
+          description: provider_error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '422':
+          description: validation_error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PolicyDraftRequest'
+            example:
+              description: Agent funds transfer
+  /ai/scenario-candidates:
+    post:
+      operationId: suggestScenarios
+      tags:
+      - Optional provider
+      summary: Optional (Groq). Candidate scenarios for a policy version, each validated structurally. The oracle, not the model, judges them
+        later.
+      description: 'Optional (Groq). Candidate scenarios for a policy version, each validated structurally. The oracle, not the model, judges
+        them later.
+
+
+        Validation: count 1-20.
+
+
+        Side effects: Outbound call to Groq with the policy IR. No database writes.
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScenarioCandidates'
+              example:
+                candidates:
+                - state: {}
+                  action: {}
+                  valid: false
+                  issues:
+                  - path: path
+                    code: code
+                    message: Human-readable message
+                    severity: error
+                model: (configured model id)
+        '503':
+          description: provider_not_configured
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '502':
+          description: provider_error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScenarioCandidatesRequest'
+            example:
+              policy_version_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+              count: 1
+              focus: focus
+  /ai/explain-finding:
+    post:
+      operationId: explainFinding
+      tags:
+      - Optional provider
+      summary: Optional (Groq). Plain-language explanation of a finding, grounded on the stored oracle trace and the two outcomes.
+      description: 'Optional (Groq). Plain-language explanation of a finding, grounded on the stored oracle trace and the two outcomes.
+
+
+        Validation: finding must exist.
+
+
+        Side effects: Outbound call to Groq with the case and trace. No database writes.
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Explanation'
+              example:
+                text: Divergence explained from the oracle trace.
+                model: (configured model id)
+                grounded_on: grounded_on
+        '503':
+          description: provider_not_configured
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '502':
+          description: provider_error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExplainRequest'
+            example:
+              finding_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+  /adapters:
+    get:
+      operationId: listAdapters
+      tags:
+      - Adapters
+      summary: List registered adapters (built-in and external).
+      description: 'List registered adapters (built-in and external).
+
+
+        Validation: Path ids must be UUIDs.
+
+
+        Side effects: None (read-only).
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: kind
+        in: query
+        required: false
+        description: builtin | process | http
+        schema:
+          type: string
+      - name: category
+        in: query
+        required: false
+        description: reference | seeded_fault | equivalent_variant | external
+        schema:
+          type: string
+      - name: enabled
+        in: query
+        required: false
+        description: Filter on enabled.
+        schema:
+          type: boolean
+      - name: sort
+        in: query
+        required: false
+        description: 'field:asc|desc. Allowed fields: name, created_at, health.'
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        description: Page size, 1-500, default 50.
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 500
+          default: 50
+      - name: cursor
+        in: query
+        required: false
+        description: Opaque cursor from next_cursor.
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdapterPage'
+              example:
+                items:
+                - id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  name: transfer-v1
+                  version: 1.0.0
+                  kind: builtin
+                  category: reference
+                  enabled: false
+                  health: unknown
+                  last_check_at: '2026-10-01T12:00:00Z'
+                  description: Agent funds transfer
+                  capabilities:
+                    ir_versions:
+                    - ir_versions
+                    unsupported_ops:
+                    - unsupported_ops
+                    deterministic: false
+                    side_effects: none
+                    policy_binding: per_request
+                  config:
+                    endpoint: endpoint
+                    command:
+                    - command
+                    working_dir: working_dir
+                    auth_env_var: auth_env_var
+                    timeout_ms: 100
+                  created_at: '2026-10-01T12:00:00Z'
+                next_cursor: next_cursor
+        '400':
+          description: bad_request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+    post:
+      operationId: registerAdapter
+      tags:
+      - Adapters
+      summary: Register an external adapter. Validates the allowlist and fetches the manifest.
+      description: 'Register an external adapter. Validates the allowlist and fetches the manifest.
+
+
+        Validation: http: host must be in the allowlist and resolve to a permitted address. process: argv array, no shell. auth_env_var is a variable
+        NAME. See docs/ADAPTER_PROTOCOL.md.
+
+
+        Side effects: Network call to the adapter (manifest); inserts adapters row.
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters: []
+      responses:
+        '201':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Adapter'
+              example:
+                id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                name: transfer-v1
+                version: 1.0.0
+                kind: builtin
+                category: reference
+                enabled: false
+                health: unknown
+                last_check_at: '2026-10-01T12:00:00Z'
+                description: Agent funds transfer
+                capabilities:
+                  ir_versions:
+                  - ir_versions
+                  unsupported_ops:
+                  - unsupported_ops
+                  deterministic: false
+                  side_effects: none
+                  policy_binding: per_request
+                config:
+                  endpoint: endpoint
+                  command:
+                  - command
+                  working_dir: working_dir
+                  auth_env_var: auth_env_var
+                  timeout_ms: 100
+                created_at: '2026-10-01T12:00:00Z'
+        '422':
+          description: validation_error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '403':
+          description: adapter_not_allowed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '502':
+          description: adapter_unreachable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '409':
+          description: conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdapterRegister'
+            example:
+              name: payments-authz-staging
+              kind: http
+              description: Staging authorization service
+              config:
+                endpoint: http://127.0.0.1:9100
+                auth_env_var: PAYMENTS_AUTHZ_TOKEN
+                timeout_ms: 2000
+              acknowledge_external_side_effects: false
+  /adapters/{adapter_id}:
+    get:
+      operationId: getAdapter
+      tags:
+      - Adapters
+      summary: Adapter metadata, manifest capabilities and last check.
+      description: 'Adapter metadata, manifest capabilities and last check.
+
+
+        Validation: Path ids must be UUIDs.
+
+
+        Side effects: None (read-only).
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: adapter_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Adapter'
+              example:
+                id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                name: transfer-v1
+                version: 1.0.0
+                kind: builtin
+                category: reference
+                enabled: false
+                health: unknown
+                last_check_at: '2026-10-01T12:00:00Z'
+                description: Agent funds transfer
+                capabilities:
+                  ir_versions:
+                  - ir_versions
+                  unsupported_ops:
+                  - unsupported_ops
+                  deterministic: false
+                  side_effects: none
+                  policy_binding: per_request
+                config:
+                  endpoint: endpoint
+                  command:
+                  - command
+                  working_dir: working_dir
+                  auth_env_var: auth_env_var
+                  timeout_ms: 100
+                created_at: '2026-10-01T12:00:00Z'
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+    patch:
+      operationId: updateAdapter
+      tags:
+      - Adapters
+      summary: Enable or disable an adapter.
+      description: 'Enable or disable an adapter.
+
+
+        Validation: Path ids must be UUIDs.
+
+
+        Side effects: Updates adapters.enabled.
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: adapter_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Adapter'
+              example:
+                id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                name: transfer-v1
+                version: 1.0.0
+                kind: builtin
+                category: reference
+                enabled: false
+                health: unknown
+                last_check_at: '2026-10-01T12:00:00Z'
+                description: Agent funds transfer
+                capabilities:
+                  ir_versions:
+                  - ir_versions
+                  unsupported_ops:
+                  - unsupported_ops
+                  deterministic: false
+                  side_effects: none
+                  policy_binding: per_request
+                config:
+                  endpoint: endpoint
+                  command:
+                  - command
+                  working_dir: working_dir
+                  auth_env_var: auth_env_var
+                  timeout_ms: 100
+                created_at: '2026-10-01T12:00:00Z'
+        '422':
+          description: validation_error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdapterUpdate'
+            example:
+              enabled: false
+    delete:
+      operationId: deleteAdapter
+      tags:
+      - Adapters
+      summary: Remove an external adapter that no experiment references. Built-in adapters cannot be removed.
+      description: 'Remove an external adapter that no experiment references. Built-in adapters cannot be removed.
+
+
+        Validation: 409 conflict for builtin adapters or when referenced by experiments.
+
+
+        Side effects: Deletes adapters row.
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: adapter_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '204':
+          description: No content.
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '409':
+          description: conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+  /adapters/{adapter_id}/check:
+    post:
+      operationId: checkAdapter
+      tags:
+      - Adapters
+      summary: Connectivity, manifest and conformance-vector smoke test.
+      description: 'Connectivity, manifest and conformance-vector smoke test.
+
+
+        Validation: Path ids must be UUIDs.
+
+
+        Side effects: Calls the adapter (manifest + up to 88 conformance vectors); updates adapters.health and last_check fields.
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: adapter_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdapterCheckResult'
+              example:
+                adapter_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                checked_at: '2026-10-01T12:00:00Z'
+                reachable: false
+                manifest_valid: false
+                manifest: {}
+                conformance:
+                  total: 0
+                  passed: 0
+                  failures:
+                  - vector_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                    expected: expected
+                    got: got
+                duration_ms: 0
+                health: unknown
+                error: error
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '502':
+          description: adapter_unreachable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+  /experiments:
+    get:
+      operationId: listExperiments
+      tags:
+      - Experiments
+      summary: List experiments.
+      description: 'List experiments.
+
+
+        Validation: Path ids must be UUIDs.
+
+
+        Side effects: None (read-only).
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: status
+        in: query
+        required: false
+        description: queued | running | completed | failed | cancelled
+        schema:
+          type: string
+      - name: policy_id
+        in: query
+        required: false
+        description: Filter by policy.
+        schema:
+          type: string
+      - name: sort
+        in: query
+        required: false
+        description: 'field:asc|desc. Allowed fields: created_at, name, status.'
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        description: Page size, 1-500, default 50.
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 500
+          default: 50
+      - name: cursor
+        in: query
+        required: false
+        description: Opaque cursor from next_cursor.
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExperimentPage'
+              example:
+                items:
+                - id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  name: transfer-v1
+                  policy_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  policy_name: policy_name
+                  policy_version: 0
+                  status: queued
+                  strategy: random
+                  seed: 42
+                  case_budget: 1
+                  counts:
+                    cases: 0
+                    divergences: 0
+                    adapter_errors: 0
+                    metamorphic_violations: 0
+                    witnesses: 0
+                  created_at: '2026-10-01T12:00:00Z'
+                  completed_at: '2026-10-01T12:00:00Z'
+                next_cursor: next_cursor
+        '400':
+          description: bad_request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+    post:
+      operationId: createExperiment
+      tags:
+      - Experiments
+      summary: Validate limits and compatibility, store the configuration, status queued.
+      description: 'Validate limits and compatibility, store the configuration, status queued.
+
+
+        Validation: case_budget 1-100000; 1-5 enabled adapters compatible with the policy ir_version and ops; external_declared adapters require
+        acknowledge_external_side_effects=true; supplied scenarios validated.
+
+
+        Side effects: Inserts experiments and experiment_adapters rows (and supplied cases).
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters: []
+      responses:
+        '201':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Experiment'
+              example:
+                id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                name: transfer-v1
+                policy_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                policy_name: policy_name
+                policy_version: 0
+                status: queued
+                strategy: random
+                seed: 42
+                case_budget: 1
+                counts:
+                  cases: 0
+                  divergences: 0
+                  adapter_errors: 0
+                  metamorphic_violations: 0
+                  witnesses: 0
+                created_at: '2026-10-01T12:00:00Z'
+                completed_at: '2026-10-01T12:00:00Z'
+                policy_version_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                checksum: 9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c
+                adapters:
+                - id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  name: transfer-v1
+                  version: 1.0.0
+                  category: reference
+                config: {}
+                partial: false
+                error: error
+                axiom_version: axiom_version
+                code_revision: code_revision
+                reproduces_experiment_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                reproduction:
+                  identical: false
+                  differing_cases: 0
+                started_at: '2026-10-01T12:00:00Z'
+        '422':
+          description: validation_error, limit_exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '403':
+          description: adapter_not_allowed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '415':
+          description: unsupported_media_type
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExperimentCreate'
+            example:
+              name: transfer boundary run
+              policy_version_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+              adapter_ids:
+              - 0a5d1c34-77b2-4a7f-8d8e-3c1f4f6b9a10
+              - b1c2d3e4-1111-4a2b-9c3d-123456789abc
+              strategy: boundary_mr
+              seed: 42
+              case_budget: 1000
+              generation:
+                boundary_families:
+                - numeric
+                - aggregate
+                - temporal
+                - approval
+                metamorphic_relations:
+                - MR1
+                - MR7
+                - MR8
+              minimization:
+                enabled: true
+                strict_direction: true
+                policy_shrink: false
+                max_evals: 2000
+                max_seconds: 10
+              per_call_timeout_ms: 2000
+              acknowledge_external_side_effects: false
+              supplied_scenarios: []
+  /experiments/{experiment_id}:
+    get:
+      operationId: getExperiment
+      tags:
+      - Experiments
+      summary: Experiment configuration, status and counts.
+      description: 'Experiment configuration, status and counts.
+
+
+        Validation: Path ids must be UUIDs.
+
+
+        Side effects: None (read-only).
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: experiment_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Experiment'
+              example:
+                id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                name: transfer-v1
+                policy_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                policy_name: policy_name
+                policy_version: 0
+                status: queued
+                strategy: random
+                seed: 42
+                case_budget: 1
+                counts:
+                  cases: 0
+                  divergences: 0
+                  adapter_errors: 0
+                  metamorphic_violations: 0
+                  witnesses: 0
+                created_at: '2026-10-01T12:00:00Z'
+                completed_at: '2026-10-01T12:00:00Z'
+                policy_version_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                checksum: 9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c
+                adapters:
+                - id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  name: transfer-v1
+                  version: 1.0.0
+                  category: reference
+                config: {}
+                partial: false
+                error: error
+                axiom_version: axiom_version
+                code_revision: code_revision
+                reproduces_experiment_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                reproduction:
+                  identical: false
+                  differing_cases: 0
+                started_at: '2026-10-01T12:00:00Z'
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+    delete:
+      operationId: deleteExperiment
+      tags:
+      - Experiments
+      summary: Delete an experiment and everything stored for it (cases, results, findings, witnesses, reports, metrics).
+      description: 'Delete an experiment and everything stored for it (cases, results, findings, witnesses, reports, metrics).
+
+
+        Validation: 409 conflict while running.
+
+
+        Side effects: Cascade delete of all rows owned by the experiment; report files are removed from disk.
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: experiment_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '204':
+          description: No content.
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '409':
+          description: conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+  /experiments/{experiment_id}/run:
+    post:
+      operationId: runExperiment
+      tags:
+      - Experiments
+      summary: Start a queued experiment in the single worker.
+      description: 'Start a queued experiment in the single worker.
+
+
+        Validation: 409 conflict if not queued or another experiment is running.
+
+
+        Side effects: Starts background execution; writes cases, adapter_results, findings, witnesses, metrics.
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: experiment_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '202':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Progress'
+              example:
+                experiment_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                status: queued
+                done: 0
+                total: 0
+                divergences: 0
+                adapter_errors: 0
+                elapsed_ms: 0
+                phase: generating
+                updated_at: '2026-10-01T12:00:00Z'
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '409':
+          description: conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+  /experiments/{experiment_id}/cancel:
+    post:
+      operationId: cancelExperiment
+      tags:
+      - Experiments
+      summary: Request cooperative cancellation.
+      description: 'Request cooperative cancellation.
+
+
+        Validation: 409 conflict unless running or queued.
+
+
+        Side effects: Sets a cancel flag; status becomes cancelled after the current case.
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: experiment_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '202':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Progress'
+              example:
+                experiment_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                status: queued
+                done: 0
+                total: 0
+                divergences: 0
+                adapter_errors: 0
+                elapsed_ms: 0
+                phase: generating
+                updated_at: '2026-10-01T12:00:00Z'
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '409':
+          description: conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+  /experiments/{experiment_id}/progress:
+    get:
+      operationId: getProgress
+      tags:
+      - Experiments
+      summary: Live counters from persisted state.
+      description: 'Live counters from persisted state.
+
+
+        Validation: Path ids must be UUIDs.
+
+
+        Side effects: None (read-only).
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: experiment_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Progress'
+              example:
+                experiment_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                status: queued
+                done: 0
+                total: 0
+                divergences: 0
+                adapter_errors: 0
+                elapsed_ms: 0
+                phase: generating
+                updated_at: '2026-10-01T12:00:00Z'
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+  /experiments/{experiment_id}/reproduce:
+    post:
+      operationId: reproduceExperiment
+      tags:
+      - Experiments
+      summary: Create a new queued experiment with the stored configuration and seed, linked to the original.
+      description: 'Create a new queued experiment with the stored configuration and seed, linked to the original.
+
+
+        Validation: Original must be completed.
+
+
+        Side effects: Inserts a new experiments row (reproduces_experiment_id). Run it with runExperiment; getExperiment then reports reproduction.identical.
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: experiment_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '201':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Experiment'
+              example:
+                id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                name: transfer-v1
+                policy_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                policy_name: policy_name
+                policy_version: 0
+                status: queued
+                strategy: random
+                seed: 42
+                case_budget: 1
+                counts:
+                  cases: 0
+                  divergences: 0
+                  adapter_errors: 0
+                  metamorphic_violations: 0
+                  witnesses: 0
+                created_at: '2026-10-01T12:00:00Z'
+                completed_at: '2026-10-01T12:00:00Z'
+                policy_version_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                checksum: 9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c
+                adapters:
+                - id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  name: transfer-v1
+                  version: 1.0.0
+                  category: reference
+                config: {}
+                partial: false
+                error: error
+                axiom_version: axiom_version
+                code_revision: code_revision
+                reproduces_experiment_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                reproduction:
+                  identical: false
+                  differing_cases: 0
+                started_at: '2026-10-01T12:00:00Z'
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '409':
+          description: conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+  /experiments/{experiment_id}/cases:
+    get:
+      operationId: listCases
+      tags:
+      - Results
+      summary: Cases with oracle and per-adapter outcomes.
+      description: 'Cases with oracle and per-adapter outcomes.
+
+
+        Validation: Path ids must be UUIDs.
+
+
+        Side effects: None (read-only).
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: experiment_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: diverges
+        in: query
+        required: false
+        description: Only cases with at least one non-agreeing adapter.
+        schema:
+          type: boolean
+      - name: adapter_id
+        in: query
+        required: false
+        description: Restrict result columns and the diverges filter to this adapter.
+        schema:
+          type: string
+      - name: origin
+        in: query
+        required: false
+        description: boundary | random | metamorphic | supplied
+        schema:
+          type: string
+      - name: oracle_outcome
+        in: query
+        required: false
+        description: ALLOW | DENY
+        schema:
+          type: string
+      - name: has_witness
+        in: query
+        required: false
+        description: Only cases with a witness.
+        schema:
+          type: boolean
+      - name: sort
+        in: query
+        required: false
+        description: 'field:asc|desc. Allowed fields: ordinal, oracle_outcome.'
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        description: Page size, 1-500, default 50.
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 500
+          default: 50
+      - name: cursor
+        in: query
+        required: false
+        description: Opaque cursor from next_cursor.
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CasePage'
+              example:
+                items:
+                - id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  ordinal: 0
+                  origin: boundary
+                  mr_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  case_seed: 0
+                  oracle_outcome: ALLOW
+                  results:
+                  - adapter_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                    adapter_name: adapter_name
+                    outcome: ALLOW
+                    error_kind: UNSUPPORTED_FEATURE
+                    error_message: error_message
+                    duration_us: 0
+                    diverges: false
+                    metadata: {}
+                  diverges: false
+                  finding_ids:
+                  - 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  has_witness: false
+                next_cursor: next_cursor
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '400':
+          description: bad_request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+  /cases/{case_id}:
+    get:
+      operationId: getCase
+      tags:
+      - Results
+      summary: One case with state, action, oracle trace and all adapter outcomes.
+      description: 'One case with state, action, oracle trace and all adapter outcomes.
+
+
+        Validation: Path ids must be UUIDs.
+
+
+        Side effects: None. The oracle trace is recomputed on read (deterministic).
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: case_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaseDetail'
+              example:
+                id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                experiment_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                ordinal: 0
+                origin: boundary
+                mr_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                parent_case_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                case_seed: 0
+                state: {}
+                action: {}
+                oracle_outcome: ALLOW
+                oracle_trace:
+                  decision: ALLOW
+                  applicable_rules:
+                  - rule_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                    effect: permit
+                  conditions:
+                  - rule_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                    index: 0
+                    value: false
+                oracle_duration_us: 0
+                results:
+                - adapter_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  adapter_name: adapter_name
+                  outcome: ALLOW
+                  error_kind: UNSUPPORTED_FEATURE
+                  error_message: error_message
+                  duration_us: 0
+                  diverges: false
+                  metadata: {}
+                findings:
+                - id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  experiment_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  experiment_name: experiment_name
+                  case_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  ordinal: 0
+                  adapter_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  adapter_name: adapter_name
+                  class: semantic_divergence
+                  direction: over_permissive
+                  mr_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  oracle_outcome: ALLOW
+                  adapter_outcome: ALLOW
+                  reproducibility: reproduced
+                  has_witness: false
+                  created_at: '2026-10-01T12:00:00Z'
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+  /experiments/{experiment_id}/comparison:
+    get:
+      operationId: getComparison
+      tags:
+      - Results
+      summary: Agreement counts per adapter against the oracle and per adapter pair.
+      description: 'Agreement counts per adapter against the oracle and per adapter pair.
+
+
+        Validation: Path ids must be UUIDs.
+
+
+        Side effects: None (read-only).
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: experiment_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Comparison'
+              example:
+                experiment_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                adapters:
+                - id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  name: transfer-v1
+                vs_oracle:
+                - adapter_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  agree: 0
+                  diverge: 0
+                  error: 0
+                  total: 0
+                pairs:
+                - a: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  b: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  agree: 0
+                  diverge: 0
+                  error: 0
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+  /experiments/{experiment_id}/metrics:
+    get:
+      operationId: getExperimentMetrics
+      tags:
+      - Results
+      summary: Metric rows with state configured / executed / measured / not_measured.
+      description: 'Metric rows with state configured / executed / measured / not_measured.
+
+
+        Validation: Path ids must be UUIDs.
+
+
+        Side effects: None (read-only).
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: experiment_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MetricList'
+              example:
+                items:
+                - key: key
+                  label: label
+                  value: null
+                  unit: unit
+                  status: configured
+                  post_hoc: false
+                  computed_at: '2026-10-01T12:00:00Z'
+                  provenance:
+                    experiment_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                    suite_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                    seed: 42
+                    manifest_checksum: 9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c
+                    code_revision: code_revision
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+  /experiments/{experiment_id}/reports:
+    get:
+      operationId: listReports
+      tags:
+      - Results
+      summary: Generated reports for an experiment.
+      description: 'Generated reports for an experiment.
+
+
+        Validation: Path ids must be UUIDs.
+
+
+        Side effects: None (read-only).
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: experiment_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: sort
+        in: query
+        required: false
+        description: 'field:asc|desc. Allowed fields: created_at.'
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        description: Page size, 1-500, default 50.
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 500
+          default: 50
+      - name: cursor
+        in: query
+        required: false
+        description: Opaque cursor from next_cursor.
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportPage'
+              example:
+                items:
+                - id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  experiment_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  format: json
+                  content_hash: 9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c
+                  size_bytes: 0
+                  created_at: '2026-10-01T12:00:00Z'
+                next_cursor: next_cursor
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+    post:
+      operationId: createReport
+      tags:
+      - Results
+      summary: Generate a report (json, md or html) from persisted data.
+      description: 'Generate a report (json, md or html) from persisted data.
+
+
+        Validation: Experiment must be completed, failed or cancelled.
+
+
+        Side effects: Writes a file under the reports directory and a reports row.
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: experiment_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '201':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Report'
+              example:
+                id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                experiment_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                format: json
+                content_hash: 9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c
+                size_bytes: 0
+                created_at: '2026-10-01T12:00:00Z'
+        '422':
+          description: validation_error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '409':
+          description: conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportCreate'
+            example:
+              format: json
+  /reports/{report_id}/download:
+    get:
+      operationId: downloadReport
+      tags:
+      - Results
+      summary: Download a generated report file.
+      description: 'Download a generated report file.
+
+
+        Validation: Path ids must be UUIDs.
+
+
+        Side effects: None (read-only).
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: report_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: File download.
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+  /findings:
+    get:
+      operationId: listFindings
+      tags:
+      - Findings
+      summary: List findings across experiments.
+      description: 'List findings across experiments.
+
+
+        Validation: Path ids must be UUIDs.
+
+
+        Side effects: None (read-only).
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: experiment_id
+        in: query
+        required: false
+        description: Filter by experiment.
+        schema:
+          type: string
+      - name: class
+        in: query
+        required: false
+        description: semantic_divergence | metamorphic_violation | adapter_error | oracle_inconsistency
+        schema:
+          type: string
+      - name: adapter_id
+        in: query
+        required: false
+        description: Filter by adapter.
+        schema:
+          type: string
+      - name: direction
+        in: query
+        required: false
+        description: over_permissive | over_restrictive
+        schema:
+          type: string
+      - name: has_witness
+        in: query
+        required: false
+        description: Only findings with a witness.
+        schema:
+          type: boolean
+      - name: sort
+        in: query
+        required: false
+        description: 'field:asc|desc. Allowed fields: created_at, ordinal.'
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        description: Page size, 1-500, default 50.
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 500
+          default: 50
+      - name: cursor
+        in: query
+        required: false
+        description: Opaque cursor from next_cursor.
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FindingPage'
+              example:
+                items:
+                - id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  experiment_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  experiment_name: experiment_name
+                  case_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  ordinal: 0
+                  adapter_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  adapter_name: adapter_name
+                  class: semantic_divergence
+                  direction: over_permissive
+                  mr_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  oracle_outcome: ALLOW
+                  adapter_outcome: ALLOW
+                  reproducibility: reproduced
+                  has_witness: false
+                  created_at: '2026-10-01T12:00:00Z'
+                next_cursor: next_cursor
+        '400':
+          description: bad_request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+  /findings/{finding_id}:
+    get:
+      operationId: getFinding
+      tags:
+      - Findings
+      summary: Finding with its case, oracle trace and witnesses.
+      description: 'Finding with its case, oracle trace and witnesses.
+
+
+        Validation: Path ids must be UUIDs.
+
+
+        Side effects: None (read-only).
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: finding_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FindingDetail'
+              example:
+                id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                experiment_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                experiment_name: experiment_name
+                case_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                ordinal: 0
+                adapter_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                adapter_name: adapter_name
+                class: semantic_divergence
+                direction: over_permissive
+                mr_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                oracle_outcome: ALLOW
+                adapter_outcome: ALLOW
+                reproducibility: reproduced
+                has_witness: false
+                created_at: '2026-10-01T12:00:00Z'
+                case:
+                  id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  experiment_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  ordinal: 0
+                  origin: boundary
+                  mr_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  parent_case_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  case_seed: 0
+                  state: {}
+                  action: {}
+                  oracle_outcome: ALLOW
+                  oracle_trace:
+                    decision: ALLOW
+                    applicable_rules:
+                    - rule_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                      effect: permit
+                    conditions:
+                    - rule_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                      index: 0
+                      value: false
+                  oracle_duration_us: 0
+                  results:
+                  - adapter_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                    adapter_name: adapter_name
+                    outcome: ALLOW
+                    error_kind: UNSUPPORTED_FEATURE
+                    error_message: error_message
+                    duration_us: 0
+                    diverges: false
+                    metadata: {}
+                  findings:
+                  - id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                    experiment_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                    experiment_name: experiment_name
+                    case_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                    ordinal: 0
+                    adapter_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                    adapter_name: adapter_name
+                    class: semantic_divergence
+                    direction: over_permissive
+                    mr_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                    oracle_outcome: ALLOW
+                    adapter_outcome: ALLOW
+                    reproducibility: reproduced
+                    has_witness: false
+                    created_at: '2026-10-01T12:00:00Z'
+                related_case_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                witnesses:
+                - id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  finding_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  size_before: 0
+                  size_after: 0
+                  minimality: one_minimal
+                  reproduction_status: reproduced
+                  has_policy_reduction: false
+                  created_at: '2026-10-01T12:00:00Z'
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+  /findings/{finding_id}/minimize:
+    post:
+      operationId: minimizeFinding
+      tags:
+      - Findings
+      summary: Run the witness minimizer synchronously within the given budget.
+      description: 'Run the witness minimizer synchronously within the given budget.
+
+
+        Validation: max_evals 1-20000, max_seconds 1-60; only semantic_divergence findings on non-metamorphic cases can be minimized in this version
+        (409 conflict otherwise).
+
+
+        Side effects: Calls the adapter repeatedly (<= max_evals); inserts a witnesses row.
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: finding_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Witness'
+              example:
+                id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                finding_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                size_before: 0
+                size_after: 0
+                minimality: one_minimal
+                reproduction_status: reproduced
+                has_policy_reduction: false
+                created_at: '2026-10-01T12:00:00Z'
+                original:
+                  state: {}
+                  action: {}
+                minimized:
+                  state: {}
+                  action: {}
+                  policy: {}
+                changes:
+                - path: path
+                  kind: removed
+                  before: null
+                  after: null
+                oracle_outcome: ALLOW
+                adapter_outcome: ALLOW
+                oracle_trace:
+                  decision: ALLOW
+                  applicable_rules:
+                  - rule_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                    effect: permit
+                  conditions:
+                  - rule_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                    index: 0
+                    value: false
+                size_components:
+                  before: {}
+                  after: {}
+                evals_used: 0
+                wall_ms: 0
+                config: {}
+        '422':
+          description: validation_error, limit_exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '409':
+          description: conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '502':
+          description: adapter_unreachable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MinimizeRequest'
+            example:
+              strict_direction: true
+              policy_shrink: false
+              max_evals: 2000
+              max_seconds: 10
+  /witnesses/{witness_id}:
+    get:
+      operationId: getWitness
+      tags:
+      - Witnesses
+      summary: Original and minimized case, field-level changes, oracle trace and reproduction status.
+      description: 'Original and minimized case, field-level changes, oracle trace and reproduction status.
+
+
+        Validation: Path ids must be UUIDs.
+
+
+        Side effects: None (read-only).
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: witness_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Witness'
+              example:
+                id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                finding_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                size_before: 0
+                size_after: 0
+                minimality: one_minimal
+                reproduction_status: reproduced
+                has_policy_reduction: false
+                created_at: '2026-10-01T12:00:00Z'
+                original:
+                  state: {}
+                  action: {}
+                minimized:
+                  state: {}
+                  action: {}
+                  policy: {}
+                changes:
+                - path: path
+                  kind: removed
+                  before: null
+                  after: null
+                oracle_outcome: ALLOW
+                adapter_outcome: ALLOW
+                oracle_trace:
+                  decision: ALLOW
+                  applicable_rules:
+                  - rule_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                    effect: permit
+                  conditions:
+                  - rule_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                    index: 0
+                    value: false
+                size_components:
+                  before: {}
+                  after: {}
+                evals_used: 0
+                wall_ms: 0
+                config: {}
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+  /witnesses/{witness_id}/reproduce:
+    post:
+      operationId: reproduceWitness
+      tags:
+      - Witnesses
+      summary: Re-run the minimized case against the adapter 3 times and record the result.
+      description: 'Re-run the minimized case against the adapter 3 times and record the result.
+
+
+        Validation: Path ids must be UUIDs.
+
+
+        Side effects: Calls the adapter 3 times; updates witnesses.reproduction_status.
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: witness_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Witness'
+              example:
+                id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                finding_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                size_before: 0
+                size_after: 0
+                minimality: one_minimal
+                reproduction_status: reproduced
+                has_policy_reduction: false
+                created_at: '2026-10-01T12:00:00Z'
+                original:
+                  state: {}
+                  action: {}
+                minimized:
+                  state: {}
+                  action: {}
+                  policy: {}
+                changes:
+                - path: path
+                  kind: removed
+                  before: null
+                  after: null
+                oracle_outcome: ALLOW
+                adapter_outcome: ALLOW
+                oracle_trace:
+                  decision: ALLOW
+                  applicable_rules:
+                  - rule_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                    effect: permit
+                  conditions:
+                  - rule_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                    index: 0
+                    value: false
+                size_components:
+                  before: {}
+                  after: {}
+                evals_used: 0
+                wall_ms: 0
+                config: {}
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '502':
+          description: adapter_unreachable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+  /benchmarks/run:
+    post:
+      operationId: runBenchmark
+      tags:
+      - Benchmarks
+      summary: Run the frozen benchmark manifest in the single worker.
+      description: 'Run the frozen benchmark manifest in the single worker.
+
+
+        Validation: Manifest hash must match benchmarks/MANIFEST.sha256 unless post_hoc=true (results then flagged post_hoc). 409 if a worker
+        job is active.
+
+
+        Side effects: Starts background execution; writes benchmark_suites, benchmark_trials, experiments, metrics.
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters: []
+      responses:
+        '202':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BenchmarkSuite'
+              example:
+                id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                status: queued
+                manifest_checksum: 9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c
+                post_hoc: false
+                done: 0
+                total: 0
+                error: error
+                created_at: '2026-10-01T12:00:00Z'
+                completed_at: '2026-10-01T12:00:00Z'
+        '409':
+          description: benchmark_manifest_mismatch, conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BenchmarkRun'
+            example:
+              post_hoc: false
+  /benchmarks/suites:
+    get:
+      operationId: listBenchmarkSuites
+      tags:
+      - Benchmarks
+      summary: Benchmark suite runs.
+      description: 'Benchmark suite runs.
+
+
+        Validation: Path ids must be UUIDs.
+
+
+        Side effects: None (read-only).
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: sort
+        in: query
+        required: false
+        description: 'field:asc|desc. Allowed fields: created_at.'
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        description: Page size, 1-500, default 50.
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 500
+          default: 50
+      - name: cursor
+        in: query
+        required: false
+        description: Opaque cursor from next_cursor.
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuitePage'
+              example:
+                items:
+                - id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  status: queued
+                  manifest_checksum: 9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c
+                  post_hoc: false
+                  done: 0
+                  total: 0
+                  error: error
+                  created_at: '2026-10-01T12:00:00Z'
+                  completed_at: '2026-10-01T12:00:00Z'
+                next_cursor: next_cursor
+  /benchmarks/suites/{suite_id}:
+    get:
+      operationId: getBenchmarkSuite
+      tags:
+      - Benchmarks
+      summary: Suite status, tier metrics with confidence intervals, per-fault table and false-divergence counts.
+      description: 'Suite status, tier metrics with confidence intervals, per-fault table and false-divergence counts.
+
+
+        Validation: Path ids must be UUIDs.
+
+
+        Side effects: None (read-only).
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: suite_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BenchmarkSuiteDetail'
+              example:
+                id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                status: queued
+                manifest_checksum: 9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c
+                post_hoc: false
+                done: 0
+                total: 0
+                error: error
+                created_at: '2026-10-01T12:00:00Z'
+                completed_at: '2026-10-01T12:00:00Z'
+                metrics:
+                - key: key
+                  label: label
+                  value: null
+                  unit: unit
+                  status: configured
+                  post_hoc: false
+                  computed_at: '2026-10-01T12:00:00Z'
+                  provenance:
+                    experiment_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                    suite_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                    seed: 42
+                    manifest_checksum: 9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c
+                    code_revision: code_revision
+                tiers:
+                - tier: tier
+                  strategy: random
+                  budget: 1
+                  mean_detection: 0.5
+                  ci_low: 0.5
+                  ci_high: 0.5
+                per_fault:
+                - fault_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  tier: tier
+                  policy_id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                  feature_tags:
+                  - feature_tags
+                  strategy: random
+                  budget: 1
+                  detected_seeds: 0
+                  seeds: 0
+                  median_cases_to_first_divergence: 0.5
+                false_divergence:
+                - strategy: random
+                  budget: 1
+                  divergences: 0
+                  trials: 0
+                  upper_bound_95: 0.5
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+  /benchmarks/suites/{suite_id}/cancel:
+    post:
+      operationId: cancelBenchmark
+      tags:
+      - Benchmarks
+      summary: Cooperative cancel of a running suite.
+      description: 'Cooperative cancel of a running suite.
+
+
+        Validation: Path ids must be UUIDs.
+
+
+        Side effects: Sets a cancel flag.
+
+
+        Authentication: none (loopback only; Host and Origin are validated).'
+      parameters:
+      - name: suite_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '202':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BenchmarkSuite'
+              example:
+                id: 6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63
+                status: queued
+                manifest_checksum: 9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c9f2c
+                post_hoc: false
+                done: 0
+                total: 0
+                error: error
+                created_at: '2026-10-01T12:00:00Z'
+                completed_at: '2026-10-01T12:00:00Z'
+        '404':
+          description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+        '409':
+          description: conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: *id001
+components:
+  schemas:
+    Outcome:
+      type: string
+      enum:
+      - ALLOW
+      - DENY
+      - ERROR
+    OracleOutcome:
+      type: string
+      enum:
+      - ALLOW
+      - DENY
+    FindingClass:
+      type: string
+      enum:
+      - semantic_divergence
+      - metamorphic_violation
+      - adapter_error
+      - oracle_inconsistency
+    Direction:
+      type: string
+      enum:
+      - over_permissive
+      - over_restrictive
+    ExperimentStatus:
+      type: string
+      enum:
+      - queued
+      - running
+      - completed
+      - failed
+      - cancelled
+    Strategy:
+      type: string
+      enum:
+      - random
+      - boundary
+      - boundary_mr
+    CaseOrigin:
+      type: string
+      enum:
+      - boundary
+      - random
+      - metamorphic
+      - supplied
+    AdapterKind:
+      type: string
+      enum:
+      - builtin
+      - process
+      - http
+    AdapterCategory:
+      type: string
+      enum:
+      - reference
+      - seeded_fault
+      - equivalent_variant
+      - external
+    AdapterHealth:
+      type: string
+      enum:
+      - unknown
+      - healthy
+      - degraded
+      - unreachable
+    AdapterErrorKind:
+      type: string
+      enum:
+      - UNSUPPORTED_FEATURE
+      - INVALID_INPUT
+      - INTERNAL
+      - TRANSPORT
+      - PROTOCOL
+    Minimality:
+      type: string
+      enum:
+      - one_minimal
+      - budget_exhausted
+      - minimal_in_searched_space
+    Reproducibility:
+      type: string
+      enum:
+      - reproduced
+      - flaky
+      - not_reproduced
+      - not_checked
+    MetricStatus:
+      type: string
+      enum:
+      - configured
+      - executed
+      - measured
+      - not_measured
+    ReportFormat:
+      type: string
+      enum:
+      - json
+      - md
+      - html
+    SuiteStatus:
+      type: string
+      enum:
+      - queued
+      - running
+      - completed
+      - failed
+      - cancelled
+    BoundaryFamily:
+      type: string
+      enum:
+      - numeric
+      - aggregate
+      - temporal
+      - approval
+      - ordering
+      - binding
+    MetamorphicRelation:
+      type: string
+      enum:
+      - MR1
+      - MR2
+      - MR3
+      - MR4
+      - MR5
+      - MR6
+      - MR7
+      - MR8
+    ChangeKind:
+      type: string
+      enum:
+      - removed
+      - changed
+      - renamed
+    Phase:
+      type: string
+      enum:
+      - generating
+      - evaluating
+      - minimizing
+      - finalizing
+    ErrorCode:
+      type: string
+      enum:
+      - bad_request
+      - validation_error
+      - limit_exceeded
+      - not_found
+      - conflict
+      - host_not_allowed
+      - unsupported_media_type
+      - adapter_unreachable
+      - adapter_not_allowed
+      - benchmark_manifest_mismatch
+      - provider_not_configured
+      - provider_error
+      - internal_error
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              $ref: '#/components/schemas/ErrorCode'
+            message:
+              type: string
+            details:
+              type: array
+              items:
+                type: object
+                properties:
+                  path:
+                    type: string
+                  issue:
+                    type: string
+                additionalProperties: false
+                required:
+                - path
+                - issue
+          additionalProperties: false
+          required:
+          - code
+          - message
+      additionalProperties: false
+      required:
+      - error
+    Health:
+      type: object
+      properties:
+        status:
+          enum:
+          - ok
+          - degraded
+        version:
+          type: string
+        db:
+          type: object
+          properties:
+            ok:
+              type: boolean
+            schema_version:
+              type: integer
+          additionalProperties: false
+          required:
+          - ok
+          - schema_version
+        uptime_s:
+          type: integer
+        worker:
+          type: object
+          properties:
+            state:
+              enum:
+              - idle
+              - running
+            active_experiment_id:
+              oneOf:
+              - &id002
+                type: string
+                format: uuid
+              - type: 'null'
+          additionalProperties: false
+          required:
+          - state
+          - active_experiment_id
+      additionalProperties: false
+      required:
+      - status
+      - version
+      - db
+      - uptime_s
+      - worker
+    Limits:
+      type: object
+      properties:
+        max_cases:
+          type: integer
+        default_cases:
+          type: integer
+        max_wall_seconds:
+          type: integer
+        max_adapters:
+          type: integer
+        max_history_events:
+          type: integer
+        max_approvals:
+          type: integer
+        max_request_bytes:
+          type: integer
+        adapter_timeout_ms_default:
+          type: integer
+        adapter_timeout_ms_max:
+          type: integer
+        minimizer_max_evals:
+          type: integer
+        minimizer_max_seconds:
+          type: integer
+        page_size_max:
+          type: integer
+      additionalProperties: false
+      required:
+      - max_cases
+      - default_cases
+      - max_wall_seconds
+      - max_adapters
+      - max_history_events
+      - max_approvals
+      - max_request_bytes
+      - adapter_timeout_ms_default
+      - adapter_timeout_ms_max
+      - minimizer_max_evals
+      - minimizer_max_seconds
+      - page_size_max
+    Config:
+      type: object
+      properties:
+        version:
+          type: string
+        schema_version:
+          type: integer
+        ir_version:
+          type: string
+        adapter_protocol_version:
+          type: string
+        python_version:
+          type: string
+        platform:
+          type: string
+        db_file:
+          type: string
+        bind:
+          type: string
+        limits:
+          $ref: '#/components/schemas/Limits'
+        adapter_allowed_hosts:
+          type: array
+          items:
+            type: string
+      additionalProperties: false
+      required:
+      - version
+      - schema_version
+      - ir_version
+      - adapter_protocol_version
+      - python_version
+      - platform
+      - db_file
+      - bind
+      - limits
+      - adapter_allowed_hosts
+    ProviderStatus:
+      type: object
+      properties:
+        groq:
+          type: object
+          properties:
+            configured:
+              type: boolean
+            model:
+              oneOf:
+              - type: string
+              - type: 'null'
+          additionalProperties: false
+          required:
+          - configured
+          - model
+      additionalProperties: false
+      required:
+      - groq
+    Policy:
+      type: object
+      properties:
+        id: *id002
+        name:
+          type: string
+          minLength: 1
+          maxLength: 128
+        description:
+          type: string
+          maxLength: 2000
+        created_at: &id003
+          type: string
+          format: date-time
+        updated_at: *id003
+        latest_version:
+          oneOf:
+          - type: integer
+          - type: 'null'
+        version_count:
+          type: integer
+        experiment_count:
+          type: integer
+      additionalProperties: false
+      required:
+      - id
+      - name
+      - description
+      - created_at
+      - updated_at
+      - latest_version
+      - version_count
+      - experiment_count
+    PolicyCreate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 128
+        description:
+          type: string
+          maxLength: 2000
+      additionalProperties: false
+      required:
+      - name
+    PolicyUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 128
+        description:
+          type: string
+          maxLength: 2000
+      additionalProperties: false
+    PolicyVersionSummary:
+      type: object
+      properties:
+        id: *id002
+        policy_id: *id002
+        version: &id004
+          type: integer
+        checksum: &id005
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        ir_version: &id006
+          type: string
+        rule_count: &id007
+          type: integer
+        ops_used: &id008
+          type: array
+          items:
+            type: string
+        note: &id009
+          oneOf:
+          - type: string
+          - type: 'null'
+        created_at: *id003
+      additionalProperties: false
+      required:
+      - id
+      - policy_id
+      - version
+      - checksum
+      - ir_version
+      - rule_count
+      - ops_used
+      - note
+      - created_at
+    PolicyVersion:
+      type: object
+      properties:
+        id: *id002
+        policy_id: *id002
+        version: *id004
+        checksum: *id005
+        ir_version: *id006
+        rule_count: *id007
+        ops_used: *id008
+        note: *id009
+        created_at: *id003
+        ir: &id010
+          type: object
+        canonical_json:
+          type: string
+      required:
+      - id
+      - policy_id
+      - version
+      - checksum
+      - ir_version
+      - rule_count
+      - ops_used
+      - note
+      - created_at
+      - ir
+      - canonical_json
+      additionalProperties: false
+    PolicyVersionCreate:
+      type: object
+      properties:
+        ir: *id010
+        note:
+          type: string
+          maxLength: 500
+      additionalProperties: false
+      required:
+      - ir
+    ValidationIssue:
+      type: object
+      properties:
+        path:
+          type: string
+        code:
+          type: string
+        message:
+          type: string
+        severity:
+          enum:
+          - error
+          - warning
+      additionalProperties: false
+      required:
+      - path
+      - code
+      - message
+      - severity
+    ValidateRequest:
+      type: object
+      properties:
+        ir: *id010
+      additionalProperties: false
+      required:
+      - ir
+    ValidationResult:
+      type: object
+      properties:
+        valid:
+          type: boolean
+        errors:
+          type: array
+          items:
+            $ref: '#/components/schemas/ValidationIssue'
+        warnings:
+          type: array
+          items:
+            $ref: '#/components/schemas/ValidationIssue'
+        checksum:
+          oneOf:
+          - type: string
+          - type: 'null'
+        ops_used:
+          type: array
+          items:
+            type: string
+        node_count:
+          oneOf:
+          - type: integer
+          - type: 'null'
+      additionalProperties: false
+      required:
+      - valid
+      - errors
+      - warnings
+      - ops_used
+    OracleTrace:
+      type: object
+      properties:
+        decision:
+          $ref: '#/components/schemas/OracleOutcome'
+        applicable_rules:
+          type: array
+          items:
+            type: object
+            properties:
+              rule_id:
+                type: string
+              effect:
+                enum:
+                - permit
+                - forbid
+            additionalProperties: false
+            required:
+            - rule_id
+            - effect
+        conditions:
+          type: array
+          items:
+            type: object
+            properties:
+              rule_id:
+                type: string
+              index:
+                type: integer
+              value:
+                type: boolean
+            additionalProperties: false
+            required:
+            - rule_id
+            - index
+            - value
+      additionalProperties: false
+      required:
+      - decision
+      - applicable_rules
+      - conditions
+    EvaluateRequest:
+      type: object
+      properties:
+        state: *id010
+        action: *id010
+        adapter_ids:
+          type: array
+          items: *id002
+          maxItems: 5
+      additionalProperties: false
+      required:
+      - state
+      - action
+    AdapterOutcome:
+      type: object
+      properties:
+        adapter_id: *id002
+        adapter_name:
+          type: string
+        outcome:
+          $ref: '#/components/schemas/Outcome'
+        error_kind:
+          oneOf:
+          - $ref: '#/components/schemas/AdapterErrorKind'
+          - type: 'null'
+        error_message:
+          oneOf:
+          - type: string
+          - type: 'null'
+        duration_us:
+          type: integer
+        diverges:
+          type: boolean
+        metadata: *id010
+      additionalProperties: false
+      required:
+      - adapter_id
+      - adapter_name
+      - outcome
+      - duration_us
+      - diverges
+    EvaluateResult:
+      type: object
+      properties:
+        oracle:
+          type: object
+          properties:
+            outcome:
+              $ref: '#/components/schemas/OracleOutcome'
+            trace:
+              $ref: '#/components/schemas/OracleTrace'
+            duration_us:
+              type: integer
+          additionalProperties: false
+          required:
+          - outcome
+          - trace
+          - duration_us
+        adapters:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdapterOutcome'
+      additionalProperties: false
+      required:
+      - oracle
+      - adapters
+    AdapterCapabilities:
+      type: object
+      properties:
+        ir_versions:
+          type: array
+          items:
+            type: string
+        unsupported_ops:
+          type: array
+          items:
+            type: string
+        deterministic:
+          type: boolean
+        side_effects:
+          enum:
+          - none
+          - local_only
+          - external_declared
+        policy_binding:
+          enum:
+          - per_request
+          - load_then_evaluate
+      additionalProperties: false
+      required:
+      - ir_versions
+      - unsupported_ops
+      - deterministic
+      - side_effects
+      - policy_binding
+    AdapterConfig:
+      type: object
+      properties:
+        endpoint:
+          type: string
+        command:
+          type: array
+          items:
+            type: string
+        working_dir:
+          type: string
+        auth_env_var:
+          type: string
+          pattern: ^[A-Z][A-Z0-9_]{0,63}$
+        timeout_ms:
+          type: integer
+          minimum: 100
+          maximum: 10000
+      additionalProperties: false
+    Adapter:
+      type: object
+      properties:
+        id: *id002
+        name:
+          type: string
+        version:
+          type: string
+        kind:
+          $ref: '#/components/schemas/AdapterKind'
+        category:
+          $ref: '#/components/schemas/AdapterCategory'
+        enabled:
+          type: boolean
+        health:
+          $ref: '#/components/schemas/AdapterHealth'
+        last_check_at:
+          oneOf:
+          - *id003
+          - type: 'null'
+        description:
+          type: string
+        capabilities:
+          oneOf:
+          - $ref: '#/components/schemas/AdapterCapabilities'
+          - type: 'null'
+        config:
+          $ref: '#/components/schemas/AdapterConfig'
+        created_at: *id003
+      additionalProperties: false
+      required:
+      - id
+      - name
+      - version
+      - kind
+      - category
+      - enabled
+      - health
+      - last_check_at
+      - description
+      - capabilities
+      - config
+      - created_at
+    AdapterRegister:
+      type: object
+      properties:
+        name:
+          type: string
+          pattern: ^[a-z0-9][a-z0-9_.-]{0,63}$
+        kind:
+          enum:
+          - process
+          - http
+        description:
+          type: string
+          maxLength: 500
+        config:
+          $ref: '#/components/schemas/AdapterConfig'
+        acknowledge_external_side_effects:
+          type: boolean
+      additionalProperties: false
+      required:
+      - name
+      - kind
+      - config
+    AdapterUpdate:
+      type: object
+      properties:
+        enabled:
+          type: boolean
+      additionalProperties: false
+      required:
+      - enabled
+    AdapterCheckResult:
+      type: object
+      properties:
+        adapter_id: *id002
+        checked_at: *id003
+        reachable:
+          type: boolean
+        manifest_valid:
+          type: boolean
+        manifest:
+          oneOf:
+          - *id010
+          - type: 'null'
+        conformance:
+          type: object
+          properties:
+            total:
+              type: integer
+            passed:
+              type: integer
+            failures:
+              type: array
+              items:
+                type: object
+                properties:
+                  vector_id:
+                    type: string
+                  expected:
+                    type: string
+                  got:
+                    type: string
+                additionalProperties: false
+                required:
+                - vector_id
+                - expected
+                - got
+          additionalProperties: false
+          required:
+          - total
+          - passed
+          - failures
+        duration_ms:
+          type: integer
+        health:
+          $ref: '#/components/schemas/AdapterHealth'
+        error:
+          oneOf:
+          - type: string
+          - type: 'null'
+      additionalProperties: false
+      required:
+      - adapter_id
+      - checked_at
+      - reachable
+      - manifest_valid
+      - conformance
+      - duration_ms
+      - health
+    SuppliedScenario:
+      type: object
+      properties:
+        label:
+          type: string
+          maxLength: 128
+        state: *id010
+        action: *id010
+      additionalProperties: false
+      required:
+      - state
+      - action
+    ExperimentCreate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 128
+        policy_version_id: *id002
+        adapter_ids:
+          type: array
+          items: *id002
+          minItems: 1
+          maxItems: 5
+        strategy:
+          $ref: '#/components/schemas/Strategy'
+        seed:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        case_budget:
+          type: integer
+          minimum: 1
+          maximum: 100000
+        generation:
+          type: object
+          properties:
+            boundary_families:
+              type: array
+              items:
+                $ref: '#/components/schemas/BoundaryFamily'
+            metamorphic_relations:
+              type: array
+              items:
+                $ref: '#/components/schemas/MetamorphicRelation'
+          additionalProperties: false
+        minimization:
+          type: object
+          properties:
+            enabled:
+              type: boolean
+            strict_direction:
+              type: boolean
+            policy_shrink:
+              type: boolean
+            max_evals:
+              type: integer
+              minimum: 1
+              maximum: 20000
+            max_seconds:
+              type: integer
+              minimum: 1
+              maximum: 60
+          additionalProperties: false
+        per_call_timeout_ms:
+          type: integer
+          minimum: 100
+          maximum: 10000
+        acknowledge_external_side_effects:
+          type: boolean
+        supplied_scenarios:
+          type: array
+          items:
+            $ref: '#/components/schemas/SuppliedScenario'
+          maxItems: 1000
+      additionalProperties: false
+      required:
+      - name
+      - policy_version_id
+      - adapter_ids
+      - strategy
+      - seed
+      - case_budget
+    Counts:
+      type: object
+      properties:
+        cases:
+          type: integer
+        divergences:
+          type: integer
+        adapter_errors:
+          type: integer
+        metamorphic_violations:
+          type: integer
+        witnesses:
+          type: integer
+      additionalProperties: false
+      required:
+      - cases
+      - divergences
+      - adapter_errors
+      - metamorphic_violations
+      - witnesses
+    AdapterRef:
+      type: object
+      properties:
+        id: *id002
+        name:
+          type: string
+        version:
+          type: string
+        category:
+          $ref: '#/components/schemas/AdapterCategory'
+      additionalProperties: false
+      required:
+      - id
+      - name
+      - version
+      - category
+    ExperimentSummary:
+      type: object
+      properties:
+        id: *id002
+        name: &id011
+          type: string
+        policy_id: *id002
+        policy_name: &id012
+          type: string
+        policy_version: &id013
+          type: integer
+        status: &id014
+          $ref: '#/components/schemas/ExperimentStatus'
+        strategy: &id015
+          $ref: '#/components/schemas/Strategy'
+        seed: &id016
+          type: integer
+        case_budget: &id017
+          type: integer
+        counts: &id018
+          $ref: '#/components/schemas/Counts'
+        created_at: *id003
+        completed_at: &id019
+          oneOf:
+          - *id003
+          - type: 'null'
+      additionalProperties: false
+      required:
+      - id
+      - name
+      - policy_id
+      - policy_name
+      - policy_version
+      - status
+      - strategy
+      - seed
+      - case_budget
+      - counts
+      - created_at
+      - completed_at
+    Experiment:
+      type: object
+      properties:
+        id: *id002
+        name: *id011
+        policy_id: *id002
+        policy_name: *id012
+        policy_version: *id013
+        status: *id014
+        strategy: *id015
+        seed: *id016
+        case_budget: *id017
+        counts: *id018
+        created_at: *id003
+        completed_at: *id019
+        policy_version_id: *id002
+        checksum:
+          type: string
+        adapters:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdapterRef'
+        config: *id010
+        partial:
+          type: boolean
+        error:
+          oneOf:
+          - type: string
+          - type: 'null'
+        axiom_version:
+          type: string
+        code_revision:
+          type: string
+        reproduces_experiment_id:
+          oneOf:
+          - *id002
+          - type: 'null'
+        reproduction:
+          oneOf:
+          - type: object
+            properties:
+              identical:
+                oneOf:
+                - type: boolean
+                - type: 'null'
+              differing_cases:
+                type: integer
+            additionalProperties: false
+            required:
+            - identical
+            - differing_cases
+          - type: 'null'
+        started_at:
+          oneOf:
+          - *id003
+          - type: 'null'
+      required:
+      - id
+      - name
+      - policy_id
+      - policy_name
+      - policy_version
+      - status
+      - strategy
+      - seed
+      - case_budget
+      - counts
+      - created_at
+      - completed_at
+      - policy_version_id
+      - checksum
+      - adapters
+      - config
+      - partial
+      - error
+      - axiom_version
+      - code_revision
+      - reproduces_experiment_id
+      - reproduction
+      - started_at
+      additionalProperties: false
+    Progress:
+      type: object
+      properties:
+        experiment_id: *id002
+        status:
+          $ref: '#/components/schemas/ExperimentStatus'
+        done:
+          type: integer
+        total:
+          type: integer
+        divergences:
+          type: integer
+        adapter_errors:
+          type: integer
+        elapsed_ms:
+          type: integer
+        phase:
+          oneOf:
+          - $ref: '#/components/schemas/Phase'
+          - type: 'null'
+        updated_at: *id003
+      additionalProperties: false
+      required:
+      - experiment_id
+      - status
+      - done
+      - total
+      - divergences
+      - adapter_errors
+      - elapsed_ms
+      - phase
+      - updated_at
+    CaseRow:
+      type: object
+      properties:
+        id: *id002
+        ordinal:
+          type: integer
+        origin:
+          $ref: '#/components/schemas/CaseOrigin'
+        mr_id:
+          oneOf:
+          - type: string
+          - type: 'null'
+        case_seed:
+          type: integer
+        oracle_outcome:
+          $ref: '#/components/schemas/OracleOutcome'
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdapterOutcome'
+        diverges:
+          type: boolean
+        finding_ids:
+          type: array
+          items: *id002
+        has_witness:
+          type: boolean
+      additionalProperties: false
+      required:
+      - id
+      - ordinal
+      - origin
+      - mr_id
+      - case_seed
+      - oracle_outcome
+      - results
+      - diverges
+      - finding_ids
+      - has_witness
+    FindingSummary:
+      type: object
+      properties:
+        id: *id002
+        experiment_id: *id002
+        experiment_name: &id025
+          type: string
+        case_id: *id002
+        ordinal: &id026
+          type: integer
+        adapter_id: *id002
+        adapter_name: &id027
+          type: string
+        class: &id028
+          $ref: '#/components/schemas/FindingClass'
+        direction: &id029
+          oneOf:
+          - $ref: '#/components/schemas/Direction'
+          - type: 'null'
+        mr_id: &id030
+          oneOf:
+          - type: string
+          - type: 'null'
+        oracle_outcome: &id031
+          oneOf:
+          - $ref: '#/components/schemas/OracleOutcome'
+          - type: 'null'
+        adapter_outcome: &id032
+          $ref: '#/components/schemas/Outcome'
+        reproducibility: &id033
+          $ref: '#/components/schemas/Reproducibility'
+        has_witness: &id034
+          type: boolean
+        created_at: *id003
+      additionalProperties: false
+      required:
+      - id
+      - experiment_id
+      - experiment_name
+      - case_id
+      - ordinal
+      - adapter_id
+      - adapter_name
+      - class
+      - direction
+      - mr_id
+      - oracle_outcome
+      - adapter_outcome
+      - reproducibility
+      - has_witness
+      - created_at
+    CaseDetail:
+      type: object
+      properties:
+        id: *id002
+        experiment_id: *id002
+        ordinal:
+          type: integer
+        origin:
+          $ref: '#/components/schemas/CaseOrigin'
+        mr_id:
+          oneOf:
+          - type: string
+          - type: 'null'
+        parent_case_id:
+          oneOf:
+          - *id002
+          - type: 'null'
+        case_seed:
+          type: integer
+        state: *id010
+        action: *id010
+        oracle_outcome:
+          $ref: '#/components/schemas/OracleOutcome'
+        oracle_trace:
+          $ref: '#/components/schemas/OracleTrace'
+        oracle_duration_us:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdapterOutcome'
+        findings:
+          type: array
+          items:
+            $ref: '#/components/schemas/FindingSummary'
+      additionalProperties: false
+      required:
+      - id
+      - experiment_id
+      - ordinal
+      - origin
+      - mr_id
+      - parent_case_id
+      - case_seed
+      - state
+      - action
+      - oracle_outcome
+      - oracle_trace
+      - oracle_duration_us
+      - results
+      - findings
+    Comparison:
+      type: object
+      properties:
+        experiment_id: *id002
+        adapters:
+          type: array
+          items:
+            type: object
+            properties:
+              id: *id002
+              name:
+                type: string
+            additionalProperties: false
+            required:
+            - id
+            - name
+        vs_oracle:
+          type: array
+          items:
+            type: object
+            properties:
+              adapter_id: *id002
+              agree:
+                type: integer
+              diverge:
+                type: integer
+              error:
+                type: integer
+              total:
+                type: integer
+            additionalProperties: false
+            required:
+            - adapter_id
+            - agree
+            - diverge
+            - error
+            - total
+        pairs:
+          type: array
+          items:
+            type: object
+            properties:
+              a: *id002
+              b: *id002
+              agree:
+                type: integer
+              diverge:
+                type: integer
+              error:
+                type: integer
+            additionalProperties: false
+            required:
+            - a
+            - b
+            - agree
+            - diverge
+            - error
+      additionalProperties: false
+      required:
+      - experiment_id
+      - adapters
+      - vs_oracle
+      - pairs
+    MetricRow:
+      type: object
+      properties:
+        key:
+          type: string
+        label:
+          type: string
+        value: {}
+        unit:
+          oneOf:
+          - type: string
+          - type: 'null'
+        status:
+          $ref: '#/components/schemas/MetricStatus'
+        post_hoc:
+          type: boolean
+        computed_at:
+          oneOf:
+          - *id003
+          - type: 'null'
+        provenance:
+          type: object
+          properties:
+            experiment_id: *id002
+            suite_id: *id002
+            seed:
+              type: integer
+            manifest_checksum:
+              type: string
+            code_revision:
+              type: string
+          additionalProperties: false
+      additionalProperties: false
+      required:
+      - key
+      - label
+      - value
+      - status
+      - post_hoc
+      - computed_at
+      - provenance
+    MetricList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/MetricRow'
+      additionalProperties: false
+      required:
+      - items
+    ReportCreate:
+      type: object
+      properties:
+        format:
+          $ref: '#/components/schemas/ReportFormat'
+      additionalProperties: false
+      required:
+      - format
+    Report:
+      type: object
+      properties:
+        id: *id002
+        experiment_id: *id002
+        format:
+          $ref: '#/components/schemas/ReportFormat'
+        content_hash:
+          type: string
+        size_bytes:
+          type: integer
+        created_at: *id003
+      additionalProperties: false
+      required:
+      - id
+      - experiment_id
+      - format
+      - content_hash
+      - size_bytes
+      - created_at
+    WitnessSummary:
+      type: object
+      properties:
+        id: *id002
+        finding_id: *id002
+        size_before: &id020
+          type: integer
+        size_after: &id021
+          type: integer
+        minimality: &id022
+          $ref: '#/components/schemas/Minimality'
+        reproduction_status: &id023
+          $ref: '#/components/schemas/Reproducibility'
+        has_policy_reduction: &id024
+          type: boolean
+        created_at: *id003
+      additionalProperties: false
+      required:
+      - id
+      - finding_id
+      - size_before
+      - size_after
+      - minimality
+      - reproduction_status
+      - has_policy_reduction
+      - created_at
+    Witness:
+      type: object
+      properties:
+        id: *id002
+        finding_id: *id002
+        size_before: *id020
+        size_after: *id021
+        minimality: *id022
+        reproduction_status: *id023
+        has_policy_reduction: *id024
+        created_at: *id003
+        original:
+          type: object
+          properties:
+            state: *id010
+            action: *id010
+          additionalProperties: false
+          required:
+          - state
+          - action
+        minimized:
+          type: object
+          properties:
+            state: *id010
+            action: *id010
+            policy:
+              oneOf:
+              - *id010
+              - type: 'null'
+          additionalProperties: false
+          required:
+          - state
+          - action
+          - policy
+        changes:
+          type: array
+          items:
+            type: object
+            properties:
+              path:
+                type: string
+              kind:
+                $ref: '#/components/schemas/ChangeKind'
+              before: {}
+              after: {}
+            additionalProperties: false
+            required:
+            - path
+            - kind
+            - before
+            - after
+        oracle_outcome:
+          $ref: '#/components/schemas/OracleOutcome'
+        adapter_outcome:
+          $ref: '#/components/schemas/Outcome'
+        oracle_trace:
+          $ref: '#/components/schemas/OracleTrace'
+        size_components:
+          type: object
+          properties:
+            before: *id010
+            after: *id010
+          additionalProperties: false
+          required:
+          - before
+          - after
+        evals_used:
+          type: integer
+        wall_ms:
+          type: integer
+        config: *id010
+      required:
+      - id
+      - finding_id
+      - size_before
+      - size_after
+      - minimality
+      - reproduction_status
+      - has_policy_reduction
+      - created_at
+      - original
+      - minimized
+      - changes
+      - oracle_outcome
+      - adapter_outcome
+      - oracle_trace
+      - size_components
+      - evals_used
+      - wall_ms
+      - config
+      additionalProperties: false
+    FindingDetail:
+      type: object
+      properties:
+        id: *id002
+        experiment_id: *id002
+        experiment_name: *id025
+        case_id: *id002
+        ordinal: *id026
+        adapter_id: *id002
+        adapter_name: *id027
+        class: *id028
+        direction: *id029
+        mr_id: *id030
+        oracle_outcome: *id031
+        adapter_outcome: *id032
+        reproducibility: *id033
+        has_witness: *id034
+        created_at: *id003
+        case:
+          $ref: '#/components/schemas/CaseDetail'
+        related_case_id:
+          oneOf:
+          - *id002
+          - type: 'null'
+        witnesses:
+          type: array
+          items:
+            $ref: '#/components/schemas/WitnessSummary'
+      required:
+      - id
+      - experiment_id
+      - experiment_name
+      - case_id
+      - ordinal
+      - adapter_id
+      - adapter_name
+      - class
+      - direction
+      - mr_id
+      - oracle_outcome
+      - adapter_outcome
+      - reproducibility
+      - has_witness
+      - created_at
+      - case
+      - related_case_id
+      - witnesses
+      additionalProperties: false
+    MinimizeRequest:
+      type: object
+      properties:
+        strict_direction:
+          type: boolean
+          default: true
+        policy_shrink:
+          type: boolean
+          default: false
+        max_evals:
+          type: integer
+          minimum: 1
+          maximum: 20000
+          default: 2000
+        max_seconds:
+          type: integer
+          minimum: 1
+          maximum: 60
+          default: 10
+      additionalProperties: false
+    BenchmarkRun:
+      type: object
+      properties:
+        post_hoc:
+          type: boolean
+          default: false
+      additionalProperties: false
+    BenchmarkSuite:
+      type: object
+      properties:
+        id: *id002
+        status: &id035
+          $ref: '#/components/schemas/SuiteStatus'
+        manifest_checksum: &id036
+          type: string
+        post_hoc: &id037
+          type: boolean
+        done: &id038
+          type: integer
+        total: &id039
+          type: integer
+        error: &id040
+          oneOf:
+          - type: string
+          - type: 'null'
+        created_at: *id003
+        completed_at: &id041
+          oneOf:
+          - *id003
+          - type: 'null'
+      additionalProperties: false
+      required:
+      - id
+      - status
+      - manifest_checksum
+      - post_hoc
+      - done
+      - total
+      - error
+      - created_at
+      - completed_at
+    BenchmarkSuiteDetail:
+      type: object
+      properties:
+        id: *id002
+        status: *id035
+        manifest_checksum: *id036
+        post_hoc: *id037
+        done: *id038
+        total: *id039
+        error: *id040
+        created_at: *id003
+        completed_at: *id041
+        metrics:
+          type: array
+          items:
+            $ref: '#/components/schemas/MetricRow'
+        tiers:
+          type: array
+          items:
+            type: object
+            properties:
+              tier:
+                type: string
+              strategy:
+                $ref: '#/components/schemas/Strategy'
+              budget:
+                type: integer
+              mean_detection:
+                oneOf:
+                - type: number
+                - type: 'null'
+              ci_low:
+                oneOf:
+                - type: number
+                - type: 'null'
+              ci_high:
+                oneOf:
+                - type: number
+                - type: 'null'
+            additionalProperties: false
+            required:
+            - tier
+            - strategy
+            - budget
+            - mean_detection
+            - ci_low
+            - ci_high
+        per_fault:
+          type: array
+          items:
+            type: object
+            properties:
+              fault_id:
+                type: string
+              tier:
+                type: string
+              policy_id:
+                type: string
+              feature_tags:
+                type: array
+                items:
+                  type: string
+              strategy:
+                $ref: '#/components/schemas/Strategy'
+              budget:
+                type: integer
+              detected_seeds:
+                type: integer
+              seeds:
+                type: integer
+              median_cases_to_first_divergence:
+                oneOf:
+                - type: number
+                - type: 'null'
+            additionalProperties: false
+            required:
+            - fault_id
+            - tier
+            - policy_id
+            - feature_tags
+            - strategy
+            - budget
+            - detected_seeds
+            - seeds
+            - median_cases_to_first_divergence
+        false_divergence:
+          type: array
+          items:
+            type: object
+            properties:
+              strategy:
+                $ref: '#/components/schemas/Strategy'
+              budget:
+                type: integer
+              divergences:
+                type: integer
+              trials:
+                type: integer
+              upper_bound_95:
+                oneOf:
+                - type: number
+                - type: 'null'
+            additionalProperties: false
+            required:
+            - strategy
+            - budget
+            - divergences
+            - trials
+            - upper_bound_95
+      required:
+      - id
+      - status
+      - manifest_checksum
+      - post_hoc
+      - done
+      - total
+      - error
+      - created_at
+      - completed_at
+      - metrics
+      - tiers
+      - per_fault
+      - false_divergence
+      additionalProperties: false
+    AdapterHealthRow:
+      type: object
+      properties:
+        id: *id002
+        name:
+          type: string
+        kind:
+          $ref: '#/components/schemas/AdapterKind'
+        category:
+          $ref: '#/components/schemas/AdapterCategory'
+        enabled:
+          type: boolean
+        health:
+          $ref: '#/components/schemas/AdapterHealth'
+        last_check_at:
+          oneOf:
+          - *id003
+          - type: 'null'
+      additionalProperties: false
+      required:
+      - id
+      - name
+      - kind
+      - category
+      - enabled
+      - health
+      - last_check_at
+    Overview:
+      type: object
+      properties:
+        counts:
+          type: object
+          properties:
+            policies:
+              type: integer
+            policy_versions:
+              type: integer
+            adapters:
+              type: integer
+            experiments:
+              type: object
+              properties:
+                queued:
+                  type: integer
+                running:
+                  type: integer
+                completed:
+                  type: integer
+                failed:
+                  type: integer
+                cancelled:
+                  type: integer
+              additionalProperties: false
+              required:
+              - queued
+              - running
+              - completed
+              - failed
+              - cancelled
+            findings:
+              type: object
+              properties:
+                semantic_divergence:
+                  type: integer
+                metamorphic_violation:
+                  type: integer
+                adapter_error:
+                  type: integer
+                oracle_inconsistency:
+                  type: integer
+              additionalProperties: false
+              required:
+              - semantic_divergence
+              - metamorphic_violation
+              - adapter_error
+              - oracle_inconsistency
+            witnesses:
+              type: integer
+          additionalProperties: false
+          required:
+          - policies
+          - policy_versions
+          - adapters
+          - experiments
+          - findings
+          - witnesses
+        recent_experiments:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExperimentSummary'
+          maxItems: 10
+        recent_findings:
+          type: array
+          items:
+            $ref: '#/components/schemas/FindingSummary'
+          maxItems: 10
+        adapters:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdapterHealthRow'
+        system:
+          $ref: '#/components/schemas/Health'
+      additionalProperties: false
+      required:
+      - counts
+      - recent_experiments
+      - recent_findings
+      - adapters
+      - system
+    PolicyDraftRequest:
+      type: object
+      properties:
+        description:
+          type: string
+          minLength: 10
+          maxLength: 4000
+      additionalProperties: false
+      required:
+      - description
+    PolicyDraft:
+      type: object
+      properties:
+        candidate_ir: *id010
+        validation:
+          $ref: '#/components/schemas/ValidationResult'
+        model:
+          type: string
+        notice:
+          type: string
+      additionalProperties: false
+      required:
+      - candidate_ir
+      - validation
+      - model
+      - notice
+    ScenarioCandidatesRequest:
+      type: object
+      properties:
+        policy_version_id: *id002
+        count:
+          type: integer
+          minimum: 1
+          maximum: 20
+        focus:
+          type: string
+          maxLength: 500
+      additionalProperties: false
+      required:
+      - policy_version_id
+      - count
+    ScenarioCandidates:
+      type: object
+      properties:
+        candidates:
+          type: array
+          items:
+            type: object
+            properties:
+              state: *id010
+              action: *id010
+              valid:
+                type: boolean
+              issues:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ValidationIssue'
+            additionalProperties: false
+            required:
+            - state
+            - action
+            - valid
+            - issues
+        model:
+          type: string
+      additionalProperties: false
+      required:
+      - candidates
+      - model
+    ExplainRequest:
+      type: object
+      properties:
+        finding_id: *id002
+      additionalProperties: false
+      required:
+      - finding_id
+    Explanation:
+      type: object
+      properties:
+        text:
+          type: string
+        model:
+          type: string
+        grounded_on:
+          type: string
+      additionalProperties: false
+      required:
+      - text
+      - model
+      - grounded_on
+    PolicyPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Policy'
+        next_cursor:
+          oneOf:
+          - type: string
+          - type: 'null'
+      additionalProperties: false
+      required:
+      - items
+      - next_cursor
+    PolicyVersionPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PolicyVersionSummary'
+        next_cursor:
+          oneOf:
+          - type: string
+          - type: 'null'
+      additionalProperties: false
+      required:
+      - items
+      - next_cursor
+    AdapterPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Adapter'
+        next_cursor:
+          oneOf:
+          - type: string
+          - type: 'null'
+      additionalProperties: false
+      required:
+      - items
+      - next_cursor
+    ExperimentPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExperimentSummary'
+        next_cursor:
+          oneOf:
+          - type: string
+          - type: 'null'
+      additionalProperties: false
+      required:
+      - items
+      - next_cursor
+    CasePage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CaseRow'
+        next_cursor:
+          oneOf:
+          - type: string
+          - type: 'null'
+      additionalProperties: false
+      required:
+      - items
+      - next_cursor
+    FindingPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/FindingSummary'
+        next_cursor:
+          oneOf:
+          - type: string
+          - type: 'null'
+      additionalProperties: false
+      required:
+      - items
+      - next_cursor
+    ReportPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Report'
+        next_cursor:
+          oneOf:
+          - type: string
+          - type: 'null'
+      additionalProperties: false
+      required:
+      - items
+      - next_cursor
+    SuitePage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/BenchmarkSuite'
+        next_cursor:
+          oneOf:
+          - type: string
+          - type: 'null'
+      additionalProperties: false
+      required:
+      - items
+      - next_cursor

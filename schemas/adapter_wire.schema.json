@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://axiom.local/schemas/adapter_wire.schema.json",
+  "title": "AXIOM Adapter Wire Protocol axiom-adapter/1",
+  "$defs": {
+    "manifest": {
+      "type": "object", "additionalProperties": false,
+      "required": ["protocol_version", "name", "version", "ir_versions", "deterministic", "side_effects", "policy_binding"],
+      "properties": {
+        "protocol_version": {"const": "axiom-adapter/1"},
+        "name": {"type": "string", "maxLength": 64},
+        "version": {"type": "string", "maxLength": 64},
+        "ir_versions": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "unsupported_ops": {"type": "array", "items": {"type": "string"}, "description": "IR ops this adapter cannot evaluate; AXIOM will not select it for policies using them."},
+        "deterministic": {"type": "boolean"},
+        "side_effects": {"enum": ["none", "local_only", "external_declared"]},
+        "policy_binding": {"enum": ["per_request", "load_then_evaluate"]},
+        "description": {"type": "string", "maxLength": 500}
+      }
+    },
+    "evaluate_request": {
+      "type": "object", "additionalProperties": false,
+      "required": ["protocol_version", "request_id", "policy_checksum", "state", "action"],
+      "properties": {
+        "protocol_version": {"const": "axiom-adapter/1"},
+        "request_id": {"type": "string", "maxLength": 64},
+        "policy_checksum": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "policy": {"type": "object", "description": "Full canonical IR. Required when policy_binding=per_request; omitted after /load."},
+        "state": {"$ref": "case.schema.json#/$defs/state"},
+        "action": {"$ref": "case.schema.json#/$defs/action"}
+      }
+    },
+    "load_request": {
+      "type": "object", "additionalProperties": false, "required": ["protocol_version", "policy_checksum", "policy"],
+      "properties": {"protocol_version": {"const": "axiom-adapter/1"}, "policy_checksum": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "policy": {"type": "object"}}
+    },
+    "load_response": {
+      "type": "object", "additionalProperties": false, "required": ["protocol_version", "loaded", "policy_checksum"],
+      "properties": {"protocol_version": {"const": "axiom-adapter/1"}, "loaded": {"type": "boolean"}, "policy_checksum": {"type": "string"}, "error": {"$ref": "#/$defs/error"}}
+    },
+    "error": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "message"],
+      "properties": {"kind": {"enum": ["UNSUPPORTED_FEATURE", "INVALID_INPUT", "INTERNAL"]}, "message": {"type": "string", "maxLength": 500}}
+    },
+    "evaluate_response": {
+      "type": "object", "additionalProperties": false, "required": ["protocol_version", "request_id", "outcome"],
+      "properties": {
+        "protocol_version": {"const": "axiom-adapter/1"},
+        "request_id": {"type": "string", "maxLength": 64},
+        "outcome": {"enum": ["ALLOW", "DENY", "ERROR"]},
+        "error": {"$ref": "#/$defs/error"},
+        "metadata": {"type": "object", "maxProperties": 16, "description": "Safe, small, non-secret. Truncated to 2 KB by AXIOM."}
+      },
+      "allOf": [{"if": {"properties": {"outcome": {"const": "ERROR"}}}, "then": {"required": ["error"]}}]
+    }
+  }
+}

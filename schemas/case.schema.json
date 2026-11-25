@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://axiom.local/schemas/case.schema.json",
+  "title": "AXIOM state/action structural schema (types are checked against the policy schema by code)",
+  "$defs": {
+    "scalar": {"oneOf": [{"type": "integer", "minimum": -1000000000000, "maximum": 1000000000000}, {"type": "boolean"}, {"type": "string", "maxLength": 128}]},
+    "state": {
+      "type": "object", "additionalProperties": false, "required": ["now", "facts", "history", "approvals"],
+      "properties": {
+        "now": {"type": "integer", "minimum": -1000000000000, "maximum": 1000000000000},
+        "facts": {"type": "object", "maxProperties": 64, "additionalProperties": {"$ref": "#/$defs/scalar"}},
+        "history": {"type": "array", "maxItems": 50, "items": {
+          "type": "object", "required": ["kind", "resource", "ts"],
+          "properties": {"kind": {"type": "string", "maxLength": 128}, "resource": {"type": "string", "maxLength": 128}, "ts": {"type": "integer"}},
+          "additionalProperties": {"$ref": "#/$defs/scalar"}}},
+        "approvals": {"type": "array", "maxItems": 20, "items": {
+          "type": "object", "additionalProperties": false,
+          "required": ["kind", "subject", "resource", "valid_from", "valid_until", "status"],
+          "properties": {"kind": {"type": "string", "maxLength": 64}, "subject": {"type": "string", "maxLength": 128}, "resource": {"type": "string", "maxLength": 128},
+                         "valid_from": {"type": "integer"}, "valid_until": {"type": "integer"}, "status": {"enum": ["granted", "revoked"]}}}}
+      }
+    },
+    "action": {
+      "type": "object", "additionalProperties": false, "required": ["type", "subject", "resource", "params"],
+      "properties": {"type": {"type": "string", "maxLength": 64}, "subject": {"type": "string", "maxLength": 128}, "resource": {"type": "string", "maxLength": 128},
+                     "params": {"type": "object", "maxProperties": 64, "additionalProperties": {"$ref": "#/$defs/scalar"}}}
+    }
+  }
+}
