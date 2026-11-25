@@ -24,10 +24,11 @@ export default function Results() {
   const [sp, setSp] = useSearchParams(); const eid = sp.get('experiment') ?? ''; const [tab, setTab] = useState(eid ? 'Cases' : 'Cases');
   const exp = useApi(['experiment', eid], () => api.getExperiment(eid), { enabled: !!eid });
   return (
-    <Page title="Results" ctx={exp.data ? `${exp.data.policy_name} v${exp.data.policy_version} · ${copy.strategy[exp.data.strategy]} · seed ${exp.data.seed}` : undefined}
+    <Page title="Results" lede={copy.lede.results} ctx={exp.data ? `${exp.data.policy_name} v${exp.data.policy_version} · ${copy.strategy[exp.data.strategy]} · seed ${exp.data.seed}` : undefined}
       actions={<ExperimentPicker value={eid} onChange={(v) => setSp(v ? { experiment: v } : {})} />}>
       <Tabs tabs={TABS} value={tab} onChange={setTab} />
-      {tab === 'Benchmarks' ? <Benchmarks /> : !eid ? <div className="empty">Select an experiment to review its cases, findings, metrics and reports.</div> : exp.isLoading ? <Loading /> :
+      <p className="tabhelp">{copy.results.tabHelp[tab]}</p>
+      {tab === 'Benchmarks' ? <Benchmarks /> : !eid ? <div className="empty">Choose an experiment in the menu at the top right. Nothing listed yet? <Link to="/">Run the sample check</Link>.</div> : exp.isLoading ? <Loading /> :
         exp.error ? <ErrorBanner error={exp.error as Error} onRetry={() => exp.refetch()} /> : exp.data && (
           tab === 'Cases' ? <Cases exp={exp.data} /> : tab === 'Findings' ? <Findings eid={eid} /> : tab === 'Metrics' ? <Metrics eid={eid} /> : <Reports eid={eid} status={exp.data.status} />)}
     </Page>
@@ -35,13 +36,13 @@ export default function Results() {
 }
 
 function Cases({ exp }: { exp: NonNullable<ReturnType<typeof useApi<import('../api/types').Experiment>>['data']> }) {
-  const [diff, setDiff] = useState(false); const [adapter, setAdapter] = useState(''); const [origin, setOrigin] = useState(''); const [oo, setOo] = useState(''); const [wit, setWit] = useState(false);
+  const [qs] = useSearchParams(); const [diff, setDiff] = useState(qs.get('diff') === '1'); const [adapter, setAdapter] = useState(''); const [origin, setOrigin] = useState(''); const [oo, setOo] = useState(''); const [wit, setWit] = useState(false);
   const { sort, toggle } = useSort('ordinal:asc'); const [open, setOpen] = useState<string | null>(null);
   const list = usePaged(['cases', exp.id, diff, adapter, origin, oo, wit, sort], (cursor) => api.listCases(exp.id, { diverges: diff ? true : undefined, adapter_id: adapter || undefined, origin: origin || undefined, oracle_outcome: oo || undefined, has_witness: wit ? true : undefined, sort, limit: 100, cursor }), true, exp.status === 'running' ? 3000 : false);
   const cols = [
     { key: 'n', header: '#', sort: 'ordinal', num: true, render: (c: CaseRow) => c.ordinal },
     { key: 'o', header: 'Origin', render: (c: CaseRow) => c.mr_id ? `${c.origin} (${c.mr_id})` : c.origin },
-    { key: 'or', header: 'Oracle', sort: 'oracle_outcome', render: (c: CaseRow) => <Outcome v={c.oracle_outcome} /> },
+    { key: 'or', header: 'Policy says', sort: 'oracle_outcome', render: (c: CaseRow) => <Outcome v={c.oracle_outcome} /> },
     ...exp.adapters.filter((a) => !adapter || a.id === adapter).map((a) => ({ key: a.id, header: a.name, render: (c: CaseRow) => <Outcome v={c.results.find((r) => r.adapter_id === a.id)?.outcome} /> })),
     { key: 'd', header: 'Differs', render: (c: CaseRow) => <Differs v={c.diverges} /> }, { key: 'w', header: 'Witness', render: (c: CaseRow) => (c.has_witness ? <span className="chip ok">yes</span> : <span className="muted">—</span>) },
   ];
@@ -51,7 +52,7 @@ function Cases({ exp }: { exp: NonNullable<ReturnType<typeof useApi<import('../a
         <label className="inline"><input type="checkbox" checked={diff} onChange={(e) => setDiff(e.target.checked)} />Differing only</label>
         <label className="inline">Adapter <select value={adapter} onChange={(e) => setAdapter(e.target.value)}><option value="">All</option>{exp.adapters.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</select></label>
         <label className="inline">Origin <select value={origin} onChange={(e) => setOrigin(e.target.value)}><option value="">All</option>{['boundary', 'random', 'metamorphic', 'supplied'].map((o) => <option key={o}>{o}</option>)}</select></label>
-        <label className="inline">Oracle <select value={oo} onChange={(e) => setOo(e.target.value)}><option value="">All</option><option value="ALLOW">Allow</option><option value="DENY">Deny</option></select></label>
+        <label className="inline">Policy says <select value={oo} onChange={(e) => setOo(e.target.value)}><option value="">All</option><option value="ALLOW">Allow</option><option value="DENY">Deny</option></select></label>
         <label className="inline"><input type="checkbox" checked={wit} onChange={(e) => setWit(e.target.checked)} />Has witness</label>
       </div>
       <ErrorBanner error={list.error} onRetry={() => list.refetch()} />

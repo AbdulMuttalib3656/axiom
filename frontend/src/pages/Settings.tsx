@@ -9,7 +9,7 @@ export default function Settings() {
   const { theme, setTheme } = useTheme();
   const c = cfg.data;
   return (
-    <Page title={copy.settings.title}>
+    <Page title={copy.settings.title} lede={copy.lede.settings}>
       <ErrorBanner error={(cfg.error ?? health.error ?? prov.error) as Error | null} onRetry={() => { void cfg.refetch(); void health.refetch(); void prov.refetch(); }} />
       {!c ? (cfg.isLoading ? <Loading /> : null) : (
         <div className="cols2">

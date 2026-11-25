@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError } from './api/http';
 
@@ -42,8 +42,19 @@ export function useSort(initial: string) {
   return { sort, toggle, setSort };
 }
 
+// One shared theme for every component (sidebar toggle and Settings stay in sync). Light by default.
+type Theme = 'dark' | 'light';
+const themeListeners = new Set<() => void>();
+let currentTheme: Theme = (typeof localStorage !== 'undefined' && (localStorage.getItem('axiom.theme') as Theme)) || 'light';
+function applyTheme(t: Theme) { currentTheme = t; document.documentElement.dataset.theme = t; localStorage.setItem('axiom.theme', t); themeListeners.forEach((f) => f()); }
 export function useTheme() {
-  const [theme, setTheme] = useState<'dark' | 'light'>(() => (localStorage.getItem('axiom.theme') as 'dark' | 'light') || 'dark');
-  useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem('axiom.theme', theme); }, [theme]);
-  return { theme, setTheme };
+  const theme = useSyncExternalStore((cb) => { themeListeners.add(cb); return () => themeListeners.delete(cb); }, () => currentTheme);
+  useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
+  return { theme, setTheme: applyTheme };
+}
+
+/** A boolean remembered in localStorage (for example, whether the introduction is collapsed). */
+export function useStoredFlag(key: string, initial: boolean): [boolean, (v: boolean) => void] {
+  const [v, setV] = useState<boolean>(() => { const s = localStorage.getItem(key); return s === null ? initial : s === '1'; });
+  return [v, (x: boolean) => { setV(x); localStorage.setItem(key, x ? '1' : '0'); }];
 }

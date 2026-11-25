@@ -13,14 +13,15 @@ export default function Adapters() {
   const [sel, setSel] = useState<string | null>(null); const [showReg, setShowReg] = useState(false);
   const external = useApi(['adapters-ext-count'], () => api.listAdapters({ category: 'external', limit: 1 }));
   return (
-    <Page title={copy.adapters.title} actions={<button className="primary" onClick={() => setShowReg((s) => !s)}>{copy.adapters.register}</button>}>
+    <Page title={copy.adapters.title} lede={copy.lede.adapters} actions={<button className="primary" onClick={() => setShowReg((s) => !s)}>{copy.adapters.register}</button>}>
       {showReg && <Register onDone={(a) => { setShowReg(false); setSel(a.id); }} />}
       <div className="row">
         <label className="inline">Kind <select value={kind} onChange={(e) => setKind(e.target.value)}><option value="">All</option><option value="builtin">Built-in</option><option value="http">HTTP</option><option value="process">Process</option></select></label>
         <label className="inline">Category <select value={cat} onChange={(e) => setCat(e.target.value)}><option value="">All</option>{Object.entries(copy.adapters.category).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
         <label className="inline">Enabled <select value={en} onChange={(e) => setEn(e.target.value)}><option value="">All</option><option value="true">Enabled</option><option value="false">Disabled</option></select></label>
       </div>
-      {external.data && external.data.items.length === 0 && <div className="hint">{copy.adapters.empty} Built-in adapters are listed below.</div>}
+      {external.data && external.data.items.length === 0 && (
+        <div className="banner info"><div className="grow"><strong>{copy.adapters.empty}</strong> The built-in implementations below are ready to use. To test your own system, run a small adapter next to it (for Open Policy Agent: <code>python adapters_example/opa_adapter.py --port 9200</code>) and register its URL with “Register adapter”.</div></div>)}
       <ErrorBanner error={list.error} onRetry={() => list.refetch()} />
       <div className={sel ? 'cols2' : ''}>
         <DataTable rows={list.items} rowKey={(a) => a.id} sort={sort} onSort={toggle} loading={list.loading} more={list.more} onMore={() => list.loadMore()} loadingMore={list.loadingMore} onRow={(a) => setSel(a.id)} selected={sel} cols={[

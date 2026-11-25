@@ -15,13 +15,13 @@ export default function Comparison() {
   const c = cmp.data;
   const name = (id: string) => c?.adapters.find((a) => a.id === id)?.name ?? id.slice(0, 8);
   return (
-    <Page title={copy.comparison.title} ctx={exp.data ? `${exp.data.policy_name} v${exp.data.policy_version} · ${exp.data.counts.cases} cases` : undefined} actions={<ExperimentPicker value={eid} onChange={(v) => { setSp(v ? { experiment: v } : {}); setDrill(null); }} />}>
+    <Page title={copy.comparison.title} lede={copy.lede.comparison} ctx={exp.data ? `${exp.data.policy_name} v${exp.data.policy_version} · ${exp.data.counts.cases} cases` : undefined} actions={<ExperimentPicker value={eid} onChange={(v) => { setSp(v ? { experiment: v } : {}); setDrill(null); }} />}>
       {!eid ? <div className="empty">{copy.comparison.empty}</div> : cmp.isLoading ? <Loading /> : cmp.error ? <ErrorBanner error={cmp.error as Error} onRetry={() => cmp.refetch()} /> : c && (
         c.adapters.length < 2 ? <div className="empty">{copy.comparison.empty}</div> : (
           <>
             <Panel title="Agreement matrix">
-              <div className="tablewrap"><table className="matrix"><thead><tr><th>Implementation</th><th>Oracle</th>{c.adapters.map((a) => <th key={a.id}>{a.name}</th>)}</tr></thead><tbody>
-                <tr><th>Oracle</th><td className="muted">—</td>{c.adapters.map((a) => { const v = c.vs_oracle.find((x) => x.adapter_id === a.id)!; return <Cell key={a.id} agree={v.agree} diff={v.diverge} err={v.error} onClick={() => setDrill({ adapter: a.id, label: `${a.name} against the oracle` })} />; })}</tr>
+              <div className="tablewrap"><table className="matrix"><thead><tr><th>Implementation</th><th>Policy (oracle)</th>{c.adapters.map((a) => <th key={a.id}>{a.name}</th>)}</tr></thead><tbody>
+                <tr><th>Policy (oracle)</th><td className="muted">—</td>{c.adapters.map((a) => { const v = c.vs_oracle.find((x) => x.adapter_id === a.id)!; return <Cell key={a.id} agree={v.agree} diff={v.diverge} err={v.error} onClick={() => setDrill({ adapter: a.id, label: `${a.name} against the oracle` })} />; })}</tr>
                 {c.adapters.map((r) => (
                   <tr key={r.id}><th>{r.name}</th>
                     {(() => { const v = c.vs_oracle.find((x) => x.adapter_id === r.id)!; return <Cell agree={v.agree} diff={v.diverge} err={v.error} onClick={() => setDrill({ adapter: r.id, label: `${r.name} against the oracle` })} />; })()}

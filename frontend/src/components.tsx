@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useState } from 'react';
+import { Fragment, ReactNode, useEffect, useState } from 'react';
 import { ApiError } from './api/http';
 import { copy } from './copy';
 import { pretty } from './util';
@@ -107,6 +107,38 @@ export function Tabs({ tabs, value, onChange }: { tabs: string[]; value: string;
   return <div className="tabs" role="tablist">{tabs.map((t) => <button key={t} role="tab" aria-selected={t === value} className={t === value ? 'active' : ''} onClick={() => onChange(t)}>{t}</button>)}</div>;
 }
 export function Kv({ rows }: { rows: Array<[string, ReactNode]> }) {
-  return <dl className="kv">{rows.map(([k, v]) => <><dt key={`k${k}`}>{k}</dt><dd key={`v${k}`}>{v}</dd></>)}</dl>;
+  return <dl className="kv">{rows.map(([k, v]) => <Fragment key={k}><dt>{k}</dt><dd>{v}</dd></Fragment>)}</dl>;
 }
 export function Loading() { return <div className="empty">{copy.loading}</div>; }
+
+/** AXIOM mark: two halves of one disc, offset by a hair; the product finds where two "copies" stop lining up. */
+export function BrandMark({ size = 30 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="8" fill="var(--accent)" />
+      <path d="M16 7a9 9 0 0 0 0 18z" fill="var(--accent-contrast)" />
+      <path d="M17.5 7a9 9 0 0 1 0 18z" fill="var(--accent-contrast)" opacity=".55" transform="translate(0 1.4)" />
+    </svg>
+  );
+}
+
+const ICONS: Record<string, string> = {
+  home: 'M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+  policy: 'M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v5h5M9 13h7M9 17h5',
+  adapter: 'M9 3v5M15 3v5M7 8h10v4a5 5 0 0 1-10 0zM12 17v4',
+  play: 'M5 4.5v15a1 1 0 0 0 1.5.9l12.5-7.5a1 1 0 0 0 0-1.8L6.5 3.6A1 1 0 0 0 5 4.5z',
+  list: 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
+  lens: 'M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM16.5 16.5 21 21',
+  grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  gear: 'M12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1',
+  check: 'M5 12.5 10 17 19 7', download: 'M12 4v11M7 10l5 5 5-5M5 20h14', spark: 'M12 3v4M12 17v4M3 12h4M17 12h4',
+};
+export function Icon({ name, size = 18 }: { name: string; size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ICONS[name] ?? ''} /></svg>;
+}
+
+/** A word from the glossary: dotted underline, definition on hover and for screen readers. */
+export function Term({ k, children }: { k: string; children?: ReactNode }) {
+  const def = copy.glossary[k];
+  return <span className="term" title={def}>{children ?? k}</span>;
+}
