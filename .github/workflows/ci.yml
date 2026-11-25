@@ -1,0 +1,79 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OPA (enables the live OPA adapter tests)
+        uses: open-policy-agent/setup-opa@v2
+        with:
+          version: latest
+      - name: Install
+        run: python scripts/setup.py --dev
+      - name: Backend tests
+        working-directory: backend
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then PY=../.venv/Scripts/python.exe; else PY=../.venv/bin/python; fi
+          $PY -m pytest -q -p no:logging
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: python scripts/setup.py
+      - working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          npm test
+
+  # Example of using AXIOM as a gate: the reference implementations must agree with the oracle,
+  # and a known-faulty implementation must be caught (exit code 1), with a JUnit report attached.
+  axiom-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/setup.py
+      - name: Reference implementations agree
+        working-directory: backend
+        run: ../.venv/bin/python -m axiom check --policy ../examples/policies/transfer-v1.json --adapter ref_vm --adapter ref_sql --cases 2000 --junit ../axiom-reference.xml
+      - name: Seeded fault is detected
+        working-directory: backend
+        run: |
+          set +e
+          ../.venv/bin/python -m axiom check --policy ../examples/policies/transfer-v1.json --adapter fault.transfer.T2.01 --cases 2000 --junit ../axiom-fault.xml --export-witnesses ../witnesses
+          test $? -eq 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: axiom-reports
+          path: |
+            axiom-*.xml
+            witnesses/

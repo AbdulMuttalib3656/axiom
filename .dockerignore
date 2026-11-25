@@ -1,0 +1,17 @@
+.git
+.venv
+venv
+**/node_modules
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.hypothesis
+data
+evidence
+frontend/dist
+adapters_example/bin
+.env
+*.db
+*.db-wal
+*.db-shm
+AXIOM_READY.zip
