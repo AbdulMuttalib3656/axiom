@@ -1,0 +1,6 @@
+✓ 94 modules transformed.
+dist/index.html                   0.67 kB │ gzip:  0.43 kB
+dist/assets/index-BOEeAv34.css    9.05 kB │ gzip:  2.61 kB
+dist/assets/index-B93Q9mho.js   292.19 kB │ gzip: 89.01 kB
+✓ built in 12.41s
+tsc --noEmit: no errors

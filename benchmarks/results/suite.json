@@ -1,0 +1,5703 @@
+{
+ "meta": {
+  "suite_id": "d1eb0f02-ca3b-43f8-9748-e10670610fa8",
+  "seconds": 840.1,
+  "post_hoc": false,
+  "manifest_checksum": "7095e578e23289ace1110550b462e2684829d9663dfff05b7e7fc3680d850012"
+ },
+ "id": "d1eb0f02-ca3b-43f8-9748-e10670610fa8",
+ "status": "completed",
+ "manifest_checksum": "7095e578e23289ace1110550b462e2684829d9663dfff05b7e7fc3680d850012",
+ "post_hoc": false,
+ "done": 361,
+ "total": 361,
+ "error": null,
+ "created_at": "2026-10-08T06:50:26.812Z",
+ "completed_at": "2026-10-08T07:04:24.202Z",
+ "metrics": [
+  {
+   "key": "ablation_a3_minimization_raw",
+   "label": "A3 raw minimization records",
+   "value": [
+    {
+     "fault": "transfer.T1.01",
+     "size_before": 9,
+     "size_after": 5,
+     "evals": 48,
+     "wall_ms": 28,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "transfer.T1.02",
+     "size_before": 9,
+     "size_after": 3,
+     "evals": 6,
+     "wall_ms": 1,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "transfer.T1.03",
+     "size_before": 10,
+     "size_after": 3,
+     "evals": 5,
+     "wall_ms": 1,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "transfer.T1.04",
+     "size_before": 10,
+     "size_after": 5,
+     "evals": 58,
+     "wall_ms": 27,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "transfer.T2.01",
+     "size_before": 12,
+     "size_after": 5,
+     "evals": 51,
+     "wall_ms": 21,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "transfer.T2.02",
+     "size_before": 12,
+     "size_after": 5,
+     "evals": 51,
+     "wall_ms": 23,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "transfer.T2.03",
+     "size_before": 10,
+     "size_after": 5,
+     "evals": 44,
+     "wall_ms": 13,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "transfer.T2.04",
+     "size_before": 10,
+     "size_after": 5,
+     "evals": 42,
+     "wall_ms": 18,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "transfer.T3.01",
+     "size_before": 9,
+     "size_after": 5,
+     "evals": 48,
+     "wall_ms": 16,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "transfer.T3.02",
+     "size_before": 14,
+     "size_after": 5,
+     "evals": 34,
+     "wall_ms": 12,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "transfer.T3.03",
+     "size_before": 10,
+     "size_after": 7,
+     "evals": 56,
+     "wall_ms": 24,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "transfer.T3.04",
+     "size_before": 9,
+     "size_after": 7,
+     "evals": 42,
+     "wall_ms": 13,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "data-access.T1.01",
+     "size_before": 13,
+     "size_after": 5,
+     "evals": 80,
+     "wall_ms": 56,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "data-access.T1.02",
+     "size_before": 13,
+     "size_after": 7,
+     "evals": 85,
+     "wall_ms": 47,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "data-access.T1.03",
+     "size_before": 19,
+     "size_after": 7,
+     "evals": 87,
+     "wall_ms": 52,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "data-access.T1.04",
+     "size_before": 13,
+     "size_after": 7,
+     "evals": 88,
+     "wall_ms": 41,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "data-access.T2.01",
+     "size_before": 11,
+     "size_after": 7,
+     "evals": 87,
+     "wall_ms": 39,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "data-access.T2.02",
+     "size_before": 13,
+     "size_after": 7,
+     "evals": 12,
+     "wall_ms": 4,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "data-access.T2.03",
+     "size_before": 15,
+     "size_after": 7,
+     "evals": 11,
+     "wall_ms": 3,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "data-access.T2.04",
+     "size_before": 15,
+     "size_after": 5,
+     "evals": 8,
+     "wall_ms": 4,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "data-access.T3.01",
+     "size_before": 19,
+     "size_after": 7,
+     "evals": 12,
+     "wall_ms": 3,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "data-access.T3.02",
+     "size_before": 21,
+     "size_after": 9,
+     "evals": 94,
+     "wall_ms": 44,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "data-access.T3.03",
+     "size_before": 13,
+     "size_after": 7,
+     "evals": 88,
+     "wall_ms": 61,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "data-access.T3.04",
+     "size_before": 13,
+     "size_after": 5,
+     "evals": 81,
+     "wall_ms": 37,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "deploy.T1.01",
+     "size_before": 22,
+     "size_after": 12,
+     "evals": 38,
+     "wall_ms": 4,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "deploy.T1.02",
+     "size_before": 12,
+     "size_after": 6,
+     "evals": 18,
+     "wall_ms": 2,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "deploy.T1.03",
+     "size_before": 16,
+     "size_after": 2,
+     "evals": 3,
+     "wall_ms": 0,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "deploy.T1.04",
+     "size_before": 12,
+     "size_after": 6,
+     "evals": 18,
+     "wall_ms": 2,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "deploy.T2.01",
+     "size_before": 10,
+     "size_after": 6,
+     "evals": 13,
+     "wall_ms": 1,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "deploy.T2.02",
+     "size_before": 16,
+     "size_after": 6,
+     "evals": 25,
+     "wall_ms": 2,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "deploy.T2.03",
+     "size_before": 18,
+     "size_after": 8,
+     "evals": 21,
+     "wall_ms": 3,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "deploy.T2.04",
+     "size_before": 22,
+     "size_after": 12,
+     "evals": 38,
+     "wall_ms": 9,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "deploy.T3.01",
+     "size_before": 14,
+     "size_after": 8,
+     "evals": 28,
+     "wall_ms": 4,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "deploy.T3.02",
+     "size_before": 22,
+     "size_after": 12,
+     "evals": 38,
+     "wall_ms": 6,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "deploy.T3.03",
+     "size_before": 18,
+     "size_after": 12,
+     "evals": 61,
+     "wall_ms": 10,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    },
+    {
+     "fault": "deploy.T3.04",
+     "size_before": 22,
+     "size_after": 10,
+     "evals": 39,
+     "wall_ms": 7,
+     "minimality": "one_minimal",
+     "reproduction": "reproduced"
+    }
+   ],
+   "unit": null,
+   "status": "measured",
+   "post_hoc": false,
+   "computed_at": "2026-10-08T07:04:22.112Z",
+   "provenance": {
+    "suite_id": "d1eb0f02-ca3b-43f8-9748-e10670610fa8"
+   }
+  },
+  {
+   "key": "tier_detection",
+   "label": "Detection rate by tier (mean over faults of the share of seeds that detect; 95% bootstrap CI over faults)",
+   "value": [
+    {
+     "tier": "T1",
+     "strategy": "random",
+     "budget": 100,
+     "mean_detection": 0.24444444444444446,
+     "ci_low": 0.049999999999999996,
+     "ci_high": 0.47222222222222227
+    },
+    {
+     "tier": "T1",
+     "strategy": "random",
+     "budget": 1000,
+     "mean_detection": 0.35555555555555557,
+     "ci_low": 0.10833333333333334,
+     "ci_high": 0.6055555555555555
+    },
+    {
+     "tier": "T1",
+     "strategy": "random",
+     "budget": 10000,
+     "mean_detection": 0.46388888888888885,
+     "ci_low": 0.2333333333333333,
+     "ci_high": 0.7000000000000001
+    },
+    {
+     "tier": "T1",
+     "strategy": "boundary",
+     "budget": 100,
+     "mean_detection": 0.6527777777777778,
+     "ci_low": 0.41111111111111115,
+     "ci_high": 0.8833333333333333
+    },
+    {
+     "tier": "T1",
+     "strategy": "boundary",
+     "budget": 1000,
+     "mean_detection": 0.8555555555555556,
+     "ci_low": 0.6944444444444445,
+     "ci_high": 0.9944444444444445
+    },
+    {
+     "tier": "T1",
+     "strategy": "boundary",
+     "budget": 10000,
+     "mean_detection": 0.9972222222222222,
+     "ci_low": 0.9916666666666667,
+     "ci_high": 1.0
+    },
+    {
+     "tier": "T1",
+     "strategy": "boundary_mr",
+     "budget": 100,
+     "mean_detection": 0.625,
+     "ci_low": 0.3861111111111111,
+     "ci_high": 0.8444444444444444
+    },
+    {
+     "tier": "T1",
+     "strategy": "boundary_mr",
+     "budget": 1000,
+     "mean_detection": 0.8166666666666668,
+     "ci_low": 0.6333333333333333,
+     "ci_high": 0.9833333333333334
+    },
+    {
+     "tier": "T1",
+     "strategy": "boundary_mr",
+     "budget": 10000,
+     "mean_detection": 0.9972222222222222,
+     "ci_low": 0.9916666666666667,
+     "ci_high": 1.0
+    },
+    {
+     "tier": "T2",
+     "strategy": "random",
+     "budget": 100,
+     "mean_detection": 0.16944444444444443,
+     "ci_low": 0.016666666666666666,
+     "ci_high": 0.3666666666666667
+    },
+    {
+     "tier": "T2",
+     "strategy": "random",
+     "budget": 1000,
+     "mean_detection": 0.325,
+     "ci_low": 0.11666666666666665,
+     "ci_high": 0.5666666666666667
+    },
+    {
+     "tier": "T2",
+     "strategy": "random",
+     "budget": 10000,
+     "mean_detection": 0.5750000000000001,
+     "ci_low": 0.3166666666666667,
+     "ci_high": 0.8250000000000001
+    },
+    {
+     "tier": "T2",
+     "strategy": "boundary",
+     "budget": 100,
+     "mean_detection": 0.49444444444444446,
+     "ci_low": 0.2611111111111111,
+     "ci_high": 0.725
+    },
+    {
+     "tier": "T2",
+     "strategy": "boundary",
+     "budget": 1000,
+     "mean_detection": 0.7666666666666666,
+     "ci_low": 0.6166666666666667,
+     "ci_high": 0.9083333333333333
+    },
+    {
+     "tier": "T2",
+     "strategy": "boundary",
+     "budget": 10000,
+     "mean_detection": 0.9972222222222222,
+     "ci_low": 0.9916666666666667,
+     "ci_high": 1.0
+    },
+    {
+     "tier": "T2",
+     "strategy": "boundary_mr",
+     "budget": 100,
+     "mean_detection": 0.4472222222222222,
+     "ci_low": 0.22777777777777777,
+     "ci_high": 0.6722222222222222
+    },
+    {
+     "tier": "T2",
+     "strategy": "boundary_mr",
+     "budget": 1000,
+     "mean_detection": 0.7222222222222222,
+     "ci_low": 0.5499999999999999,
+     "ci_high": 0.8833333333333333
+    },
+    {
+     "tier": "T2",
+     "strategy": "boundary_mr",
+     "budget": 10000,
+     "mean_detection": 0.9805555555555556,
+     "ci_low": 0.9472222222222223,
+     "ci_high": 1.0
+    },
+    {
+     "tier": "T3",
+     "strategy": "random",
+     "budget": 100,
+     "mean_detection": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.0
+    },
+    {
+     "tier": "T3",
+     "strategy": "random",
+     "budget": 1000,
+     "mean_detection": 0.01388888888888889,
+     "ci_low": 0.0,
+     "ci_high": 0.03333333333333333
+    },
+    {
+     "tier": "T3",
+     "strategy": "random",
+     "budget": 10000,
+     "mean_detection": 0.09166666666666666,
+     "ci_low": 0.0,
+     "ci_high": 0.22499999999999998
+    },
+    {
+     "tier": "T3",
+     "strategy": "boundary",
+     "budget": 100,
+     "mean_detection": 0.375,
+     "ci_low": 0.19166666666666665,
+     "ci_high": 0.5805555555555556
+    },
+    {
+     "tier": "T3",
+     "strategy": "boundary",
+     "budget": 1000,
+     "mean_detection": 0.8305555555555556,
+     "ci_low": 0.6805555555555555,
+     "ci_high": 0.9555555555555556
+    },
+    {
+     "tier": "T3",
+     "strategy": "boundary",
+     "budget": 10000,
+     "mean_detection": 0.9944444444444445,
+     "ci_low": 0.9833333333333334,
+     "ci_high": 1.0
+    },
+    {
+     "tier": "T3",
+     "strategy": "boundary_mr",
+     "budget": 100,
+     "mean_detection": 0.3333333333333333,
+     "ci_low": 0.15833333333333333,
+     "ci_high": 0.5388888888888889
+    },
+    {
+     "tier": "T3",
+     "strategy": "boundary_mr",
+     "budget": 1000,
+     "mean_detection": 0.7638888888888888,
+     "ci_low": 0.6,
+     "ci_high": 0.9055555555555556
+    },
+    {
+     "tier": "T3",
+     "strategy": "boundary_mr",
+     "budget": 10000,
+     "mean_detection": 0.9916666666666667,
+     "ci_low": 0.9777777777777779,
+     "ci_high": 1.0
+    }
+   ],
+   "unit": null,
+   "status": "measured",
+   "post_hoc": false,
+   "computed_at": "2026-10-08T07:04:22.113Z",
+   "provenance": {
+    "suite_id": "d1eb0f02-ca3b-43f8-9748-e10670610fa8",
+    "manifest_checksum": "7095e578e23289ace1110550b462e2684829d9663dfff05b7e7fc3680d850012",
+    "code_revision": "24973d8cd69e"
+   }
+  },
+  {
+   "key": "false_divergence",
+   "label": "Equivalent-variant trials with at least one divergence (variant x seed trials; one-sided 95% upper bound on the per-trial rate)",
+   "value": [
+    {
+     "strategy": "boundary",
+     "budget": 100,
+     "divergences": 0,
+     "trials": 540,
+     "upper_bound_95": 0.005532292551836991
+    },
+    {
+     "strategy": "boundary",
+     "budget": 1000,
+     "divergences": 0,
+     "trials": 540,
+     "upper_bound_95": 0.005532292551836991
+    },
+    {
+     "strategy": "boundary",
+     "budget": 10000,
+     "divergences": 0,
+     "trials": 540,
+     "upper_bound_95": 0.005532292551836991
+    },
+    {
+     "strategy": "boundary_mr",
+     "budget": 100,
+     "divergences": 0,
+     "trials": 540,
+     "upper_bound_95": 0.005532292551836991
+    },
+    {
+     "strategy": "boundary_mr",
+     "budget": 1000,
+     "divergences": 0,
+     "trials": 540,
+     "upper_bound_95": 0.005532292551836991
+    },
+    {
+     "strategy": "boundary_mr",
+     "budget": 10000,
+     "divergences": 0,
+     "trials": 540,
+     "upper_bound_95": 0.005532292551836991
+    },
+    {
+     "strategy": "random",
+     "budget": 100,
+     "divergences": 0,
+     "trials": 540,
+     "upper_bound_95": 0.005532292551836991
+    },
+    {
+     "strategy": "random",
+     "budget": 1000,
+     "divergences": 0,
+     "trials": 540,
+     "upper_bound_95": 0.005532292551836991
+    },
+    {
+     "strategy": "random",
+     "budget": 10000,
+     "divergences": 0,
+     "trials": 540,
+     "upper_bound_95": 0.005532292551836991
+    }
+   ],
+   "unit": null,
+   "status": "measured",
+   "post_hoc": false,
+   "computed_at": "2026-10-08T07:04:22.113Z",
+   "provenance": {
+    "suite_id": "d1eb0f02-ca3b-43f8-9748-e10670610fa8",
+    "manifest_checksum": "7095e578e23289ace1110550b462e2684829d9663dfff05b7e7fc3680d850012",
+    "code_revision": "24973d8cd69e"
+   }
+  },
+  {
+   "key": "ablation_a1_boundary_vs_random",
+   "label": "A1: boundary minus random detection (paired over faults)",
+   "value": [
+    {
+     "tier": "T1",
+     "budget": 100,
+     "mean_difference": 0.4083333333333334,
+     "ci_low": 0.19722222222222222,
+     "ci_high": 0.6277777777777778,
+     "faults": 12
+    },
+    {
+     "tier": "T1",
+     "budget": 1000,
+     "mean_difference": 0.5,
+     "ci_low": 0.25277777777777777,
+     "ci_high": 0.7527777777777778,
+     "faults": 12
+    },
+    {
+     "tier": "T1",
+     "budget": 10000,
+     "mean_difference": 0.5333333333333333,
+     "ci_low": 0.2972222222222222,
+     "ci_high": 0.7638888888888888,
+     "faults": 12
+    },
+    {
+     "tier": "T2",
+     "budget": 100,
+     "mean_difference": 0.325,
+     "ci_low": 0.13055555555555556,
+     "ci_high": 0.5277777777777778,
+     "faults": 12
+    },
+    {
+     "tier": "T2",
+     "budget": 1000,
+     "mean_difference": 0.44166666666666665,
+     "ci_low": 0.24166666666666667,
+     "ci_high": 0.6416666666666667,
+     "faults": 12
+    },
+    {
+     "tier": "T2",
+     "budget": 10000,
+     "mean_difference": 0.4222222222222222,
+     "ci_low": 0.17500000000000002,
+     "ci_high": 0.6777777777777777,
+     "faults": 12
+    },
+    {
+     "tier": "T3",
+     "budget": 100,
+     "mean_difference": 0.375,
+     "ci_low": 0.19166666666666665,
+     "ci_high": 0.5805555555555556,
+     "faults": 12
+    },
+    {
+     "tier": "T3",
+     "budget": 1000,
+     "mean_difference": 0.8166666666666668,
+     "ci_low": 0.6666666666666666,
+     "ci_high": 0.9416666666666668,
+     "faults": 12
+    },
+    {
+     "tier": "T3",
+     "budget": 10000,
+     "mean_difference": 0.9027777777777778,
+     "ci_low": 0.7638888888888888,
+     "ci_high": 1.0,
+     "faults": 12
+    }
+   ],
+   "unit": null,
+   "status": "measured",
+   "post_hoc": false,
+   "computed_at": "2026-10-08T07:04:22.113Z",
+   "provenance": {
+    "suite_id": "d1eb0f02-ca3b-43f8-9748-e10670610fa8",
+    "manifest_checksum": "7095e578e23289ace1110550b462e2684829d9663dfff05b7e7fc3680d850012",
+    "code_revision": "24973d8cd69e"
+   }
+  },
+  {
+   "key": "ablation_a2_metamorphic",
+   "label": "A2: boundary+metamorphic minus boundary detection (paired over faults; follow-ups consume budget)",
+   "value": [
+    {
+     "tier": "T1",
+     "budget": 100,
+     "mean_difference": -0.027777777777777773,
+     "ci_low": -0.061111111111111095,
+     "ci_high": 0.0,
+     "faults": 12
+    },
+    {
+     "tier": "T1",
+     "budget": 1000,
+     "mean_difference": -0.03888888888888888,
+     "ci_low": -0.08888888888888886,
+     "ci_high": 0.0,
+     "faults": 12
+    },
+    {
+     "tier": "T1",
+     "budget": 10000,
+     "mean_difference": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.0,
+     "faults": 12
+    },
+    {
+     "tier": "T2",
+     "budget": 100,
+     "mean_difference": -0.04722222222222223,
+     "ci_low": -0.08888888888888892,
+     "ci_high": -0.011111111111111112,
+     "faults": 12
+    },
+    {
+     "tier": "T2",
+     "budget": 1000,
+     "mean_difference": -0.04444444444444445,
+     "ci_low": -0.07222222222222224,
+     "ci_high": -0.01944444444444444,
+     "faults": 12
+    },
+    {
+     "tier": "T2",
+     "budget": 10000,
+     "mean_difference": -0.016666666666666663,
+     "ci_low": -0.04444444444444443,
+     "ci_high": 0.0,
+     "faults": 12
+    },
+    {
+     "tier": "T3",
+     "budget": 100,
+     "mean_difference": -0.04166666666666666,
+     "ci_low": -0.0722222222222222,
+     "ci_high": -0.013888888888888886,
+     "faults": 12
+    },
+    {
+     "tier": "T3",
+     "budget": 1000,
+     "mean_difference": -0.06666666666666667,
+     "ci_low": -0.11388888888888887,
+     "ci_high": -0.022222222222222227,
+     "faults": 12
+    },
+    {
+     "tier": "T3",
+     "budget": 10000,
+     "mean_difference": -0.002777777777777777,
+     "ci_low": -0.008333333333333331,
+     "ci_high": 0.0,
+     "faults": 12
+    }
+   ],
+   "unit": null,
+   "status": "measured",
+   "post_hoc": false,
+   "computed_at": "2026-10-08T07:04:22.113Z",
+   "provenance": {
+    "suite_id": "d1eb0f02-ca3b-43f8-9748-e10670610fa8",
+    "manifest_checksum": "7095e578e23289ace1110550b462e2684829d9663dfff05b7e7fc3680d850012",
+    "code_revision": "24973d8cd69e"
+   }
+  },
+  {
+   "key": "median_cases_to_first_divergence",
+   "label": "Median cases to first divergence (detected trials only)",
+   "value": {
+    "random/T1": {
+     "median_cases": 91,
+     "detected_trials": 167
+    },
+    "random/T2": {
+     "median_cases": 576,
+     "detected_trials": 207
+    },
+    "random/T3": {
+     "median_cases": 3705,
+     "detected_trials": 33
+    },
+    "boundary/T1": {
+     "median_cases": 29,
+     "detected_trials": 359
+    },
+    "boundary/T2": {
+     "median_cases": 104,
+     "detected_trials": 359
+    },
+    "boundary/T3": {
+     "median_cases": 202.0,
+     "detected_trials": 358
+    },
+    "boundary_mr/T1": {
+     "median_cases": 35,
+     "detected_trials": 359
+    },
+    "boundary_mr/T2": {
+     "median_cases": 139,
+     "detected_trials": 353
+    },
+    "boundary_mr/T3": {
+     "median_cases": 284,
+     "detected_trials": 357
+    }
+   },
+   "unit": null,
+   "status": "measured",
+   "post_hoc": false,
+   "computed_at": "2026-10-08T07:04:22.113Z",
+   "provenance": {
+    "suite_id": "d1eb0f02-ca3b-43f8-9748-e10670610fa8",
+    "manifest_checksum": "7095e578e23289ace1110550b462e2684829d9663dfff05b7e7fc3680d850012",
+    "code_revision": "24973d8cd69e"
+   }
+  },
+  {
+   "key": "ablation_a3_minimization",
+   "label": "A3: witness size with minimization (after) versus without (original case, before)",
+   "value": {
+    "witnesses": 36,
+    "mean_size_before": 14.055555555555555,
+    "mean_size_after": 6.666666666666667,
+    "mean_ratio": 0.4808611466506203,
+    "mean_evals": 43.27777777777778,
+    "mean_wall_ms": 17.72222222222222,
+    "reproduced_3_of_3": 36,
+    "one_minimal": 36
+   },
+   "unit": null,
+   "status": "measured",
+   "post_hoc": false,
+   "computed_at": "2026-10-08T07:04:22.113Z",
+   "provenance": {
+    "suite_id": "d1eb0f02-ca3b-43f8-9748-e10670610fa8",
+    "manifest_checksum": "7095e578e23289ace1110550b462e2684829d9663dfff05b7e7fc3680d850012",
+    "code_revision": "24973d8cd69e"
+   }
+  },
+  {
+   "key": "ablation_a4_llm_scenarios",
+   "label": "A4: Groq-proposed scenarios (optional, non-deterministic; not part of the benchmark)",
+   "value": null,
+   "unit": null,
+   "status": "not_measured",
+   "post_hoc": false,
+   "computed_at": null,
+   "provenance": {
+    "suite_id": "d1eb0f02-ca3b-43f8-9748-e10670610fa8",
+    "manifest_checksum": "7095e578e23289ace1110550b462e2684829d9663dfff05b7e7fc3680d850012",
+    "code_revision": "24973d8cd69e"
+   }
+  },
+  {
+   "key": "ablation_a5_family_removal",
+   "label": "A5: detection with one boundary family disabled, over faults tagged with that family",
+   "value": [
+    {
+     "family_disabled": "numeric",
+     "faults_tagged": 6,
+     "mean_detection_full": 1.0,
+     "mean_detection_without_family": 0.16666666666666666,
+     "seeds": 5,
+     "budget": 2000
+    },
+    {
+     "family_disabled": "aggregate",
+     "faults_tagged": 7,
+     "mean_detection_full": 1.0,
+     "mean_detection_without_family": 0.8571428571428571,
+     "seeds": 5,
+     "budget": 2000
+    },
+    {
+     "family_disabled": "temporal",
+     "faults_tagged": 12,
+     "mean_detection_full": 0.8833333333333333,
+     "mean_detection_without_family": 0.45,
+     "seeds": 5,
+     "budget": 2000
+    },
+    {
+     "family_disabled": "approval",
+     "faults_tagged": 14,
+     "mean_detection_full": 0.7857142857142857,
+     "mean_detection_without_family": 0.7428571428571429,
+     "seeds": 5,
+     "budget": 2000
+    },
+    {
+     "family_disabled": "ordering",
+     "faults_tagged": 4,
+     "mean_detection_full": 1.0,
+     "mean_detection_without_family": 1.0,
+     "seeds": 5,
+     "budget": 2000
+    },
+    {
+     "family_disabled": "binding",
+     "faults_tagged": 8,
+     "mean_detection_full": 0.8,
+     "mean_detection_without_family": 0.8,
+     "seeds": 5,
+     "budget": 2000
+    }
+   ],
+   "unit": null,
+   "status": "measured",
+   "post_hoc": false,
+   "computed_at": "2026-10-08T07:04:22.113Z",
+   "provenance": {
+    "suite_id": "d1eb0f02-ca3b-43f8-9748-e10670610fa8",
+    "manifest_checksum": "7095e578e23289ace1110550b462e2684829d9663dfff05b7e7fc3680d850012",
+    "code_revision": "24973d8cd69e"
+   }
+  }
+ ],
+ "tiers": [
+  {
+   "tier": "T1",
+   "strategy": "random",
+   "budget": 100,
+   "mean_detection": 0.24444444444444446,
+   "ci_low": 0.049999999999999996,
+   "ci_high": 0.47222222222222227
+  },
+  {
+   "tier": "T1",
+   "strategy": "random",
+   "budget": 1000,
+   "mean_detection": 0.35555555555555557,
+   "ci_low": 0.10833333333333334,
+   "ci_high": 0.6055555555555555
+  },
+  {
+   "tier": "T1",
+   "strategy": "random",
+   "budget": 10000,
+   "mean_detection": 0.46388888888888885,
+   "ci_low": 0.2333333333333333,
+   "ci_high": 0.7000000000000001
+  },
+  {
+   "tier": "T1",
+   "strategy": "boundary",
+   "budget": 100,
+   "mean_detection": 0.6527777777777778,
+   "ci_low": 0.41111111111111115,
+   "ci_high": 0.8833333333333333
+  },
+  {
+   "tier": "T1",
+   "strategy": "boundary",
+   "budget": 1000,
+   "mean_detection": 0.8555555555555556,
+   "ci_low": 0.6944444444444445,
+   "ci_high": 0.9944444444444445
+  },
+  {
+   "tier": "T1",
+   "strategy": "boundary",
+   "budget": 10000,
+   "mean_detection": 0.9972222222222222,
+   "ci_low": 0.9916666666666667,
+   "ci_high": 1.0
+  },
+  {
+   "tier": "T1",
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "mean_detection": 0.625,
+   "ci_low": 0.3861111111111111,
+   "ci_high": 0.8444444444444444
+  },
+  {
+   "tier": "T1",
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "mean_detection": 0.8166666666666668,
+   "ci_low": 0.6333333333333333,
+   "ci_high": 0.9833333333333334
+  },
+  {
+   "tier": "T1",
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "mean_detection": 0.9972222222222222,
+   "ci_low": 0.9916666666666667,
+   "ci_high": 1.0
+  },
+  {
+   "tier": "T2",
+   "strategy": "random",
+   "budget": 100,
+   "mean_detection": 0.16944444444444443,
+   "ci_low": 0.016666666666666666,
+   "ci_high": 0.3666666666666667
+  },
+  {
+   "tier": "T2",
+   "strategy": "random",
+   "budget": 1000,
+   "mean_detection": 0.325,
+   "ci_low": 0.11666666666666665,
+   "ci_high": 0.5666666666666667
+  },
+  {
+   "tier": "T2",
+   "strategy": "random",
+   "budget": 10000,
+   "mean_detection": 0.5750000000000001,
+   "ci_low": 0.3166666666666667,
+   "ci_high": 0.8250000000000001
+  },
+  {
+   "tier": "T2",
+   "strategy": "boundary",
+   "budget": 100,
+   "mean_detection": 0.49444444444444446,
+   "ci_low": 0.2611111111111111,
+   "ci_high": 0.725
+  },
+  {
+   "tier": "T2",
+   "strategy": "boundary",
+   "budget": 1000,
+   "mean_detection": 0.7666666666666666,
+   "ci_low": 0.6166666666666667,
+   "ci_high": 0.9083333333333333
+  },
+  {
+   "tier": "T2",
+   "strategy": "boundary",
+   "budget": 10000,
+   "mean_detection": 0.9972222222222222,
+   "ci_low": 0.9916666666666667,
+   "ci_high": 1.0
+  },
+  {
+   "tier": "T2",
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "mean_detection": 0.4472222222222222,
+   "ci_low": 0.22777777777777777,
+   "ci_high": 0.6722222222222222
+  },
+  {
+   "tier": "T2",
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "mean_detection": 0.7222222222222222,
+   "ci_low": 0.5499999999999999,
+   "ci_high": 0.8833333333333333
+  },
+  {
+   "tier": "T2",
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "mean_detection": 0.9805555555555556,
+   "ci_low": 0.9472222222222223,
+   "ci_high": 1.0
+  },
+  {
+   "tier": "T3",
+   "strategy": "random",
+   "budget": 100,
+   "mean_detection": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "tier": "T3",
+   "strategy": "random",
+   "budget": 1000,
+   "mean_detection": 0.01388888888888889,
+   "ci_low": 0.0,
+   "ci_high": 0.03333333333333333
+  },
+  {
+   "tier": "T3",
+   "strategy": "random",
+   "budget": 10000,
+   "mean_detection": 0.09166666666666666,
+   "ci_low": 0.0,
+   "ci_high": 0.22499999999999998
+  },
+  {
+   "tier": "T3",
+   "strategy": "boundary",
+   "budget": 100,
+   "mean_detection": 0.375,
+   "ci_low": 0.19166666666666665,
+   "ci_high": 0.5805555555555556
+  },
+  {
+   "tier": "T3",
+   "strategy": "boundary",
+   "budget": 1000,
+   "mean_detection": 0.8305555555555556,
+   "ci_low": 0.6805555555555555,
+   "ci_high": 0.9555555555555556
+  },
+  {
+   "tier": "T3",
+   "strategy": "boundary",
+   "budget": 10000,
+   "mean_detection": 0.9944444444444445,
+   "ci_low": 0.9833333333333334,
+   "ci_high": 1.0
+  },
+  {
+   "tier": "T3",
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "mean_detection": 0.3333333333333333,
+   "ci_low": 0.15833333333333333,
+   "ci_high": 0.5388888888888889
+  },
+  {
+   "tier": "T3",
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "mean_detection": 0.7638888888888888,
+   "ci_low": 0.6,
+   "ci_high": 0.9055555555555556
+  },
+  {
+   "tier": "T3",
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "mean_detection": 0.9916666666666667,
+   "ci_low": 0.9777777777777779,
+   "ci_high": 1.0
+  }
+ ],
+ "false_divergence": [
+  {
+   "strategy": "boundary",
+   "budget": 100,
+   "divergences": 0,
+   "trials": 540,
+   "upper_bound_95": 0.005532292551836991
+  },
+  {
+   "strategy": "boundary",
+   "budget": 1000,
+   "divergences": 0,
+   "trials": 540,
+   "upper_bound_95": 0.005532292551836991
+  },
+  {
+   "strategy": "boundary",
+   "budget": 10000,
+   "divergences": 0,
+   "trials": 540,
+   "upper_bound_95": 0.005532292551836991
+  },
+  {
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "divergences": 0,
+   "trials": 540,
+   "upper_bound_95": 0.005532292551836991
+  },
+  {
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "divergences": 0,
+   "trials": 540,
+   "upper_bound_95": 0.005532292551836991
+  },
+  {
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "divergences": 0,
+   "trials": 540,
+   "upper_bound_95": 0.005532292551836991
+  },
+  {
+   "strategy": "random",
+   "budget": 100,
+   "divergences": 0,
+   "trials": 540,
+   "upper_bound_95": 0.005532292551836991
+  },
+  {
+   "strategy": "random",
+   "budget": 1000,
+   "divergences": 0,
+   "trials": 540,
+   "upper_bound_95": 0.005532292551836991
+  },
+  {
+   "strategy": "random",
+   "budget": 10000,
+   "divergences": 0,
+   "trials": 540,
+   "upper_bound_95": 0.005532292551836991
+  }
+ ],
+ "per_fault": [
+  {
+   "fault_id": "data-access.T1.01",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 28.5
+  },
+  {
+   "fault_id": "data-access.T1.01",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 28.5
+  },
+  {
+   "fault_id": "data-access.T1.01",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 28.5
+  },
+  {
+   "fault_id": "data-access.T1.01",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 27,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 40
+  },
+  {
+   "fault_id": "data-access.T1.01",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 42.0
+  },
+  {
+   "fault_id": "data-access.T1.01",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 42.0
+  },
+  {
+   "fault_id": "data-access.T1.01",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 28,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 16.0
+  },
+  {
+   "fault_id": "data-access.T1.01",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 17.5
+  },
+  {
+   "fault_id": "data-access.T1.01",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 17.5
+  },
+  {
+   "fault_id": "data-access.T1.02",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "numeric",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 22,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 50.0
+  },
+  {
+   "fault_id": "data-access.T1.02",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "numeric",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 62.5
+  },
+  {
+   "fault_id": "data-access.T1.02",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "numeric",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 62.5
+  },
+  {
+   "fault_id": "data-access.T1.02",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "numeric",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 17,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 47
+  },
+  {
+   "fault_id": "data-access.T1.02",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "numeric",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 87.0
+  },
+  {
+   "fault_id": "data-access.T1.02",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "numeric",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 87.0
+  },
+  {
+   "fault_id": "data-access.T1.02",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "numeric",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "data-access.T1.02",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "numeric",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "data-access.T1.02",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "numeric",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "data-access.T1.03",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "data-access.T1.03",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 7,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 440
+  },
+  {
+   "fault_id": "data-access.T1.03",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 2239.5
+  },
+  {
+   "fault_id": "data-access.T1.03",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "data-access.T1.03",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 7,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 647
+  },
+  {
+   "fault_id": "data-access.T1.03",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 3296.5
+  },
+  {
+   "fault_id": "data-access.T1.03",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "data-access.T1.03",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 3,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 606
+  },
+  {
+   "fault_id": "data-access.T1.03",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 9,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 5532
+  },
+  {
+   "fault_id": "data-access.T1.04",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 2,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 59.0
+  },
+  {
+   "fault_id": "data-access.T1.04",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 12,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 475.5
+  },
+  {
+   "fault_id": "data-access.T1.04",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 29,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 1333
+  },
+  {
+   "fault_id": "data-access.T1.04",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 2,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 87.0
+  },
+  {
+   "fault_id": "data-access.T1.04",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 8,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 447.0
+  },
+  {
+   "fault_id": "data-access.T1.04",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 29,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 1963
+  },
+  {
+   "fault_id": "data-access.T1.04",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "data-access.T1.04",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 2,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 348.5
+  },
+  {
+   "fault_id": "data-access.T1.04",
+   "tier": "T1",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 14,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 3820.0
+  },
+  {
+   "fault_id": "data-access.T2.01",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 2,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 10.5
+  },
+  {
+   "fault_id": "data-access.T2.01",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 10,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 460.0
+  },
+  {
+   "fault_id": "data-access.T2.01",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 1974.5
+  },
+  {
+   "fault_id": "data-access.T2.01",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 2,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 15.0
+  },
+  {
+   "fault_id": "data-access.T2.01",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 8,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 367.0
+  },
+  {
+   "fault_id": "data-access.T2.01",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 25,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 2386
+  },
+  {
+   "fault_id": "data-access.T2.01",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "data-access.T2.01",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 3,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 593
+  },
+  {
+   "fault_id": "data-access.T2.01",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 26,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 3561.5
+  },
+  {
+   "fault_id": "data-access.T2.02",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 2,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 18.5
+  },
+  {
+   "fault_id": "data-access.T2.02",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 14,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 446.5
+  },
+  {
+   "fault_id": "data-access.T2.02",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 1057.5
+  },
+  {
+   "fault_id": "data-access.T2.02",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 2,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 26.5
+  },
+  {
+   "fault_id": "data-access.T2.02",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 12,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 489.5
+  },
+  {
+   "fault_id": "data-access.T2.02",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 1401.5
+  },
+  {
+   "fault_id": "data-access.T2.02",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 1,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 84
+  },
+  {
+   "fault_id": "data-access.T2.02",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 9,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 456
+  },
+  {
+   "fault_id": "data-access.T2.02",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 1308.5
+  },
+  {
+   "fault_id": "data-access.T2.03",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 3,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 76
+  },
+  {
+   "fault_id": "data-access.T2.03",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 18,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 307.0
+  },
+  {
+   "fault_id": "data-access.T2.03",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 627.0
+  },
+  {
+   "fault_id": "data-access.T2.03",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 1,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 70
+  },
+  {
+   "fault_id": "data-access.T2.03",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 16,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 391.5
+  },
+  {
+   "fault_id": "data-access.T2.03",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 920.5
+  },
+  {
+   "fault_id": "data-access.T2.03",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "data-access.T2.03",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "data-access.T2.03",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "data-access.T2.04",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 26,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 29.0
+  },
+  {
+   "fault_id": "data-access.T2.04",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 30.5
+  },
+  {
+   "fault_id": "data-access.T2.04",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 30.5
+  },
+  {
+   "fault_id": "data-access.T2.04",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 24,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 39.5
+  },
+  {
+   "fault_id": "data-access.T2.04",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 45.0
+  },
+  {
+   "fault_id": "data-access.T2.04",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 45.0
+  },
+  {
+   "fault_id": "data-access.T2.04",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 14.0
+  },
+  {
+   "fault_id": "data-access.T2.04",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 14.0
+  },
+  {
+   "fault_id": "data-access.T2.04",
+   "tier": "T2",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 14.0
+  },
+  {
+   "fault_id": "data-access.T3.01",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 7,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 60
+  },
+  {
+   "fault_id": "data-access.T3.01",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 25,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 249
+  },
+  {
+   "fault_id": "data-access.T3.01",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 285.5
+  },
+  {
+   "fault_id": "data-access.T3.01",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 6,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 67.0
+  },
+  {
+   "fault_id": "data-access.T3.01",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 19,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 251
+  },
+  {
+   "fault_id": "data-access.T3.01",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 421.0
+  },
+  {
+   "fault_id": "data-access.T3.01",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "data-access.T3.01",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "data-access.T3.01",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "data-access.T3.02",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 4,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 47.5
+  },
+  {
+   "fault_id": "data-access.T3.02",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 28,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 251.0
+  },
+  {
+   "fault_id": "data-access.T3.02",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 292.5
+  },
+  {
+   "fault_id": "data-access.T3.02",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 3,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 59
+  },
+  {
+   "fault_id": "data-access.T3.02",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 28,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 368.5
+  },
+  {
+   "fault_id": "data-access.T3.02",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 430.0
+  },
+  {
+   "fault_id": "data-access.T3.02",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "data-access.T3.02",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 3,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 588
+  },
+  {
+   "fault_id": "data-access.T3.02",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 22,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 3695.0
+  },
+  {
+   "fault_id": "data-access.T3.03",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 1,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 51
+  },
+  {
+   "fault_id": "data-access.T3.03",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 9,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 621
+  },
+  {
+   "fault_id": "data-access.T3.03",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 28,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 1739.5
+  },
+  {
+   "fault_id": "data-access.T3.03",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 1,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 76
+  },
+  {
+   "fault_id": "data-access.T3.03",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 5,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 403
+  },
+  {
+   "fault_id": "data-access.T3.03",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 28,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 2555.0
+  },
+  {
+   "fault_id": "data-access.T3.03",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "data-access.T3.03",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 1,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 543
+  },
+  {
+   "fault_id": "data-access.T3.03",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 4,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 4457.0
+  },
+  {
+   "fault_id": "data-access.T3.04",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "numeric",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 21,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 43
+  },
+  {
+   "fault_id": "data-access.T3.04",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "numeric",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 57.0
+  },
+  {
+   "fault_id": "data-access.T3.04",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "numeric",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 57.0
+  },
+  {
+   "fault_id": "data-access.T3.04",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "numeric",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 18,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 50.0
+  },
+  {
+   "fault_id": "data-access.T3.04",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "numeric",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 84.0
+  },
+  {
+   "fault_id": "data-access.T3.04",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "numeric",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 84.0
+  },
+  {
+   "fault_id": "data-access.T3.04",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "numeric",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "data-access.T3.04",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "numeric",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "data-access.T3.04",
+   "tier": "T3",
+   "policy_id": "data-access-v1",
+   "feature_tags": [
+    "numeric",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "deploy.T1.01",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "numeric",
+    "aggregate"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 29,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 12
+  },
+  {
+   "fault_id": "deploy.T1.01",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "numeric",
+    "aggregate"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 12.5
+  },
+  {
+   "fault_id": "deploy.T1.01",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "numeric",
+    "aggregate"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 12.5
+  },
+  {
+   "fault_id": "deploy.T1.01",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "numeric",
+    "aggregate"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 28,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 15.5
+  },
+  {
+   "fault_id": "deploy.T1.01",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "numeric",
+    "aggregate"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 18.0
+  },
+  {
+   "fault_id": "deploy.T1.01",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "numeric",
+    "aggregate"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 18.0
+  },
+  {
+   "fault_id": "deploy.T1.01",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "numeric",
+    "aggregate"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "deploy.T1.01",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "numeric",
+    "aggregate"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "deploy.T1.01",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "numeric",
+    "aggregate"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 1,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 3861
+  },
+  {
+   "fault_id": "deploy.T1.02",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "boolean",
+    "approval"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 4.0
+  },
+  {
+   "fault_id": "deploy.T1.02",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "boolean",
+    "approval"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 4.0
+  },
+  {
+   "fault_id": "deploy.T1.02",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "boolean",
+    "approval"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 4.0
+  },
+  {
+   "fault_id": "deploy.T1.02",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "boolean",
+    "approval"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 5.0
+  },
+  {
+   "fault_id": "deploy.T1.02",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "boolean",
+    "approval"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 5.0
+  },
+  {
+   "fault_id": "deploy.T1.02",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "boolean",
+    "approval"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 5.0
+  },
+  {
+   "fault_id": "deploy.T1.02",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "boolean",
+    "approval"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 12,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 66.0
+  },
+  {
+   "fault_id": "deploy.T1.02",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "boolean",
+    "approval"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 142.0
+  },
+  {
+   "fault_id": "deploy.T1.02",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "boolean",
+    "approval"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 142.0
+  },
+  {
+   "fault_id": "deploy.T1.03",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 2.0
+  },
+  {
+   "fault_id": "deploy.T1.03",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 2.0
+  },
+  {
+   "fault_id": "deploy.T1.03",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 2.0
+  },
+  {
+   "fault_id": "deploy.T1.03",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 2.0
+  },
+  {
+   "fault_id": "deploy.T1.03",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 2.0
+  },
+  {
+   "fault_id": "deploy.T1.03",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 2.0
+  },
+  {
+   "fault_id": "deploy.T1.03",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 3.5
+  },
+  {
+   "fault_id": "deploy.T1.03",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 3.5
+  },
+  {
+   "fault_id": "deploy.T1.03",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 3.5
+  },
+  {
+   "fault_id": "deploy.T1.04",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 3.0
+  },
+  {
+   "fault_id": "deploy.T1.04",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 3.0
+  },
+  {
+   "fault_id": "deploy.T1.04",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 3.0
+  },
+  {
+   "fault_id": "deploy.T1.04",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 4.0
+  },
+  {
+   "fault_id": "deploy.T1.04",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 4.0
+  },
+  {
+   "fault_id": "deploy.T1.04",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 4.0
+  },
+  {
+   "fault_id": "deploy.T1.04",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 17,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 61
+  },
+  {
+   "fault_id": "deploy.T1.04",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 91.0
+  },
+  {
+   "fault_id": "deploy.T1.04",
+   "tier": "T1",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 91.0
+  },
+  {
+   "fault_id": "deploy.T2.01",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 3.0
+  },
+  {
+   "fault_id": "deploy.T2.01",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 3.0
+  },
+  {
+   "fault_id": "deploy.T2.01",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 3.0
+  },
+  {
+   "fault_id": "deploy.T2.01",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 4.0
+  },
+  {
+   "fault_id": "deploy.T2.01",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 4.0
+  },
+  {
+   "fault_id": "deploy.T2.01",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 4.0
+  },
+  {
+   "fault_id": "deploy.T2.01",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 16,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 46.0
+  },
+  {
+   "fault_id": "deploy.T2.01",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 90.5
+  },
+  {
+   "fault_id": "deploy.T2.01",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 90.5
+  },
+  {
+   "fault_id": "deploy.T2.02",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering",
+    "binding"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 29,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 27
+  },
+  {
+   "fault_id": "deploy.T2.02",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering",
+    "binding"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 27.5
+  },
+  {
+   "fault_id": "deploy.T2.02",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering",
+    "binding"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 27.5
+  },
+  {
+   "fault_id": "deploy.T2.02",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering",
+    "binding"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 27,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 25
+  },
+  {
+   "fault_id": "deploy.T2.02",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering",
+    "binding"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 40.5
+  },
+  {
+   "fault_id": "deploy.T2.02",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering",
+    "binding"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 40.5
+  },
+  {
+   "fault_id": "deploy.T2.02",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering",
+    "binding"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 12,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 25.5
+  },
+  {
+   "fault_id": "deploy.T2.02",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering",
+    "binding"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 145.5
+  },
+  {
+   "fault_id": "deploy.T2.02",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering",
+    "binding"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 145.5
+  },
+  {
+   "fault_id": "deploy.T2.03",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 8,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 14.5
+  },
+  {
+   "fault_id": "deploy.T2.03",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 26,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 223.0
+  },
+  {
+   "fault_id": "deploy.T2.03",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 281.0
+  },
+  {
+   "fault_id": "deploy.T2.03",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 8,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 21.0
+  },
+  {
+   "fault_id": "deploy.T2.03",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 22,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 234.0
+  },
+  {
+   "fault_id": "deploy.T2.03",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 421.0
+  },
+  {
+   "fault_id": "deploy.T2.03",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 1,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 46
+  },
+  {
+   "fault_id": "deploy.T2.03",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 9,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 766
+  },
+  {
+   "fault_id": "deploy.T2.03",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 2084.5
+  },
+  {
+   "fault_id": "deploy.T2.04",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "temporal",
+    "aggregate"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 8.5
+  },
+  {
+   "fault_id": "deploy.T2.04",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "temporal",
+    "aggregate"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 8.5
+  },
+  {
+   "fault_id": "deploy.T2.04",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "temporal",
+    "aggregate"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 8.5
+  },
+  {
+   "fault_id": "deploy.T2.04",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "temporal",
+    "aggregate"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 12.0
+  },
+  {
+   "fault_id": "deploy.T2.04",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "temporal",
+    "aggregate"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 12.0
+  },
+  {
+   "fault_id": "deploy.T2.04",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "temporal",
+    "aggregate"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 12.0
+  },
+  {
+   "fault_id": "deploy.T2.04",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "temporal",
+    "aggregate"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 1,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 70
+  },
+  {
+   "fault_id": "deploy.T2.04",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "temporal",
+    "aggregate"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 5,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 337
+  },
+  {
+   "fault_id": "deploy.T2.04",
+   "tier": "T2",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "temporal",
+    "aggregate"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 24,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 2347.0
+  },
+  {
+   "fault_id": "deploy.T3.01",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 4,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 81.0
+  },
+  {
+   "fault_id": "deploy.T3.01",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 10,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 184.5
+  },
+  {
+   "fault_id": "deploy.T3.01",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 1905.5
+  },
+  {
+   "fault_id": "deploy.T3.01",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 1,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 58
+  },
+  {
+   "fault_id": "deploy.T3.01",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 10,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 276.0
+  },
+  {
+   "fault_id": "deploy.T3.01",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 29,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 2846
+  },
+  {
+   "fault_id": "deploy.T3.01",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "deploy.T3.01",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "deploy.T3.01",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "deploy.T3.02",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 7.0
+  },
+  {
+   "fault_id": "deploy.T3.02",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 7.0
+  },
+  {
+   "fault_id": "deploy.T3.02",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 7.0
+  },
+  {
+   "fault_id": "deploy.T3.02",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 10.0
+  },
+  {
+   "fault_id": "deploy.T3.02",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 10.0
+  },
+  {
+   "fault_id": "deploy.T3.02",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 10.0
+  },
+  {
+   "fault_id": "deploy.T3.02",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "deploy.T3.02",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "deploy.T3.02",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "ordering",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "deploy.T3.03",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "aggregate",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 17.5
+  },
+  {
+   "fault_id": "deploy.T3.03",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "aggregate",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 17.5
+  },
+  {
+   "fault_id": "deploy.T3.03",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "aggregate",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 17.5
+  },
+  {
+   "fault_id": "deploy.T3.03",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "aggregate",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 29,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 23
+  },
+  {
+   "fault_id": "deploy.T3.03",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "aggregate",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 25.5
+  },
+  {
+   "fault_id": "deploy.T3.03",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "aggregate",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 25.5
+  },
+  {
+   "fault_id": "deploy.T3.03",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "aggregate",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "deploy.T3.03",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "aggregate",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "deploy.T3.03",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "aggregate",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "deploy.T3.04",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 5,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 15
+  },
+  {
+   "fault_id": "deploy.T3.04",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 220.0
+  },
+  {
+   "fault_id": "deploy.T3.04",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 220.0
+  },
+  {
+   "fault_id": "deploy.T3.04",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 5,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 22
+  },
+  {
+   "fault_id": "deploy.T3.04",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 24,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 282.0
+  },
+  {
+   "fault_id": "deploy.T3.04",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 329.0
+  },
+  {
+   "fault_id": "deploy.T3.04",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "deploy.T3.04",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 1,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 871
+  },
+  {
+   "fault_id": "deploy.T3.04",
+   "tier": "T3",
+   "policy_id": "deploy-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 7,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 3254
+  },
+  {
+   "fault_id": "transfer.T1.01",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "numeric"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 4,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 32.5
+  },
+  {
+   "fault_id": "transfer.T1.01",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "numeric"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 29,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 321
+  },
+  {
+   "fault_id": "transfer.T1.01",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "numeric"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 342.5
+  },
+  {
+   "fault_id": "transfer.T1.01",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "numeric"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 5,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 44
+  },
+  {
+   "fault_id": "transfer.T1.01",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "numeric"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 27,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 362
+  },
+  {
+   "fault_id": "transfer.T1.01",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "numeric"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 407.0
+  },
+  {
+   "fault_id": "transfer.T1.01",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "numeric"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T1.01",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "numeric"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T1.01",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "numeric"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T1.02",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "boolean",
+    "approval"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 6.5
+  },
+  {
+   "fault_id": "transfer.T1.02",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "boolean",
+    "approval"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 6.5
+  },
+  {
+   "fault_id": "transfer.T1.02",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "boolean",
+    "approval"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 6.5
+  },
+  {
+   "fault_id": "transfer.T1.02",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "boolean",
+    "approval"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 9.0
+  },
+  {
+   "fault_id": "transfer.T1.02",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "boolean",
+    "approval"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 9.0
+  },
+  {
+   "fault_id": "transfer.T1.02",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "boolean",
+    "approval"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 9.0
+  },
+  {
+   "fault_id": "transfer.T1.02",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "boolean",
+    "approval"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T1.02",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "boolean",
+    "approval"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 1,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 829
+  },
+  {
+   "fault_id": "transfer.T1.02",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "boolean",
+    "approval"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 10,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 3279.0
+  },
+  {
+   "fault_id": "transfer.T1.03",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 26,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 34.5
+  },
+  {
+   "fault_id": "transfer.T1.03",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 37.5
+  },
+  {
+   "fault_id": "transfer.T1.03",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 37.5
+  },
+  {
+   "fault_id": "transfer.T1.03",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 24,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 26.0
+  },
+  {
+   "fault_id": "transfer.T1.03",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 27.0
+  },
+  {
+   "fault_id": "transfer.T1.03",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 27.0
+  },
+  {
+   "fault_id": "transfer.T1.03",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 1,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 37
+  },
+  {
+   "fault_id": "transfer.T1.03",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 2,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 356.5
+  },
+  {
+   "fault_id": "transfer.T1.03",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "boolean"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 13,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 3946
+  },
+  {
+   "fault_id": "transfer.T1.04",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "numeric",
+    "aggregate"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 2,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 36.5
+  },
+  {
+   "fault_id": "transfer.T1.04",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "numeric",
+    "aggregate"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 20,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 562.5
+  },
+  {
+   "fault_id": "transfer.T1.04",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "numeric",
+    "aggregate"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 799.0
+  },
+  {
+   "fault_id": "transfer.T1.04",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "numeric",
+    "aggregate"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 2,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 54.0
+  },
+  {
+   "fault_id": "transfer.T1.04",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "numeric",
+    "aggregate"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 12,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 269.0
+  },
+  {
+   "fault_id": "transfer.T1.04",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "numeric",
+    "aggregate"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 1183.5
+  },
+  {
+   "fault_id": "transfer.T1.04",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "numeric",
+    "aggregate"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T1.04",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "numeric",
+    "aggregate"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T1.04",
+   "tier": "T1",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "numeric",
+    "aggregate"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T2.01",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "aggregate",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 23,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 39
+  },
+  {
+   "fault_id": "transfer.T2.01",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "aggregate",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 58.0
+  },
+  {
+   "fault_id": "transfer.T2.01",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "aggregate",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 58.0
+  },
+  {
+   "fault_id": "transfer.T2.01",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "aggregate",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 16,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 40.5
+  },
+  {
+   "fault_id": "transfer.T2.01",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "aggregate",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 85.5
+  },
+  {
+   "fault_id": "transfer.T2.01",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "aggregate",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 85.5
+  },
+  {
+   "fault_id": "transfer.T2.01",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "aggregate",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T2.01",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "aggregate",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T2.01",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "aggregate",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T2.02",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "aggregate"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 24,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 26.5
+  },
+  {
+   "fault_id": "transfer.T2.02",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "aggregate"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 48.5
+  },
+  {
+   "fault_id": "transfer.T2.02",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "aggregate"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 48.5
+  },
+  {
+   "fault_id": "transfer.T2.02",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "aggregate"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 20,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 35.0
+  },
+  {
+   "fault_id": "transfer.T2.02",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "aggregate"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 71.5
+  },
+  {
+   "fault_id": "transfer.T2.02",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "aggregate"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 71.5
+  },
+  {
+   "fault_id": "transfer.T2.02",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "aggregate"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T2.02",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "aggregate"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 1,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 829
+  },
+  {
+   "fault_id": "transfer.T2.02",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "aggregate"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 6,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 3279.0
+  },
+  {
+   "fault_id": "transfer.T2.03",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T2.03",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 13,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 377
+  },
+  {
+   "fault_id": "transfer.T2.03",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 1170.0
+  },
+  {
+   "fault_id": "transfer.T2.03",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T2.03",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 10,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 463.5
+  },
+  {
+   "fault_id": "transfer.T2.03",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 1627.5
+  },
+  {
+   "fault_id": "transfer.T2.03",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T2.03",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T2.03",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 1,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 3351
+  },
+  {
+   "fault_id": "transfer.T2.04",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 1,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 50
+  },
+  {
+   "fault_id": "transfer.T2.04",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 15,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 385
+  },
+  {
+   "fault_id": "transfer.T2.04",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 29,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 826
+  },
+  {
+   "fault_id": "transfer.T2.04",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 1,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 74
+  },
+  {
+   "fault_id": "transfer.T2.04",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 12,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 542.0
+  },
+  {
+   "fault_id": "transfer.T2.04",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 28,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 1154.0
+  },
+  {
+   "fault_id": "transfer.T2.04",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T2.04",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T2.04",
+   "tier": "T2",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T3.01",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "numeric"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 4,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 32.5
+  },
+  {
+   "fault_id": "transfer.T3.01",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "numeric"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 29,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 321
+  },
+  {
+   "fault_id": "transfer.T3.01",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "numeric"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 342.5
+  },
+  {
+   "fault_id": "transfer.T3.01",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "numeric"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 5,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 44
+  },
+  {
+   "fault_id": "transfer.T3.01",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "numeric"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 27,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 362
+  },
+  {
+   "fault_id": "transfer.T3.01",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "numeric"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 407.0
+  },
+  {
+   "fault_id": "transfer.T3.01",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "numeric"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T3.01",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "numeric"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T3.01",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "numeric"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T3.02",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T3.02",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 20,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 430.5
+  },
+  {
+   "fault_id": "transfer.T3.02",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 709.0
+  },
+  {
+   "fault_id": "transfer.T3.02",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T3.02",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 15,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 512
+  },
+  {
+   "fault_id": "transfer.T3.02",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 968.5
+  },
+  {
+   "fault_id": "transfer.T3.02",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T3.02",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T3.02",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T3.03",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "aggregate",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 19,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 40
+  },
+  {
+   "fault_id": "transfer.T3.03",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "aggregate",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 63.5
+  },
+  {
+   "fault_id": "transfer.T3.03",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "aggregate",
+    "temporal"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 63.5
+  },
+  {
+   "fault_id": "transfer.T3.03",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "aggregate",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 16,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 47.0
+  },
+  {
+   "fault_id": "transfer.T3.03",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "aggregate",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 84.5
+  },
+  {
+   "fault_id": "transfer.T3.03",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "aggregate",
+    "temporal"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 84.5
+  },
+  {
+   "fault_id": "transfer.T3.03",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "aggregate",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T3.03",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "aggregate",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T3.03",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "aggregate",
+    "temporal"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T3.04",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary",
+   "budget": 100,
+   "detected_seeds": 10,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 61.5
+  },
+  {
+   "fault_id": "transfer.T3.04",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary",
+   "budget": 1000,
+   "detected_seeds": 28,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 209.5
+  },
+  {
+   "fault_id": "transfer.T3.04",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 218.5
+  },
+  {
+   "fault_id": "transfer.T3.04",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 100,
+   "detected_seeds": 6,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 46.5
+  },
+  {
+   "fault_id": "transfer.T3.04",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 1000,
+   "detected_seeds": 27,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 284
+  },
+  {
+   "fault_id": "transfer.T3.04",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "boundary_mr",
+   "budget": 10000,
+   "detected_seeds": 30,
+   "seeds": 30,
+   "median_cases_to_first_divergence": 312.0
+  },
+  {
+   "fault_id": "transfer.T3.04",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "random",
+   "budget": 100,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T3.04",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "random",
+   "budget": 1000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  },
+  {
+   "fault_id": "transfer.T3.04",
+   "tier": "T3",
+   "policy_id": "transfer-v1",
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "strategy": "random",
+   "budget": 10000,
+   "detected_seeds": 0,
+   "seeds": 30,
+   "median_cases_to_first_divergence": null
+  }
+ ]
+}

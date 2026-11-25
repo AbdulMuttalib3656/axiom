@@ -1,0 +1,14 @@
+ ✓ tests/e2e.test.tsx (10 tests) 5218ms
+   ✓ Settings reports the Groq key as not configured and shows runtime values from the API 420ms
+   ✓ Adapters page lists the built-in reference implementations from the backend 645ms
+   ✓ Policy workspace: create a policy, validate the IR live, save a version 1238ms
+   ✓ Seeded fault: Results show the differing case, the case panel shows the oracle trace; Witnesses minimize and reproduce 945ms
+   ✓ Witness Explorer shows original versus minimized case and a reproduced status from the backend 468ms
+   ✓ Comparison matrix lists agreement counts per adapter and drills down to cases 313ms
+   ✓ Experiment run page shows persisted progress, never simulated 336ms
+   ✓ Experiment builder creates a real experiment and runs it 566ms
+ ✓ tests/static.test.ts (5 tests) 21ms
+ ✓ tests/contrast.test.ts (34 tests) 7ms
+ Test Files  3 passed (3)
+      Tests  49 passed (49)
+   Duration  13.42s (transform 1.05s, setup 250ms, collect 1.27s, tests 5.25s, environment 1.59s, prepare 400ms)
