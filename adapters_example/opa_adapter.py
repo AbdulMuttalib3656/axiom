@@ -159,13 +159,44 @@ def find_opa(explicit: str | None) -> str:
     if w: return w
     raise SystemExit("opa binary not found: run  python adapters_example/get_opa.py  or set OPA_PATH")
 
+def _linux_die_with_parent():                     # runs in the child before exec
+    import ctypes, signal
+    ctypes.CDLL("libc.so.6", use_errno=True).prctl(1, signal.SIGTERM)    # PR_SET_PDEATHSIG
+
+def _windows_kill_on_close_job(proc: subprocess.Popen):
+    """Put the child in a Job Object that the OS terminates when this process exits, even if it is killed outright
+    (TerminateProcess skips `finally` blocks, which used to leave orphaned opa servers behind)."""
+    import ctypes
+    from ctypes import wintypes
+    k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    k32.CreateJobObjectW.restype = wintypes.HANDLE
+    k32.CreateJobObjectW.argtypes = (ctypes.c_void_p, wintypes.LPCWSTR)
+    k32.SetInformationJobObject.argtypes = (wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD)
+    k32.AssignProcessToJobObject.argtypes = (wintypes.HANDLE, wintypes.HANDLE)
+    class BASIC(ctypes.Structure):
+        _fields_ = [("PerProcessUserTimeLimit", ctypes.c_int64), ("PerJobUserTimeLimit", ctypes.c_int64), ("LimitFlags", wintypes.DWORD),
+                    ("MinimumWorkingSetSize", ctypes.c_size_t), ("MaximumWorkingSetSize", ctypes.c_size_t), ("ActiveProcessLimit", wintypes.DWORD),
+                    ("Affinity", ctypes.c_size_t), ("PriorityClass", wintypes.DWORD), ("SchedulingClass", wintypes.DWORD)]
+    class EXTENDED(ctypes.Structure):
+        _fields_ = [("BasicLimitInformation", BASIC), ("IoInfo", ctypes.c_ulonglong * 6), ("ProcessMemoryLimit", ctypes.c_size_t),
+                    ("JobMemoryLimit", ctypes.c_size_t), ("PeakProcessMemoryUsed", ctypes.c_size_t), ("PeakJobMemoryUsed", ctypes.c_size_t)]
+    job = k32.CreateJobObjectW(None, None)
+    if not job: return None
+    info = EXTENDED(); info.BasicLimitInformation.LimitFlags = 0x2000      # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+    ok = k32.SetInformationJobObject(job, 9, ctypes.byref(info), ctypes.sizeof(info)) and k32.AssignProcessToJobObject(job, int(proc._handle))
+    return job if ok else None                      # the handle must stay open for as long as this process lives
+
 class OpaServer:
-    """Runs `opa run --server` on a free loopback port and talks to its REST API over one keep-alive connection."""
+    """Runs `opa run --server` on a free loopback port and talks to its REST API over one keep-alive connection.
+    The opa process is tied to this one: it is terminated when the adapter exits, however the adapter is stopped."""
     def __init__(self, binary: str, naive: bool = False):
         self.naive = naive
         s = socket.socket(); s.bind(("127.0.0.1", 0)); self.port = s.getsockname()[1]; s.close()
+        extra = {"preexec_fn": _linux_die_with_parent} if platform.system() == "Linux" else {}
         self.proc = subprocess.Popen([binary, "run", "--server", "--addr", f"127.0.0.1:{self.port}", "--log-level", "error"],
-                                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+                                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, **extra)
+        self._job = _windows_kill_on_close_job(self.proc) if os.name == "nt" else None
+        import atexit; atexit.register(self.close)
         self.lock = threading.Lock(); self.conn: http.client.HTTPConnection | None = None
         self.loaded: set[str] = set()
         for _ in range(100):
@@ -278,13 +309,19 @@ def main():
     ARGS = ap.parse_args()
     if ARGS.emit_rego:
         sys.stdout.write(compile_policy(json.loads(Path(ARGS.emit_rego).read_text(encoding="utf-8")), naive=ARGS.translation == "naive")); return
+    if os.name != "nt":                              # a plain `kill` should still run the cleanup below
+        import signal; signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+    srv = None
+    if ARGS.transport == "http":
+        # bind our own port BEFORE starting opa: opa's port is picked from the free ports, and must never be ours.
+        # threaded: with HTTP/1.1 keep-alive a single-threaded server would let one idle client block all others.
+        srv = ThreadingHTTPServer(("127.0.0.1", ARGS.port), H); srv.daemon_threads = True
     OPA = OpaServer(find_opa(ARGS.opa), ARGS.translation == "naive")
     try:
-        if ARGS.transport == "stdio": serve_stdio()
+        if srv is None: serve_stdio()
         else:
-            print(f"opa adapter (OPA {OPA.version}) on http://127.0.0.1:{ARGS.port}", file=sys.stderr, flush=True)
-            # threaded: with HTTP/1.1 keep-alive a single-threaded server would let one idle client block all others
-            srv = ThreadingHTTPServer(("127.0.0.1", ARGS.port), H); srv.daemon_threads = True; srv.serve_forever()
+            print(f"opa adapter (OPA {OPA.version}, opa pid {OPA.proc.pid}) on http://127.0.0.1:{ARGS.port}", file=sys.stderr, flush=True)
+            srv.serve_forever()
     finally:
         OPA.close()
 

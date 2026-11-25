@@ -86,3 +86,27 @@ def test_naive_rego_is_caught_and_minimized(api, naive_opa_port):
     f = api.ok("GET", f"/findings?experiment_id={e['id']}&class=semantic_divergence&has_witness=true&limit=1")["items"][0]
     w = api.ok("GET", f"/witnesses/{api.ok('GET', '/findings/' + f['id'])['witnesses'][0]['id']}")
     assert w["reproduction_status"] == "reproduced" and w["size_after"] < w["size_before"]
+
+def _alive(pid: int) -> bool:
+    if sys.platform == "win32":
+        import ctypes
+        k32 = ctypes.WinDLL("kernel32"); h = k32.OpenProcess(0x1000, False, pid)      # PROCESS_QUERY_LIMITED_INFORMATION
+        if not h: return False
+        code = ctypes.c_ulong(); k32.GetExitCodeProcess(h, ctypes.byref(code)); k32.CloseHandle(h)
+        return code.value == 259                                                       # STILL_ACTIVE
+    import os
+    try: os.kill(pid, 0); return True
+    except OSError: return False
+
+@needs_opa
+def test_opa_child_does_not_outlive_a_killed_adapter():
+    """kill() skips the adapter's cleanup; the OS must still take the opa server down with it (no orphaned servers)."""
+    port, pr = _start()
+    line = pr.stderr.readline().decode(errors="replace")
+    import re as _re; m = _re.search(r"opa pid (\d+)", line); assert m, line
+    opa_pid = int(m.group(1)); assert _alive(opa_pid)
+    pr.kill(); pr.wait(10)
+    for _ in range(50):
+        if not _alive(opa_pid): break
+        time.sleep(0.1)
+    assert not _alive(opa_pid), f"opa server {opa_pid} outlived its adapter"
