@@ -69,3 +69,37 @@ Checks listed in the task not done as such: step 17/18 were covered by API check
 
 ## Phase 14 — packaging
 `scripts/package.py` excludes `.env`, virtualenvs, `node_modules`, caches, databases, reports, `.git`; includes `frontend/dist`; refuses to package if a secret-like string is found. The ZIP was re-created after this Memory update (documentation and evidence files only changed since the validated extraction; all other files were verified byte-identical to the validated extraction by SHA-256).
+
+## Phase 15 — review fixes, real-engine adapter, CLI, container, CI (2026-11-25, Windows 10 host)
+Environment: Windows 10, Python 3.13.5 (project venv), Node 22.20, Docker Desktop 29.8 (Linux container, Python 3.12, OPA 1.22.4 from the official `openpolicyagent/opa:latest-static` image).
+
+Defects found by running the suites on Windows, and fixed:
+* `HttpAdapter` built a new `httpx.Client` for every request; on this host that costs ~2.5 s (TLS context), so each external evaluate took ~2.8 s and `test_register_check_and_use_correct_external_adapter` timed out. One client per adapter is reused now (closed by the pool); the per-request address re-check is unchanged. Measured: ~2,800 ms → ~3 ms per call.
+* The application never closed its SQLite connection on shutdown, so the database file stayed locked on Windows. The lifespan now joins the worker and closes the database.
+* Cancel race: the executor published `status='cancelled'` before finalizing metrics, so an immediate DELETE could get 409. The terminal status is now written last (as on the completed path), and delete waits up to 2 s for the worker to release a terminal experiment. Surfaced as a failure of `test_progress_cancel_and_delete` under CPU load.
+* `frontend/tests/globalSetup.ts` used the system `python`; it now prefers `.venv`.
+* `AXIOM_BIND=0.0.0.0` made every request fail (Host allowlist is loopback-only). Added `AXIOM_ALLOWED_HOSTS` (`test_allowed_hosts_env_extends_host_allowlist`).
+
+Added:
+* `adapters_example/opa_adapter.py`: IR → Rego translation written from IR_SPEC (no AXIOM imports), evaluated by a real OPA server; `--emit-rego`; `--translation naive` with three documented hand-written-Rego mistakes. `adapters_example/get_opa.py` downloads OPA and verifies the published SHA-256 (not executed in this session: the binary download on the host was not permitted, so live OPA tests ran in the container).
+* `python -m axiom check` (`backend/axiom/cli.py`): CI gate with exit codes 0/1/2, JSON and JUnit output, witness export as replayable scenarios (`--scenarios`). Tests: `backend/tests/test_cli.py`.
+* `Dockerfile` (UI built from source, OPA bundled, non-root, healthcheck), `docker-compose.yml` (loopback publish, data volume), `.dockerignore`, `.github/workflows/ci.yml` (backend on Linux + Windows with OPA, frontend build + tests, `axiom check` gate example). The workflow has not been run on GitHub yet (no remote).
+
+Results (all from real runs):
+* OPA adapter, real OPA 1.22.4 in the container: 88/88 conformance vectors; `backend/tests/test_opa_adapter.py` 12/12 passed in the container (4 live tests skip on hosts without `opa`).
+* OPA vs oracle: 13 `axiom check` runs (5 policies; random, boundary, boundary+metamorphic; seeds 11 and 23; 9,000 + 15,000 cases) plus 3 × 1,500 in pytest: 0 divergences, 0 adapter errors. This is evidence about the sampled cases only.
+* Naive Rego (boundary, seed 7, 1,000 cases, minimized): transfer 1 divergence (inclusive approval expiry; witness 15 → 5), deploy 9 (identical events collapsed by a set comprehension; 18 → 12), absence 93 (`not a == b`; 14 → 0), data-access 0. Every divergence was over-permissive and every witness reproduced 3/3.
+* Local Windows host: backend 186 tests, 181 passed, 0 failed, 5 skipped (the 5 live OPA tests; no `opa` on the host), 206 s; frontend 49/49 and `tsc --noEmit` clean.
+
+## Phase 16 — real-browser UI check, demo video, repository (2026-11-25)
+Real-browser check with Playwright 1.65.2 + Chromium at widths of 390, 768, 1024 and 1440 px, on every page and through the full workflow (`scripts/demo_tour.py`). Defects found and fixed:
+* Navigation was invisible below 1280 px: labels were hidden and the replacement element was empty, so tablet, small-laptop and phone users had no way to navigate. Medium widths now use a narrower rail with labels; phones use a scrollable tab row.
+* Phone layout overflowed to 570 px because of empty absolutely-positioned spans in the nav links (removed) and a grid column without `minmax(0, 1fr)`.
+* Comparison page hint always said "No differing cases in N sampled cases", even directly under a matrix showing 26 differing cases. It now gives the case count and shows the caveat only when no adapter diverges.
+* The oracle trace table in the case drawer collapsed to zero height (flex shrink inside a scrolling column).
+* OPA adapter: single-threaded HTTP/1.1 server; an idle keep-alive client (AXIOM's reused connection) blocked every other client until timeout. It now uses `ThreadingHTTPServer`; a second client gets its answer in 3 ms while another connection is held open.
+After the fixes, the scripted tour passes with 0 console errors, 0 server errors and no overflow (140 s at demo pace).
+
+Demo (`docs/media/axiom-demo.mp4`, 2 min 19 s, 1440×900): deploy-v1, boundary, seed 1, 1,500 cases. ref_vm 0 and opa 0 divergences; opa-naive 26 (all over-permissive), witness reproduced 3/3. OPA conformance in the UI: opa 88/88, opa-naive 83/88.
+
+Final test status on Windows with OPA 1.22.4 installed: backend 186/186 passed, 0 skipped (225 s); frontend 49/49.
