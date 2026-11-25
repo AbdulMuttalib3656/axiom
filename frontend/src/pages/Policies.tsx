@@ -6,20 +6,32 @@ import { Confirm, DataTable, ErrorBanner, Field, JsonView, Loading, Outcome, Pan
 import { copy } from '../copy';
 import { useAction, useApi, useDebounced, usePaged, useSort } from '../hooks';
 import { blankCase, exprToText, fmtTime, fmtUs, NEW_POLICY_TEMPLATE, pretty, saveFile, short, type Json } from '../util';
+import { EXAMPLES, exampleById } from '../examples';
 import Page from './Layout';
 
 export default function Policies() {
   const [sp, setSp] = useSearchParams(); const pid = sp.get('policy');
   const [search, setSearch] = useState(''); const q = useDebounced(search, 300); const { sort, toggle } = useSort('updated_at:desc');
   const list = usePaged(['policies', q, sort], (cursor) => api.listPolicies({ q: q || undefined, sort, limit: 30, cursor }));
-  const create = useAction(); const [newName, setNewName] = useState(''); const [showNew, setShowNew] = useState(false);
+  const create = useAction(); const [newName, setNewName] = useState(''); const [showNew, setShowNew] = useState(sp.get('new') === '1');
+  const [startFrom, setStartFrom] = useState('');
   return (
-    <Page title={copy.policies.title} actions={<button className="primary" onClick={() => setShowNew((s) => !s)}>{copy.policies.newPolicy}</button>}>
+    <Page title={copy.policies.title} lede={copy.lede.policies} actions={<button className="primary" onClick={() => setShowNew((s) => !s)}>{copy.policies.newPolicy}</button>}>
       <div className="split">
         <div className="stack">
           {showNew && (
             <Panel title={copy.policies.newPolicy}>
-              <form className="stack" onSubmit={async (e) => { e.preventDefault(); const p = await create.run(() => api.createPolicy({ name: newName.trim() }), [['policies'], ['overview']]); if (p) { setNewName(''); setShowNew(false); setSp({ policy: p.id }); } }}>
+              <form className="stack" onSubmit={async (e) => {
+                e.preventDefault(); const ex = exampleById(startFrom);
+                const p = await create.run(async () => {
+                  const pol = await api.createPolicy({ name: newName.trim(), description: ex ? ex.summary : '' });
+                  if (ex) await api.createPolicyVersion(pol.id, { ir: ex.ir, note: `from example ${ex.id}` });
+                  return pol;
+                }, [['policies'], ['overview']]);
+                if (p) { setNewName(''); setStartFrom(''); setShowNew(false); setSp({ policy: p.id }); } }}>
+                <Field label={copy.policies.startFrom} hint={exampleById(startFrom)?.summary ?? 'A one-rule template you can edit.'}>
+                  <select value={startFrom} onChange={(e) => { setStartFrom(e.target.value); const ex = exampleById(e.target.value); if (ex && !newName.trim()) setNewName(ex.title); }}>
+                    <option value="">Blank template</option>{EXAMPLES.map((x) => <option key={x.id} value={x.id}>Example: {x.title}</option>)}</select></Field>
                 <Field label="Name"><input value={newName} onChange={(e) => setNewName(e.target.value)} maxLength={128} required autoFocus /></Field>
                 <ErrorBanner error={create.error} /><button className="primary" disabled={create.busy || !newName.trim()}>Create</button>
               </form>
@@ -35,7 +47,12 @@ export default function Policies() {
           </div>
           {list.more && <button onClick={() => list.loadMore()} disabled={list.loadingMore}>Load more</button>}
         </div>
-        {pid ? <PolicyDetail key={pid} id={pid} onDeleted={() => setSp({})} /> : <div className="empty">Select a policy or create one.</div>}
+        {pid ? <PolicyDetail key={pid} id={pid} onDeleted={() => setSp({})} /> : (
+          <div className="panel"><div className="body stack" style={{ padding: 24 }}>
+            <h2 style={{ margin: 0 }}>Select a policy, or create one</h2>
+            <div className="muted">New here? Create a policy from one of the bundled examples: it is saved and ready to test in one step.</div>
+            <div className="row"><button className="primary" onClick={() => { setShowNew(true); setStartFrom('transfer-v1'); if (!newName.trim()) setNewName('Agent funds transfer'); }}>Create from an example</button></div>
+          </div></div>)}
       </div>
     </Page>
   );
@@ -93,9 +110,12 @@ function PolicyDetail({ id, onDeleted }: { id: string; onDeleted: () => void }) 
               <ul style={{ margin: '4px 0 0', paddingLeft: 18 }}>{(r.conditions as Json[]).map((c, j) => <li key={j} className="small mono">{exprToText(c)}</li>)}</ul></div>)) : <div className="muted">No rules in the current IR.</div>}
         </Panel>
       </div>
-      <Panel title="Canonical IR" actions={<>
+      <Panel title="Policy definition" actions={<>
+        <select aria-label={copy.policies.loadExample} value="" onChange={(e) => { const ex = exampleById(e.target.value); if (ex) { setText(pretty(ex.ir)); setDirty(true); } }}>
+          <option value="">{copy.policies.loadExample}…</option>{EXAMPLES.map((x) => <option key={x.id} value={x.id}>{x.title}</option>)}</select>
         {parsed.ir && <button onClick={() => saveFile(`${(parsed.ir!.policy_id as string) ?? 'policy'}-v${cur.data?.version ?? 'draft'}.json`, text)}>{copy.policies.download}</button>}
         <button className="primary" disabled={!v?.valid || act.busy || (!dirty && !!cur.data)} onClick={save}>{copy.policies.save}</button></>}>
+        <div className="hint" style={{ marginBottom: 8 }}>Each rule has an <strong>effect</strong> (permit or forbid), the <strong>action</strong> it covers, and <strong>conditions</strong> that must all be true. A matching forbid always wins; if no rule matches, the answer is deny. Edit the JSON below; it is checked as you type.</div>
         <textarea className="mono" aria-label="Policy IR (JSON)" rows={18} spellCheck={false} value={text} onChange={(e) => { setText(e.target.value); setDirty(true); }} />
         <div style={{ marginTop: 8 }} role="status">
           {parsed.err ? <div className="err">Not valid JSON: {parsed.err}</div> : validation.isFetching && !v ? <span className="muted">{copy.loading}</span> : v && (
@@ -139,6 +159,7 @@ function Evaluate({ version }: { version: PolicyVersion }) {
   };
   return (
     <Panel title={copy.policies.evaluate} actions={<button className="primary" disabled={act.busy} onClick={run}>{act.busy ? copy.loading : copy.policies.evaluate}</button>}>
+      <div className="hint" style={{ marginBottom: 8 }}>Try one input by hand: edit the state (time, facts, history, approvals) and the requested action, pick implementations, and compare their decisions with the policy.</div>
       <div className="cols2">
         <Field label="State (JSON)"><textarea className="mono" rows={10} value={state} onChange={(e) => setState(e.target.value)} spellCheck={false} /></Field>
         <Field label="Action (JSON)"><textarea className="mono" rows={10} value={action} onChange={(e) => setAction(e.target.value)} spellCheck={false} /></Field>
