@@ -1,16 +1,19 @@
-# docker compose up --build   ->  http://localhost:8000
-# The port is published on loopback only: AXIOM has no user authentication.
-# To reach it from another machine on a trusted network, publish "8000:8000" and add that machine-facing
-# name or IP to AXIOM_ALLOWED_HOSTS (the API rejects unknown Host headers as a DNS-rebinding defence).
+# Local:   docker compose up --build   ->  http://localhost:8000
+#
+# Deploying for other people: set AXIOM_AUTH (HTTP Basic, password >= 8 chars), set AXIOM_ALLOWED_HOSTS to the
+# public host name, publish the port (e.g. "8000:8000" behind a TLS reverse proxy), and remove
+# AXIOM_ALLOW_UNAUTHENTICATED. Without AXIOM_AUTH the container refuses to start on a public interface.
 services:
   axiom:
     build: .
     image: axiom:local
     ports:
-      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:8000:8000"          # loopback only by default
     environment:
-      AXIOM_ALLOWED_HOSTS: ""
-      # GROQ_API_KEY: optional, see API_KEYS.md
+      AXIOM_ALLOW_UNAUTHENTICATED: "1"  # acceptable only because the port above is loopback-only
+      AXIOM_AUTH: ${AXIOM_AUTH:-}
+      AXIOM_ALLOWED_HOSTS: ${AXIOM_ALLOWED_HOSTS:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}   # optional, see API_KEYS.md
     volumes:
       - axiom-data:/data
     restart: unless-stopped

@@ -13,6 +13,7 @@ Prerequisites (dev only):
     python scripts/demo_tour.py --base http://127.0.0.1:8800 --out demo_out [--record] [--pace 1.0]
 
 With --record a WebM is written to <out>/video/ (convert with ffmpeg). Exit status 1 if any UI issue was observed.
+Against a deployed instance:  python scripts/demo_tour.py --base https://axiom.example.com --auth user:password --reset
 """
 from __future__ import annotations
 import argparse, json, re, sys, time
@@ -142,11 +143,13 @@ def run(t: Tour, base: str, cases: int, policy_id: str, seed: int):
     t.nav("Overview"); t.say("Every result is stored, reproducible from its seed, and exportable as a report", 2.8); t.shot("overview")
     t.say("AXIOM: find where implementations disagree with the policy before attackers do.", 3.5); t.say("", 0.2)
 
-def reset(base: str) -> None:
+def reset(base: str, auth: str | None = None) -> None:
     """Delete experiments, policies and external adapters through the public API (fresh state for a recording)."""
     import urllib.request
     def call(method, path):
         req = urllib.request.Request(base + "/api/v1" + path, method=method)
+        if auth:
+            import base64; req.add_header("Authorization", "Basic " + base64.b64encode(auth.encode()).decode())
         with urllib.request.urlopen(req, timeout=30) as r: return json.loads(r.read() or b"null")
     for kind in ("experiments", "policies"):
         for x in call("GET", f"/{kind}?limit=500")["items"]: call("DELETE", f"/{kind}/{x['id']}")
@@ -158,11 +161,13 @@ def main() -> int:
     ap.add_argument("--record", action="store_true"); ap.add_argument("--pace", type=float, default=1.0); ap.add_argument("--cases", type=int, default=1500); ap.add_argument("--policy", default="deploy-v1"); ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--width", type=int, default=1440); ap.add_argument("--height", type=int, default=900); ap.add_argument("--headed", action="store_true")
     ap.add_argument("--reset", action="store_true", help="delete existing experiments, policies and external adapters first")
+    ap.add_argument("--auth", help="user:password for an instance started with AXIOM_AUTH")
     a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
-    if a.reset: reset(a.base.rstrip("/"))
+    if a.reset: reset(a.base.rstrip("/"), a.auth)
     with sync_playwright() as pw:
         b = pw.chromium.launch(headless=not a.headed)
-        ctx = b.new_context(viewport={"width": a.width, "height": a.height}, device_scale_factor=1,
+        creds = dict(zip(("username", "password"), a.auth.split(":", 1))) if a.auth else None
+        ctx = b.new_context(viewport={"width": a.width, "height": a.height}, device_scale_factor=1, http_credentials=creds,
                             record_video_dir=str(out / "video") if a.record else None, record_video_size={"width": a.width, "height": a.height} if a.record else None)
         page = ctx.new_page(); page.set_default_timeout(20000)
         t = Tour(page, out, a.pace); t0 = time.time(); ok = True
