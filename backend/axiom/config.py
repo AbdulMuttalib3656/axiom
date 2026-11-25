@@ -3,7 +3,7 @@ from __future__ import annotations
 import os, platform, sys
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 IR_VERSION = "1.0"
 ADAPTER_PROTOCOL = "axiom-adapter/1"
 ROOT = Path(__file__).resolve().parents[2]          # repository root (contains schemas/, contracts/, ...)
