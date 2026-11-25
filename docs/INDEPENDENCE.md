@@ -24,12 +24,12 @@ Built-in adapters A and B must not import from `axiom.oracle`, from each other, 
 1. **Import-graph test** (AST-walk, not grep): fails if `axiom.oracle`, `axiom.adapters.ref_vm`, `axiom.adapters.ref_sql` import each other or any module outside an allowlist (`axiom.ir.models`, `axiom.ir.canonical`, stdlib).
 2. **Mutation-visibility test**: deliberately breaking the oracle's `<=` must fail oracle conformance and make A/B diverge from it; breaking A must not change B or the oracle (shows separate exercise).
 3. **Conformance gate**: every path passes **all** vectors in `conformance/` (88 vectors across four files at handoff: transfer-v1 29, data-access-v1 30, deploy-v1 18, absence-v1 11) before any experiment may run.
-4. **Tri-agreement gate**: exhaustive enumeration of the declared small domain (see §5) for the policies in `examples/policies/`; any disagreement among Oracle/A/B is a *build bug* resolved by `IR_SPEC.md`, recorded in `Memory.md`, and never "fixed" by editing a vector.
+4. **Tri-agreement gate**: exhaustive enumeration of the declared small domain (see §5) for the policies in `examples/policies/`; any disagreement among Oracle/A/B is a *build bug* resolved by `IR_SPEC.md`, recorded in the commit history, and never "fixed" by editing a vector.
 5. **Randomized tri-agreement**: ≥ 10,000 generated cases per example policy with zero Oracle/A/B disagreement before faults are introduced.
 
 ## 4. Build-process independence (the honest part)
 
-A single builder produces all paths, so author-level independence is impossible. Mitigations the builder must follow and log in `Memory.md`:
+A single builder produces all paths, so author-level independence is impossible. Mitigations the builder followed:
 
 * Implement the oracle first, **from `IR_SPEC.md` only**. Freeze it. Then implement A and B from `IR_SPEC.md` only, without opening the oracle source.
 * Commit each path in separate commits; record the order.

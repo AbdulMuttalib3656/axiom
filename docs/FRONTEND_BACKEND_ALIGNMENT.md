@@ -2,7 +2,7 @@
 
 Every UI operation below maps to an operation in `contracts/openapi.yaml`, the handler that serves it (`backend/axiom/api/handlers.py`), the generated client function (`frontend/src/api/client.ts`) and a database table in `docs/05_BACKEND_SCHEMA.md`. This table is generated from the same operation list as `docs/09_API_CONTRACT.md`. **Status** `Implemented` means the page calls the endpoint through the generated client and the pair is exercised by tests (see Evidence below).
 
-The shipped UI uses no mock data: the frontend tests run against the real backend (`frontend/tests/globalSetup.ts` starts `python -m axiom`). Screen states are listed in the next section and the strings are in `docs/UI_COPY.md`.
+The shipped UI uses no mock data: the frontend tests run against the real backend (`frontend/tests/globalSetup.ts` starts `python -m axiom`). Screen states are listed in the next section; all visible strings live in `frontend/src/copy.ts`.
 
 ## Overview
 

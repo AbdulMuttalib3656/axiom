@@ -1,6 +1,6 @@
 # AXIOM Adapter Protocol — `axiom-adapter/1` (NORMATIVE)
 
-Machine-readable schemas: `schemas/adapter_wire.schema.json`. `contracts/adapter_contract.md` is the one-page statement of intent; this document is the full contract.
+Machine-readable schemas: `schemas/adapter_wire.schema.json`. This document is the full contract; `ADAPTER_AUTHORING_GUIDE.md` is a worked example.
 
 ## 1. Adapter kinds
 

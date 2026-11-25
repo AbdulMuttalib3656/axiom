@@ -14,4 +14,3 @@ adapters_example/bin
 *.db
 *.db-wal
 *.db-shm
-AXIOM_READY.zip

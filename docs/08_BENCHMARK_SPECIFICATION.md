@@ -14,7 +14,7 @@ Two further example policies are not part of the benchmark: `read-small-v1` (tin
 ## 2. Seeded faults
 * Minimum 36 faults: 12 per tier (T1 operator, T2 state-dependent, T3 rare-condition; definitions in `EXPERIMENT_PROTOCOL.md` §2), 4 per tier per policy.
 * Each fault is a faulty adapter derived from `ref_vm` or `ref_sql` by fault-injection code in `axiom/faults/`.
-* **Independent authorship:** fault definitions are written from the fault catalogue and the policy semantics, not from generator code or generator outputs; they are committed to the manifest before any generator tuning or benchmark run. The author must not consult boundary-target enumeration code while authoring faults, and must record that order in `Memory.md`.
+* **Independent authorship:** fault definitions are written from the fault catalogue and the policy semantics, not from generator code or generator outputs; they are committed to the manifest before any generator tuning or benchmark run. The author must not consult boundary-target enumeration code while authoring faults; the order is visible in the commit history.
 * Admission requires **detectability**: exhaustive enumeration of the policy's small domain finds a distinguishing point. Equivalent mutants are listed in `benchmarks/excluded_equivalent_mutants.json`, not benchmarked.
 * Every fault has `feature_tags` (`numeric`, `aggregate`, `temporal`, `approval`, `ordering`, `binding`, `boolean`, `absence`) used by ablation A5.
 

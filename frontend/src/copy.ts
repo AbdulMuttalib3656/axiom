@@ -1,4 +1,4 @@
-// All visible strings come from here (docs/UI_COPY.md). A test greps this tree for banned phrases.
+// All visible strings come from here. A test greps this tree for banned phrases.
 export const copy = {
   nav: ['Overview', 'Policies', 'Experiments', 'Results', 'Witnesses', 'Comparison', 'Adapters', 'Settings'] as const,
   requestFailed: (m: string) => `Request failed. ${m}`,

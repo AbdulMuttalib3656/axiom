@@ -1,6 +1,6 @@
 # AXIOM Canonical Policy IR — Specification v1.0 (NORMATIVE)
 
-This document is the single source of truth for authorization semantics in AXIOM. The oracle, every built-in adapter, the generators, and the minimizer are all implemented **from this document and `schemas/policy_ir.schema.json`**, never from each other. Where this document and any code disagree, this document wins; fix the code (or amend this document with a recorded decision in `Memory.md`), never silently edit conformance vectors.
+This document is the single source of truth for authorization semantics in AXIOM. The oracle, every built-in adapter, the generators, and the minimizer are all implemented **from this document and `schemas/policy_ir.schema.json`**, never from each other. Where this document and any code disagree, this document wins; fix the code (or amend this document in a reviewed commit), never silently edit conformance vectors.
 
 Machine-readable grammar: `schemas/policy_ir.schema.json`. Executable examples: `examples/policies/`. Conformance vectors: `conformance/*.vectors.json`.
 
