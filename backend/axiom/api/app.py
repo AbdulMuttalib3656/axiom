@@ -44,12 +44,15 @@ def create_app(db_path: str | Path | None = None, testing: bool = False) -> Fast
     spec = load_spec()
     validate_responses = testing or os.environ.get("AXIOM_VALIDATE_RESPONSES") == "1"
     st = State(db_path or config.db_path(), testing)
-    allowed_hosts = set(LOCAL_HOSTS) | ({"testserver"} if testing else set())
+    allowed_hosts = set(LOCAL_HOSTS) | config.allowed_server_hosts() | ({"testserver"} if testing else set())
 
     @asynccontextmanager
     async def lifespan(app):
         yield
-        st.worker.stop(); st.pool.close_all()
+        st.worker.stop()
+        if st.worker.thread.is_alive(): st.worker.thread.join(timeout=10)
+        st.pool.close_all()
+        if not st.worker.thread.is_alive(): st.db.close()     # release the file (Windows cannot delete an open database)
 
     app = FastAPI(title="AXIOM API", version=config.VERSION, docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
     app.state.axiom = st

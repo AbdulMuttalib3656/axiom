@@ -71,3 +71,15 @@ def test_experiment_size_limits_enforced_by_api(api):
     assert api.c.post("/api/v1/experiments", json=big).status_code == 422
     assert api.c.post("/api/v1/experiments", json={**big, "supplied_scenarios": [], "case_budget": 10**9}).status_code == 422
     assert api.c.post(f"/api/v1/findings/{'6f1c2a9e-5b7d-4c3e-9a41-0d8e7b2f1a63'}/minimize", json={"max_evals": 10**7}).status_code in (404, 422)
+
+def test_allowed_hosts_env_extends_host_allowlist(tmp_path, monkeypatch):
+    """AXIOM_ALLOWED_HOSTS lets a container/LAN name through; anything else is still rejected."""
+    from fastapi.testclient import TestClient
+    from axiom.api.app import create_app
+    monkeypatch.setenv("AXIOM_ALLOWED_HOSTS", "axiom.lan, 192.168.1.20")
+    with TestClient(create_app(tmp_path / "h.db", testing=True)) as c:
+        assert c.get("/api/v1/health", headers={"host": "axiom.lan:8000"}).status_code == 200
+        assert c.get("/api/v1/health", headers={"host": "192.168.1.20:8000"}).status_code == 200
+        assert c.get("/api/v1/health", headers={"host": "evil.example"}).status_code == 403
+        r = c.post("/api/v1/policies", json={"name": "o"}, headers={"host": "axiom.lan:8000", "origin": "http://axiom.lan:8000"})
+        assert r.status_code == 201, r.text

@@ -44,6 +44,15 @@ def allowed_adapter_hosts() -> list[str]:
     extra = [h.strip() for h in os.environ.get("AXIOM_ADAPTER_ALLOWED_HOSTS", "").split(",") if h.strip()]
     return ["127.0.0.1", "::1", "localhost"] + extra
 
+def allowed_server_hosts() -> set[str]:
+    """Host-header values the API accepts (DNS-rebinding defence). Loopback always; add more with AXIOM_ALLOWED_HOSTS
+    (comma-separated hostnames or IPs, without port), e.g. when binding to 0.0.0.0 inside a container."""
+    extra = {h.strip().lower() for h in os.environ.get("AXIOM_ALLOWED_HOSTS", "").split(",") if h.strip()}
+    return {"127.0.0.1", "localhost", "::1", "[::1]"} | extra
+
+def bind_host() -> str:
+    return os.environ.get("AXIOM_BIND", "127.0.0.1")
+
 def groq_key() -> str | None:
     k = os.environ.get("GROQ_API_KEY", "").strip()
     if not k or k == "YOUR_GROQ_API_KEY_HERE":
