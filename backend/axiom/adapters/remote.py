@@ -58,6 +58,21 @@ class HttpAdapter(Adapter):
         self.timeout = (cfg.get("timeout_ms") or config.LIMITS["adapter_timeout_ms_default"]) / 1000
         self._loaded: str | None = None
         self._manifest: dict | None = None
+        self._client: httpx.Client | None = None
+        self._client_lock = threading.Lock()
+
+    def _http(self) -> httpx.Client:
+        """One reusable client per adapter. Building an httpx.Client loads a TLS context, which costs seconds on some
+        Windows machines; creating one per call made every evaluate take ~3 s. The address check still runs per request."""
+        with self._client_lock:
+            if self._client is None:
+                self._client = httpx.Client(timeout=self.timeout, follow_redirects=False)
+            return self._client
+
+    def close(self):
+        with self._client_lock:
+            if self._client is not None:
+                self._client.close(); self._client = None
 
     def _headers(self) -> dict:
         h = {"Content-Type": "application/json"}
@@ -75,14 +90,13 @@ class HttpAdapter(Adapter):
         target = f"{u.scheme}://{host}:{port}{u.path.rstrip('/')}{path}" if u.scheme == "http" else f"{u.scheme}://{u.hostname}:{port}{u.path.rstrip('/')}{path}"
         headers = self._headers(); headers["Host"] = u.netloc
         try:
-            with httpx.Client(timeout=timeout or self.timeout, follow_redirects=False) as c:
-                with c.stream(method, target, headers=headers, content=None if body is None else json.dumps(body)) as r:
-                    if 300 <= r.status_code < 400: return None, error("PROTOCOL", "redirects are not followed")
-                    buf = b""
-                    for chunk in r.iter_bytes():
-                        buf += chunk
-                        if len(buf) > MAX_RESPONSE_BYTES: return None, error("PROTOCOL", "response exceeds 64 KiB")
-                    if r.status_code >= 400: return None, error("TRANSPORT", f"HTTP {r.status_code}")
+            with self._http().stream(method, target, headers=headers, content=None if body is None else json.dumps(body), timeout=timeout or self.timeout) as r:
+                if 300 <= r.status_code < 400: return None, error("PROTOCOL", "redirects are not followed")
+                buf = b""
+                for chunk in r.iter_bytes():
+                    buf += chunk
+                    if len(buf) > MAX_RESPONSE_BYTES: return None, error("PROTOCOL", "response exceeds 64 KiB")
+                if r.status_code >= 400: return None, error("TRANSPORT", f"HTTP {r.status_code}")
         except httpx.TimeoutException:
             return None, error("TRANSPORT", "timeout")
         except (httpx.HTTPError, OSError, ValueError) as e:
