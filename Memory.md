@@ -103,3 +103,6 @@ After the fixes, the scripted tour passes with 0 console errors, 0 server errors
 Demo (`docs/media/axiom-demo.mp4`, 2 min 19 s, 1440×900): deploy-v1, boundary, seed 1, 1,500 cases. ref_vm 0 and opa 0 divergences; opa-naive 26 (all over-permissive), witness reproduced 3/3. OPA conformance in the UI: opa 88/88, opa-naive 83/88.
 
 Final test status on Windows with OPA 1.22.4 installed: backend 186/186 passed, 0 skipped (225 s); frontend 49/49.
+* OPA adapter lifecycle: a hard-killed adapter (pytest `kill()`, task stop) skipped its cleanup and left the opa server running; 10 orphaned servers had built up. The opa child now lives in a Windows Job Object with kill-on-close (`PR_SET_PDEATHSIG` on Linux, a SIGTERM handler elsewhere). Regression test: `test_opa_child_does_not_outlive_a_killed_adapter`.
+* OPA adapter startup race: opa's port was taken from the free ports before the adapter bound its own, so opa could take the adapter's port (one unexplained local failure in about 10 runs fits this). The adapter now binds first. Afterwards: 13/13 OPA tests in each of 2 full runs, with 0 opa processes left behind.
+* GitHub Actions, first run on push: all 4 jobs passed (backend on ubuntu-latest and windows-latest with OPA, frontend build and tests, `axiom check` gate).
