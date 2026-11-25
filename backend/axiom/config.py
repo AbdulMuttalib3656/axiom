@@ -53,6 +53,19 @@ def allowed_server_hosts() -> set[str]:
 def bind_host() -> str:
     return os.environ.get("AXIOM_BIND", "127.0.0.1")
 
+def basic_auth() -> tuple[str, str] | None:
+    """AXIOM_AUTH="user:password" turns on HTTP Basic authentication for the UI and API (required for any deployment
+    reachable by others). Unset: no authentication, which is only appropriate on loopback."""
+    v = os.environ.get("AXIOM_AUTH", "").strip()
+    if not v: return None
+    user, sep, pw = v.partition(":")
+    if not sep or not user or len(pw) < 8:
+        raise SystemExit("AXIOM_AUTH must be 'user:password' with a password of at least 8 characters")
+    return user, pw
+
+def is_loopback_bind() -> bool:
+    return bind_host() in ("127.0.0.1", "localhost", "::1")
+
 def groq_key() -> str | None:
     k = os.environ.get("GROQ_API_KEY", "").strip()
     if not k or k == "YOUR_GROQ_API_KEY_HERE":

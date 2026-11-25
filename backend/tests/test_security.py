@@ -57,12 +57,15 @@ def test_errors_do_not_leak_internals(client):
 
 def test_repository_has_no_secrets():
     pat = re.compile(r"(gsk_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)")
-    skip = {"node_modules", ".venv", "dist", "__pycache__", ".hypothesis", "data"}
+    skip = {"node_modules", ".venv", "dist", "__pycache__", ".hypothesis", "data", ".git", "bin"}
     for f in ROOT.rglob("*"):
         if f.is_file() and not (set(f.relative_to(ROOT).parts) & skip) and f.suffix in {".py", ".md", ".json", ".yaml", ".yml", ".ts", ".tsx", ".txt", ".ps1", ".sh", ".css", ".html", ""}:
             assert not pat.search(f.read_text(errors="ignore")), f
-    env = (ROOT / ".env.example").read_text().splitlines()
-    assert [l for l in env if l.strip() and not l.startswith("#")] == ["GROQ_API_KEY=YOUR_GROQ_API_KEY_HERE"]
+    env = [l for l in (ROOT / ".env.example").read_text().splitlines() if l.strip() and not l.startswith("#")]
+    assert "GROQ_API_KEY=YOUR_GROQ_API_KEY_HERE" in env
+    for line in env:                                     # every entry ships empty or as an obvious placeholder, never a value
+        key, _, value = line.partition("=")
+        assert value == "" or re.fullmatch(r"YOUR_[A-Z_]+_HERE", value), line
     assert not (ROOT / ".env").exists()
 
 def test_experiment_size_limits_enforced_by_api(api):
@@ -83,3 +86,34 @@ def test_allowed_hosts_env_extends_host_allowlist(tmp_path, monkeypatch):
         assert c.get("/api/v1/health", headers={"host": "evil.example"}).status_code == 403
         r = c.post("/api/v1/policies", json={"name": "o"}, headers={"host": "axiom.lan:8000", "origin": "http://axiom.lan:8000"})
         assert r.status_code == 201, r.text
+
+def test_basic_auth_protects_ui_and_api_but_not_health(tmp_path, monkeypatch):
+    import base64
+    from fastapi.testclient import TestClient
+    from axiom.api.app import create_app
+    monkeypatch.setenv("AXIOM_AUTH", "admin:correct-horse")
+    good = {"authorization": "Basic " + base64.b64encode(b"admin:correct-horse").decode()}
+    bad = {"authorization": "Basic " + base64.b64encode(b"admin:wrong-password").decode()}
+    with TestClient(create_app(tmp_path / "a.db", testing=True)) as c:
+        assert c.get("/api/v1/health").status_code == 200                      # probes stay open
+        r = c.get("/api/v1/policies")
+        assert r.status_code == 401 and r.headers["www-authenticate"].startswith("Basic") and r.json()["error"]["code"] == "unauthorized"
+        assert c.get("/api/v1/policies", headers=bad).status_code == 401
+        assert c.get("/", headers={}).status_code == 401                        # the UI too
+        assert c.get("/api/v1/policies", headers=good).status_code == 200
+        assert c.post("/api/v1/policies", json={"name": "p"}, headers=good).status_code == 201
+
+def test_unsafe_exposure_is_refused(monkeypatch):
+    import pytest as _pytest
+    from axiom.server import preflight
+    monkeypatch.setenv("AXIOM_BIND", "0.0.0.0"); monkeypatch.delenv("AXIOM_AUTH", raising=False); monkeypatch.delenv("AXIOM_ALLOW_UNAUTHENTICATED", raising=False)
+    with _pytest.raises(SystemExit): preflight()
+    monkeypatch.setenv("AXIOM_AUTH", "admin:short")
+    with _pytest.raises(SystemExit): preflight()                                 # weak password rejected
+    monkeypatch.setenv("AXIOM_AUTH", "admin:correct-horse"); monkeypatch.setenv("AXIOM_ALLOWED_HOSTS", "axiom.example.com")
+    assert preflight() == []
+
+def test_security_headers_on_every_response(client):
+    r = client.get("/api/v1/health")
+    assert r.headers["x-frame-options"] == "DENY" and r.headers["referrer-policy"] == "no-referrer"
+    assert "frame-ancestors 'none'" in r.headers["content-security-policy"] and "script-src 'self'" in r.headers["content-security-policy"]

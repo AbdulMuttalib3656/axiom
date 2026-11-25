@@ -15,8 +15,8 @@ def main() -> None:
     url = f"http://127.0.0.1:{config.port()}"
     print(f"AXIOM {config.VERSION} listening on {url}  (database: {config.db_path()})")
     if a.open: threading.Thread(target=lambda: (time.sleep(1.5), webbrowser.open(url)), daemon=True).start()
-    import uvicorn
-    uvicorn.run("axiom.api.app:create_app", factory=True, host=os.environ.get("AXIOM_BIND", "127.0.0.1"), port=config.port(), log_level="warning")
+    from axiom.server import serve
+    serve()
 
 if __name__ == "__main__":
     main()

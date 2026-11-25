@@ -1,6 +1,6 @@
 """FastAPI application. Routes are registered from contracts/openapi.yaml, so the served API equals the contract (docs/09_API_CONTRACT.md)."""
 from __future__ import annotations
-import json, logging, os, re, time, uuid
+import base64, hmac, json, logging, os, re, time, uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
 import jsonschema, yaml
@@ -45,6 +45,12 @@ def create_app(db_path: str | Path | None = None, testing: bool = False) -> Fast
     validate_responses = testing or os.environ.get("AXIOM_VALIDATE_RESPONSES") == "1"
     st = State(db_path or config.db_path(), testing)
     allowed_hosts = set(LOCAL_HOSTS) | config.allowed_server_hosts() | ({"testserver"} if testing else set())
+    auth = config.basic_auth()
+    expected_auth = ("Basic " + base64.b64encode(f"{auth[0]}:{auth[1]}".encode()).decode()) if auth else None
+
+    def authorized(request: Request) -> bool:
+        if expected_auth is None or request.url.path == BASE + "/health": return True       # health stays open for probes
+        return hmac.compare_digest(request.headers.get("authorization", "").encode(), expected_auth.encode())
 
     @asynccontextmanager
     async def lifespan(app):
@@ -74,6 +80,9 @@ def create_app(db_path: str | Path | None = None, testing: bool = False) -> Fast
         try:
             if _host_only(request.headers.get("host", "")) not in allowed_hosts:
                 return err_response(ApiError("host_not_allowed", "Host header is not allowed"))
+            if not authorized(request):
+                return JSONResponse({"error": {"code": "unauthorized", "message": "Authentication required.", "details": []}}, status_code=401,
+                                    headers={"www-authenticate": 'Basic realm="AXIOM", charset="UTF-8"', "x-request-id": rid})
             origin = request.headers.get("origin")
             if origin and request.method in ("POST", "PATCH", "PUT", "DELETE"):
                 same = origin.split("://", 1)[-1] == request.headers.get("host", "")
@@ -90,6 +99,10 @@ def create_app(db_path: str | Path | None = None, testing: bool = False) -> Fast
             resp = err_response(ApiError("internal_error", "Internal error."))
         resp.headers["x-request-id"] = rid
         resp.headers["x-content-type-options"] = "nosniff"
+        resp.headers["x-frame-options"] = "DENY"
+        resp.headers["referrer-policy"] = "no-referrer"
+        resp.headers["content-security-policy"] = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
+                                                   "connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'")
         if request.url.path.startswith(BASE):
             log.info("request", extra={"request_id": rid, "method": request.method, "path": request.url.path, "status": resp.status_code, "duration_ms": int((time.perf_counter() - t0) * 1000)})
         return resp
