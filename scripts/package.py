@@ -16,6 +16,7 @@ SECRET = re.compile(r"(gsk_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}
 def files():
     for p in sorted(ROOT.rglob("*")):
         rel = p.relative_to(ROOT)
+        if rel.as_posix().startswith("adapters_example/bin/"): continue          # downloaded OPA binary (get_opa.py)
         if not p.is_file() or set(rel.parts) & EXCLUDE_DIRS or p.name in EXCLUDE_FILES or p.suffix in EXCLUDE_SUFFIX or p.is_symlink(): continue
         yield p, rel
 

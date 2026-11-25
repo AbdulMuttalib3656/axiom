@@ -32,5 +32,8 @@ Single in-process worker thread + job queue; **one running experiment at a time*
 | `GROQ_API_KEY` | optional provider key (see `API_KEYS.md`); unset by default |
 | `AXIOM_ADAPTER_ALLOWED_HOSTS` | comma-separated extra hosts HTTP adapters may use (default: loopback only) |
 | `AXIOM_DB_PATH`, `AXIOM_PORT` | database file and port overrides |
+| `AXIOM_BIND` | listen address (default `127.0.0.1`); `0.0.0.0` inside a container |
+| `AXIOM_ALLOWED_HOSTS` | comma-separated extra Host-header values the API accepts (default: loopback only). Required whenever the UI is reached by a non-loopback name, e.g. through Docker port mapping on another machine. AXIOM has no user authentication: only expose it on a trusted network |
+| `OPA_PATH` | path to the `opa` binary used by `adapters_example/opa_adapter.py` (default: `adapters_example/bin/opa[.exe]`, then `PATH`) |
 
 Only `GROQ_API_KEY` appears in `.env.example`; the others are documented here and set in the process environment.
