@@ -8,7 +8,7 @@
 * Exhaustive agreement holds only on declared small domains.
 * The IR is small by design (no floats, string operations, nested structures or delegation chains). Real systems using richer features cannot be fully expressed; adapters declare unsupported operations and are skipped for such policies.
 * External adapters are exercised through the contract only; AXIOM cannot see their internals, and an adapter that translates the IR incorrectly is indistinguishable from an adapter with a real authorization bug.
-* No user authentication; loopback bind by default. Not designed for hosted or multi-user use.
+* Authentication is a single shared HTTP Basic credential (`AXIOM_AUTH`): no user accounts, roles or audit trail. Without it AXIOM serves only loopback. It is a team-sized service, not a multi-tenant one.
 * `ERROR` outcomes are excluded from detection metrics and may hide adapter bugs that surface as errors; they are always reported separately.
 * The prior-art list is a verified selection, not a systematic survey.
 
@@ -20,5 +20,5 @@
 * The benchmark ran on a single-CPU machine; timing figures are specific to it. Boundary-coverage and policy-feature-coverage metrics are not implemented and show as not measured. Ablation A4 (Groq scenarios) was not executed.
 * Faults are policy mutations or input misreadings applied to the reference engines (`backend/axiom/faults/`), not independently written implementations.
 * The Groq code paths were not exercised against the live service during the build (no key); they are covered only by the not-configured behavior and input validation.
-* The Docker image was built and run on Docker Desktop (Windows host, Linux container). Hosted or multi-user deployment is still not supported or tested (no authentication).
+* The Docker image was built and run on Docker Desktop (Windows host, Linux container). The release workflow smoke-tests the image (health, 401/200 with Basic auth, OPA present); a deployment on a cloud host was not performed.
 * The OPA adapter's IR → Rego translation was written by the same author as the oracle, from the same specification, so a shared misreading of the specification is still possible. The decision itself is made by Open Policy Agent, an independent engine. Results with `--translation naive` show that AXIOM detects specific plausible mistakes; they do not measure how often such mistakes occur in practice.

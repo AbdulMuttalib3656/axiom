@@ -1,7 +1,7 @@
 # Runtime, Packaging and Numeric Limits (NORMATIVE)
 
 ## Stack (pinned choices; builder pins exact versions in lock files)
-Backend: Python ≥ 3.11 (developed and tested on 3.12), FastAPI, `sqlite3` from the standard library with numbered SQL migrations (`backend/axiom/db/migrations/`; SQLAlchemy was not used), `jsonschema`, PyYAML `safe_load` only, `httpx`. Hypothesis is used in the test-suite for property tests; runtime case generation uses a seeded `random.Random` so the same seed gives the same cases across library versions. `z3-solver` is not used. Frontend: React 18, TypeScript 5, Vite, React Router, TanStack Query, plain CSS with design tokens (see `04_UI_UX_DESIGN_BRIEF.md`), Vitest + Testing Library. No UI kit that imposes a generic look. The frontend API client is generated from `contracts/openapi.yaml`.
+Backend: Python ≥ 3.11 (developed and tested on 3.12), FastAPI, `sqlite3` from the standard library with numbered SQL migrations (`backend/axiom/db/migrations/`; SQLAlchemy was not used), `jsonschema`, PyYAML `safe_load` only, `httpx`. Hypothesis is used in the test-suite for property tests; runtime case generation uses a seeded `random.Random` so the same seed gives the same cases across library versions. `z3-solver` is not used. Frontend: React 18, TypeScript 5, Vite, React Router, TanStack Query, plain CSS with design tokens (`frontend/src/styles.css`), Vitest + Testing Library. No UI kit that imposes a generic look. The frontend API client is generated from `contracts/openapi.yaml`.
 
 ## Packaging and "offline"
 * "Core works offline" means **at runtime**. Installing the Python dependencies needs network access once (`pip install -r requirements.txt`). A pre-populated `wheelhouse/` is not shipped because wheels are platform-specific; `pip download -r requirements.txt -d wheelhouse` on the target platform creates one for later offline installs.
@@ -33,7 +33,10 @@ Single in-process worker thread + job queue; **one running experiment at a time*
 | `AXIOM_ADAPTER_ALLOWED_HOSTS` | comma-separated extra hosts HTTP adapters may use (default: loopback only) |
 | `AXIOM_DB_PATH`, `AXIOM_PORT` | database file and port overrides |
 | `AXIOM_BIND` | listen address (default `127.0.0.1`); `0.0.0.0` inside a container |
-| `AXIOM_ALLOWED_HOSTS` | comma-separated extra Host-header values the API accepts (default: loopback only). Required whenever the UI is reached by a non-loopback name, e.g. through Docker port mapping on another machine. AXIOM has no user authentication: only expose it on a trusted network |
+| `AXIOM_ALLOWED_HOSTS` | comma-separated extra Host-header values the API accepts (default: loopback only). Required whenever the UI is reached by a non-loopback name |
+| `AXIOM_AUTH` | `user:password` for HTTP Basic authentication of the UI and API (password ≥ 8 characters). Required for any non-loopback bind |
+| `AXIOM_ALLOW_UNAUTHENTICATED` | `1` allows a non-loopback bind without `AXIOM_AUTH`; only for ports published on loopback (docker-compose default) |
+| `AXIOM_FORWARDED_ALLOW_IPS` | proxy addresses whose `X-Forwarded-*` headers are trusted (default `127.0.0.1`) |
 | `OPA_PATH` | path to the `opa` binary used by `adapters_example/opa_adapter.py` (default: `adapters_example/bin/opa[.exe]`, then `PATH`) |
 
-Only `GROQ_API_KEY` appears in `.env.example`; the others are documented here and set in the process environment.
+`.env.example` lists the deployment variables; a `.env` file in the repository root is read at startup (real environment variables win).
