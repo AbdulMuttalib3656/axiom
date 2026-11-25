@@ -333,7 +333,11 @@ def get_progress(ctx): r = _exp(ctx); return _progress(ctx, r["id"])
 @h("deleteExperiment")
 def delete_experiment(ctx):
     r = _exp(ctx)
-    if r["status"] == "running" or (ctx.worker.active and ctx.worker.active[1] == r["id"]): raise ApiError("conflict", "experiment is running; cancel it first")
+    held = lambda: bool(ctx.worker.active and ctx.worker.active[1] == r["id"])
+    if r["status"] in ("completed", "failed", "cancelled"):
+        deadline = time.monotonic() + 2.0                 # terminal status is written last; the worker releases the job right after
+        while held() and time.monotonic() < deadline: time.sleep(0.02)
+    if r["status"] == "running" or held(): raise ApiError("conflict", "experiment is running; cancel it first")
     for rep in ctx.db.q("SELECT relative_path FROM reports WHERE experiment_id=?", (r["id"],)):
         try: (config.reports_dir() / rep["relative_path"]).unlink(missing_ok=True)
         except OSError: pass

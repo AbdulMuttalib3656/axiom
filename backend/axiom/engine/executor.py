@@ -35,8 +35,10 @@ class Executor:
         try:
             self._run(row, minimizer_hook)
         except Cancelled:
-            db.x("UPDATE experiments SET status='cancelled', partial=1, phase=NULL, completed_at=? WHERE id=?", (now_iso(), exp_id))
+            # finish writing before publishing the terminal status (as the completed path does), so a client that sees
+            # 'cancelled' can act on the experiment immediately, e.g. delete it, without racing the worker
             self._finalize_metrics(exp_id, row)
+            db.x("UPDATE experiments SET status='cancelled', partial=1, phase=NULL, completed_at=? WHERE id=?", (now_iso(), exp_id))
         except Exception as e:                                           # recorded, never swallowed silently
             db.x("UPDATE experiments SET status='failed', partial=1, phase=NULL, error=?, completed_at=? WHERE id=?", (f"{type(e).__name__}: {e}"[:500], now_iso(), exp_id))
             raise
