@@ -121,3 +121,46 @@ test('Untrusted strings are rendered as text, never as markup', async () => {
   expect(container.querySelector('img')).toBeNull(); expect(container.querySelector('script')).toBeNull(); expect(container.querySelector('b')).toBeNull();
   expect((window as unknown as { __xss?: number }).__xss).toBeUndefined();
 });
+
+test('First visit: the introduction explains the tool and the one-click sample runs a real experiment', async () => {
+  renderApp('/');
+  expect(await screen.findByText(/Find where your access-control code disagrees with your policy/, {}, wait)).toBeInTheDocument();
+  expect(screen.getByText('How it works')).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: /Run the sample check/ }));
+  // lands on the run page; once finished, the outcome names the buggy copy and offers the next steps
+  const verdict = await screen.findByRole('region', { name: 'Outcome' }, { timeout: 120000 });
+  expect(within(verdict).getByText(/1 of 3 implementations disagree with the policy/)).toBeInTheDocument();
+  expect(within(verdict).getByText('fault.transfer.T1.03')).toBeInTheDocument();
+  expect(within(verdict).getByText(/allowed \d+ requests the policy denies/)).toBeInTheDocument();
+  expect(within(verdict).getByRole('link', { name: /See the differing cases/ })).toBeInTheDocument();
+  expect(within(verdict).getByRole('link', { name: /Open the first witness/ })).toBeInTheDocument();
+}, 150000);
+
+test('A policy can be created from a bundled example in one step', async () => {
+  renderApp('/policies?new=1');
+  const from = await screen.findByLabelText(/Start from/, {}, wait) as HTMLSelectElement;
+  fireEvent.change(from, { target: { value: 'deploy-v1' } });
+  const name = screen.getByLabelText('Name') as HTMLInputElement;
+  expect(name.value).toBe('Production deploy');
+  fireEvent.change(name, { target: { value: `deploy-example-${Date.now()}` } });
+  fireEvent.click(screen.getByRole('button', { name: 'Create' }));
+  expect(await screen.findByText(/Version 1/, {}, wait)).toBeInTheDocument();
+  expect(await screen.findByText(/^Valid\. 2 rules/, {}, wait)).toBeInTheDocument();
+});
+
+test('A witness exports as a regression-test scenario file in the CLI format', async () => {
+  const { experiment } = await seedDivergence();
+  const f = (await api.listFindings({ experiment_id: experiment.id, has_witness: true })).items[0];
+  const blobs: Blob[] = [];
+  const orig = { create: URL.createObjectURL, revoke: URL.revokeObjectURL };
+  URL.createObjectURL = ((b: Blob) => { blobs.push(b); return 'blob:test'; }) as typeof URL.createObjectURL; URL.revokeObjectURL = () => {};
+  try {
+    renderApp(`/witnesses?finding=${f.id}`);
+    fireEvent.click(await screen.findByRole('button', { name: /Export as regression test/ }, wait));
+    await waitFor(() => expect(blobs.length).toBe(1), wait);
+    const text = await new Promise<string>((res) => { const fr = new FileReader(); fr.onload = () => res(fr.result as string); fr.readAsText(blobs[0]); });   // jsdom Blob has no .text()
+    const doc = JSON.parse(text);
+    expect(doc.axiom_witness).toBe(1); expect(doc.policy_id).toBe('transfer-v1'); expect(doc.adapter).toBe('fault.transfer.T1.02');
+    expect(doc.expected).not.toBe(doc.observed); expect(doc.scenarios).toHaveLength(1); expect(doc.scenarios[0].action.type).toBe('transfer');
+  } finally { URL.createObjectURL = orig.create; URL.revokeObjectURL = orig.revoke; }
+});
