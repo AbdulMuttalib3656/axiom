@@ -17,7 +17,7 @@ Polarity analysis (used below): label each occurrence of a path in a condition a
 | MR7 rule permutation | decision unchanged | always (combination is order-independent by §7) | permute rules, and permute `conditions` within a rule |
 | MR8 constant aliasing | decision unchanged | always | replace `const` nodes by their literal values (or vice versa) |
 
-MR3 is intentionally written with its caveat: the master prompt's example "removing a required prerequisite must not create unexplained ALLOW" is only valid under the stated narrow conditions. The builder must implement MR3 as the narrowed form in the last column and must not apply it elsewhere.
+MR3 is deliberately narrow: the intuitive rule "removing a required prerequisite must not create an unexplained ALLOW" only holds under the conditions in the last column, so it is implemented in that narrowed form and applied nowhere else.
 
 Each relation ships with: formal statement (above), applicability analyzer, transformer, a unit test with a policy where it applies and one where it is **correctly skipped**, and an intentionally violating faulty adapter proving the relation can fail.
 

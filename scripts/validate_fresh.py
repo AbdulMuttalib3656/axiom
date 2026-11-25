@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""End-to-end validation of a fresh extraction, through the real HTTP API of a freshly started server.
+"""End-to-end validation of a fresh install: 27 checks through the real HTTP API of a freshly started server (empty database).
 
 Run with the project's own virtualenv Python:   .venv/bin/python scripts/validate_fresh.py
 Exits non-zero at the first failed check. Prints one line per check; nothing is simulated.

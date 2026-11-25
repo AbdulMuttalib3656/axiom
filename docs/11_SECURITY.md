@@ -1,6 +1,6 @@
 # AXIOM — Security Requirements (NORMATIVE)
 
-AXIOM is a local tool that parses untrusted policies and untrusted adapter output and may call adapters over a network. Each threat below must map to an executed test (Phase 11).
+AXIOM parses untrusted policies and untrusted adapter output, may call adapters over a network, and can be deployed for a team. Each threat below maps to a control and to an executed test.
 
 | Threat | Control | Test |
 |---|---|---|

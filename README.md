@@ -162,6 +162,7 @@ Implement three JSON messages (`manifest`, optional `load`, `evaluate`) over HTT
 python scripts/setup.py --dev
 cd backend && ../.venv/bin/python -m pytest          # 190 tests; the live OPA tests run when opa is installed
 cd ../frontend && npm ci && npm test                 # 52 tests against the real backend (no mocks)
+python scripts/validate_fresh.py                     # 27 end-to-end checks through the HTTP API of a fresh server
 python scripts/demo_tour.py --reset                  # optional: real-browser tour (needs Playwright + Chromium)
 ```
 

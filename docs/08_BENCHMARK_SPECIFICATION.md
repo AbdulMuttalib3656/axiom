@@ -30,7 +30,7 @@ Policy version checksum, seed, strategy, budget, generated case, oracle result, 
 ## 6. Required verifications (each must be proved by executed tests, not documentation)
 | # | Scenario | Evidence that must exist |
 |---|---|---|
-| 1 | Correct equivalent implementations | zero divergences for all equivalent variants on all three policies across the benchmark seeds (Phase 5 test, Phase 12 run) |
+| 1 | Correct equivalent implementations | zero divergences for all equivalent variants on all three policies across the benchmark seeds (experiment tests and the benchmark run) |
 | 2 | Intentionally divergent implementation | each admitted fault is detected by at least one strategy/budget in an exhaustive-domain check; golden-path run shows findings |
 | 3 | Boundary conditions | vectors T01–T07, T12–T14, S12–S14, S20–S21, D15–D16 pass on all three paths; boundary generator hits every enumerated boundary target for each policy |
 | 4 | Aggregation | vectors T15–T22 (sum), D13–D16 (count); seeded aggregate faults detected |
