@@ -93,7 +93,7 @@ test('Experiment run page shows persisted progress, never simulated', async () =
   renderApp(`/experiments/${experiment.id}`);
   expect(await screen.findByText('Cases 400 of 400', {}, wait)).toBeInTheDocument();
   const bar = screen.getByRole('progressbar'); expect(bar).toHaveAttribute('aria-valuenow', '100');
-  expect(screen.getAllByText('Completed').length).toBeGreaterThan(0);
+  expect(screen.getAllByText('Completed').some((el) => el.classList.contains('chip'))).toBe(true);   // the status chip, not the static row label
 });
 
 test('Experiment builder creates a real experiment and runs it', async () => {
@@ -107,7 +107,9 @@ test('Experiment builder creates a real experiment and runs it', async () => {
   fireEvent.change(screen.getByLabelText(/^Number of cases/), { target: { value: '120' } });
   fireEvent.click(screen.getByRole('button', { name: 'Create and run' }));
   expect(await screen.findByText(/Cases \d+ of 120/, {}, wait)).toBeInTheDocument();
-  await waitFor(() => expect(screen.getAllByText('Completed').length).toBeGreaterThan(0), wait);
+  // "Completed" is also a static row label in the configuration panel, so wait for the Reproduce button instead:
+  // it is rendered only once the run has actually completed.
+  expect(await screen.findByRole('button', { name: 'Reproduce' }, wait)).toBeInTheDocument();
   const list = await api.listExperiments({ sort: 'created_at:desc', limit: 1 }); expect(list.items[0].counts.cases).toBe(120);
 });
 
