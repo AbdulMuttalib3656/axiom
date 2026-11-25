@@ -31,7 +31,7 @@ export default function Comparison() {
                       return p ? <Cell key={col.id} agree={p.agree} diff={p.diverge} err={p.error} onClick={() => setDrill({ label: `${r.name} and ${col.name}`, adapter: undefined })} /> : <td key={col.id}>—</td>;
                     })}</tr>))}
               </tbody></table></div>
-              <div className="hint" style={{ marginTop: 6 }}>{copy.results.noDiff(exp.data?.counts.cases ?? 0).split('.')[0]}. Cells show agree · differ · error counts. Click a cell to list cases.</div>
+              <div className="hint" style={{ marginTop: 6 }}>{c.vs_oracle.every((v) => v.diverge === 0) ? `${copy.results.noDiff(exp.data?.counts.cases ?? 0)} ` : `${(exp.data?.counts.cases ?? 0).toLocaleString()} sampled cases. `}Cells show agree · differ · error counts. Click a cell to list cases.</div>
             </Panel>
             {drill && <DrillDown eid={eid} adapter={drill.adapter} label={drill.label} onOpen={setOpen} />}
             {open && <Drawer title="Case" onClose={() => setOpen(null)}><CaseDetailView id={open} /></Drawer>}

@@ -31,7 +31,7 @@ export default function App() {
     <div className="app" data-theme-name={theme}>
       <nav className="rail" aria-label="Main">
         <div className="brand">AXIOM</div>
-        {ROUTES.map(([to, label]) => <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => (isActive ? 'active' : '')} title={label}><span className="label">{label}</span><span aria-hidden className="sr" /></NavLink>)}
+        {ROUTES.map(([to, label]) => <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => (isActive ? 'active' : '')} title={label}><span className="label">{label}</span></NavLink>)}
         <div className="foot">{health.data ? `v${health.data.version} · schema ${health.data.db.schema_version}` : ''}</div>
       </nav>
       <main className="main">
