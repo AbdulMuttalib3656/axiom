@@ -142,7 +142,7 @@ function Builder() {
 function Run() {
   const { id } = useParams(); const nav = useNavigate(); const act = useAction(); const [del, setDel] = useState(false);
   const progress = useApi(['progress', id], () => api.getProgress(id!), { poll: (d) => (d && (d.status === 'queued' || d.status === 'running') ? 1000 : false) });
-  const exp = useApi(['experiment', id, progress.data?.status], () => api.getExperiment(id!));
+  const exp = useApi(['experiment', id, progress.data?.status], () => api.getExperiment(id!), { keep: true });   // no flash to Loading when the status changes
   const e = exp.data; const p = progress.data;
   if (exp.isLoading) return <Page title="Experiment"><Loading /></Page>;
   if (exp.error) return <Page title="Experiment"><ErrorBanner error={exp.error as Error} onRetry={() => exp.refetch()} /></Page>;

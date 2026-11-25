@@ -10,7 +10,8 @@ import { CaseDetailView, ExperimentPicker } from './Results';
 export default function Comparison() {
   const [sp, setSp] = useSearchParams(); const eid = sp.get('experiment') ?? '';
   const exp = useApi(['experiment', eid], () => api.getExperiment(eid), { enabled: !!eid });
-  const cmp = useApi(['comparison', eid, exp.data?.status, exp.data?.counts.cases], () => api.getComparison(eid), { enabled: !!eid });
+  // the key follows the run's progress; keep the current matrix on screen while a newer one loads
+  const cmp = useApi(['comparison', eid, exp.data?.status, exp.data?.counts.cases], () => api.getComparison(eid), { enabled: !!eid, keep: true });
   const [drill, setDrill] = useState<{ adapter?: string; label: string } | null>(null); const [open, setOpen] = useState<string | null>(null);
   const c = cmp.data;
   const name = (id: string) => c?.adapters.find((a) => a.id === id)?.name ?? id.slice(0, 8);

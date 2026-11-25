@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
-import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useInfiniteQuery, useQuery, useQueryClient, type Query } from '@tanstack/react-query';
 import { ApiError } from './api/http';
 
 export type Page<T> = { items: T[]; next_cursor: string | null };
@@ -13,8 +13,14 @@ export function usePaged<T>(key: unknown[], fetcher: (cursor?: string) => Promis
   return { items, loading: q.isLoading, error: q.error as ApiError | null, more: q.hasNextPage, loadMore: () => q.fetchNextPage(), loadingMore: q.isFetchingNextPage, refetch: q.refetch };
 }
 
-export function useApi<T>(key: unknown[], fn: () => Promise<T>, opts?: { enabled?: boolean; poll?: (d: T | undefined) => number | false }) {
-  return useQuery({ queryKey: key, queryFn: fn, enabled: opts?.enabled ?? true, refetchInterval: opts?.poll ? (q) => opts.poll!(q.state.data as T | undefined) : false });
+/** keep: when only the trailing parts of the key change (e.g. a run's status), keep showing the previous data until the new
+ *  answer arrives, so the page does not flash back to "Loading". Never carried over to a different resource or id. */
+export function useApi<T>(key: unknown[], fn: () => Promise<T>, opts?: { enabled?: boolean; poll?: (d: T | undefined) => number | false; keep?: boolean }) {
+  const sameResource = (prev: T | undefined, prevQuery: Query<T, Error, T, unknown[]> | undefined): T | undefined =>
+    prevQuery && prevQuery.queryKey[0] === key[0] && prevQuery.queryKey[1] === key[1] ? prev : undefined;
+  return useQuery<T, Error, T, unknown[]>({ queryKey: key, queryFn: fn, enabled: opts?.enabled ?? true,
+    refetchInterval: opts?.poll ? (q) => opts.poll!(q.state.data) : false, // cast: TanStack wraps T in NonFunctionGuard<T>, which a generic T cannot satisfy; the function itself is correctly typed above
+    placeholderData: (opts?.keep ? sameResource : undefined) as never });
 }
 
 /** Wraps a mutating call: busy flag, last error, and cache invalidation. */
