@@ -1,0 +1,110 @@
+[
+ {
+  "variant": "v1_reorder",
+  "policy_id": "transfer-v1",
+  "domain_points": 40560,
+  "disagreements": 0
+ },
+ {
+  "variant": "v2_fold_args",
+  "policy_id": "transfer-v1",
+  "domain_points": 40560,
+  "disagreements": 0
+ },
+ {
+  "variant": "v3_lt_plus1",
+  "policy_id": "transfer-v1",
+  "domain_points": 40560,
+  "disagreements": 0
+ },
+ {
+  "variant": "v4_demorgan",
+  "policy_id": "transfer-v1",
+  "domain_points": 40560,
+  "disagreements": 0
+ },
+ {
+  "variant": "v5_combined",
+  "policy_id": "transfer-v1",
+  "domain_points": 40560,
+  "disagreements": 0
+ },
+ {
+  "variant": "v6_swap_reorder",
+  "policy_id": "transfer-v1",
+  "domain_points": 40560,
+  "disagreements": 0
+ },
+ {
+  "variant": "v1_reorder",
+  "policy_id": "data-access-v1",
+  "domain_points": 21312,
+  "disagreements": 0
+ },
+ {
+  "variant": "v2_fold_args",
+  "policy_id": "data-access-v1",
+  "domain_points": 21312,
+  "disagreements": 0
+ },
+ {
+  "variant": "v3_lt_plus1",
+  "policy_id": "data-access-v1",
+  "domain_points": 21312,
+  "disagreements": 0
+ },
+ {
+  "variant": "v4_demorgan",
+  "policy_id": "data-access-v1",
+  "domain_points": 21312,
+  "disagreements": 0
+ },
+ {
+  "variant": "v5_combined",
+  "policy_id": "data-access-v1",
+  "domain_points": 21312,
+  "disagreements": 0
+ },
+ {
+  "variant": "v6_swap_reorder",
+  "policy_id": "data-access-v1",
+  "domain_points": 21312,
+  "disagreements": 0
+ },
+ {
+  "variant": "v1_reorder",
+  "policy_id": "deploy-v1",
+  "domain_points": 4992,
+  "disagreements": 0
+ },
+ {
+  "variant": "v2_fold_args",
+  "policy_id": "deploy-v1",
+  "domain_points": 4992,
+  "disagreements": 0
+ },
+ {
+  "variant": "v3_lt_plus1",
+  "policy_id": "deploy-v1",
+  "domain_points": 4992,
+  "disagreements": 0
+ },
+ {
+  "variant": "v4_demorgan",
+  "policy_id": "deploy-v1",
+  "domain_points": 4992,
+  "disagreements": 0
+ },
+ {
+  "variant": "v5_combined",
+  "policy_id": "deploy-v1",
+  "domain_points": 4992,
+  "disagreements": 0
+ },
+ {
+  "variant": "v6_swap_reorder",
+  "policy_id": "deploy-v1",
+  "domain_points": 4992,
+  "disagreements": 0
+ }
+]

@@ -1,0 +1,5 @@
+{
+ "policy_id": "transfer-v1",
+ "points": 40560,
+ "definition": "backend/axiom/benchmark/domains.py"
+}

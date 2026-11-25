@@ -1,0 +1,701 @@
+{
+ "ablation_a5": {
+  "budget": 2000,
+  "families": [
+   "numeric",
+   "aggregate",
+   "temporal",
+   "approval",
+   "ordering",
+   "binding"
+  ],
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "bootstrap": {
+  "resamples": 10000,
+  "rng_seed": 20260101
+ },
+ "budgets": [
+  100,
+  1000,
+  10000
+ ],
+ "faults": [
+  {
+   "base": "vm",
+   "description": "per-transfer limit exclusive (<= becomes <)",
+   "detectable": true,
+   "feature_tags": [
+    "numeric"
+   ],
+   "id": "transfer.T1.01",
+   "policy_id": "transfer-v1",
+   "tier": "T1"
+  },
+  {
+   "base": "sql",
+   "description": "approval always required (or becomes and)",
+   "detectable": true,
+   "feature_tags": [
+    "boolean",
+    "approval"
+   ],
+   "id": "transfer.T1.02",
+   "policy_id": "transfer-v1",
+   "tier": "T1"
+  },
+  {
+   "base": "vm",
+   "description": "recipient verification dropped",
+   "detectable": true,
+   "feature_tags": [
+    "boolean"
+   ],
+   "id": "transfer.T1.03",
+   "policy_id": "transfer-v1",
+   "tier": "T1"
+  },
+  {
+   "base": "sql",
+   "description": "daily limit exclusive (<= becomes <)",
+   "detectable": true,
+   "feature_tags": [
+    "numeric",
+    "aggregate"
+   ],
+   "id": "transfer.T1.04",
+   "policy_id": "transfer-v1",
+   "tier": "T1"
+  },
+  {
+   "base": "vm",
+   "description": "24h window includes the edge event (> becomes >=)",
+   "detectable": true,
+   "feature_tags": [
+    "aggregate",
+    "temporal"
+   ],
+   "id": "transfer.T2.01",
+   "policy_id": "transfer-v1",
+   "tier": "T2"
+  },
+  {
+   "base": "sql",
+   "description": "daily sum counts every event kind",
+   "detectable": true,
+   "feature_tags": [
+    "aggregate"
+   ],
+   "id": "transfer.T2.02",
+   "policy_id": "transfer-v1",
+   "tier": "T2"
+  },
+  {
+   "base": "vm",
+   "description": "approval not bound to subject",
+   "detectable": true,
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "id": "transfer.T2.03",
+   "policy_id": "transfer-v1",
+   "tier": "T2"
+  },
+  {
+   "base": "sql",
+   "description": "approval end treated as inclusive",
+   "detectable": true,
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "id": "transfer.T2.04",
+   "policy_id": "transfer-v1",
+   "tier": "T2"
+  },
+  {
+   "base": "vm",
+   "description": "amount exactly at the limit is rejected",
+   "detectable": true,
+   "feature_tags": [
+    "numeric"
+   ],
+   "id": "transfer.T3.01",
+   "policy_id": "transfer-v1",
+   "tier": "T3"
+  },
+  {
+   "base": "sql",
+   "description": "approval start treated as exclusive",
+   "detectable": true,
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "id": "transfer.T3.02",
+   "policy_id": "transfer-v1",
+   "tier": "T3"
+  },
+  {
+   "base": "vm",
+   "description": "events with equal timestamps collapse to one",
+   "detectable": true,
+   "feature_tags": [
+    "aggregate",
+    "temporal"
+   ],
+   "id": "transfer.T3.03",
+   "policy_id": "transfer-v1",
+   "tier": "T3"
+  },
+  {
+   "base": "sql",
+   "description": "only the first approval of a kind is consulted",
+   "detectable": true,
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "id": "transfer.T3.04",
+   "policy_id": "transfer-v1",
+   "tier": "T3"
+  },
+  {
+   "base": "vm",
+   "description": "analyst/admin check becomes and",
+   "detectable": true,
+   "feature_tags": [
+    "boolean"
+   ],
+   "id": "data-access.T1.01",
+   "policy_id": "data-access-v1",
+   "tier": "T1"
+  },
+  {
+   "base": "sql",
+   "description": "session expiry exclusive (<= becomes <)",
+   "detectable": true,
+   "feature_tags": [
+    "numeric",
+    "temporal"
+   ],
+   "id": "data-access.T1.02",
+   "policy_id": "data-access-v1",
+   "tier": "T1"
+  },
+  {
+   "base": "vm",
+   "description": "purpose requirement dropped for confidential reads",
+   "detectable": true,
+   "feature_tags": [
+    "boolean"
+   ],
+   "id": "data-access.T1.03",
+   "policy_id": "data-access-v1",
+   "tier": "T1"
+  },
+  {
+   "base": "sql",
+   "description": "restricted purpose check inverted (== audit becomes != audit)",
+   "detectable": true,
+   "feature_tags": [
+    "boolean"
+   ],
+   "id": "data-access.T1.04",
+   "policy_id": "data-access-v1",
+   "tier": "T1"
+  },
+  {
+   "base": "vm",
+   "description": "confidential approval not bound to resource",
+   "detectable": true,
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "id": "data-access.T2.01",
+   "policy_id": "data-access-v1",
+   "tier": "T2"
+  },
+  {
+   "base": "sql",
+   "description": "export approval also bound to subject",
+   "detectable": true,
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "id": "data-access.T2.02",
+   "policy_id": "data-access-v1",
+   "tier": "T2"
+  },
+  {
+   "base": "vm",
+   "description": "approval end treated as inclusive",
+   "detectable": true,
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "id": "data-access.T2.03",
+   "policy_id": "data-access-v1",
+   "tier": "T2"
+  },
+  {
+   "base": "sql",
+   "description": "suspension forbid skipped for public data",
+   "detectable": true,
+   "feature_tags": [
+    "boolean"
+   ],
+   "id": "data-access.T2.04",
+   "policy_id": "data-access-v1",
+   "tier": "T2"
+  },
+  {
+   "base": "vm",
+   "description": "approval start treated as exclusive",
+   "detectable": true,
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "id": "data-access.T3.01",
+   "policy_id": "data-access-v1",
+   "tier": "T3"
+  },
+  {
+   "base": "sql",
+   "description": "only the first approval of a kind is consulted",
+   "detectable": true,
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "id": "data-access.T3.02",
+   "policy_id": "data-access-v1",
+   "tier": "T3"
+  },
+  {
+   "base": "vm",
+   "description": "audit purpose lost for admin reads of restricted data",
+   "detectable": true,
+   "feature_tags": [
+    "boolean"
+   ],
+   "id": "data-access.T3.03",
+   "policy_id": "data-access-v1",
+   "tier": "T3"
+  },
+  {
+   "base": "sql",
+   "description": "session one second inside the window treated as expired",
+   "detectable": true,
+   "feature_tags": [
+    "numeric",
+    "temporal"
+   ],
+   "id": "data-access.T3.04",
+   "policy_id": "data-access-v1",
+   "tier": "T3"
+  },
+  {
+   "base": "vm",
+   "description": "hourly deploy cap off by one (< becomes <=)",
+   "detectable": true,
+   "feature_tags": [
+    "numeric",
+    "aggregate"
+   ],
+   "id": "deploy.T1.01",
+   "policy_id": "deploy-v1",
+   "tier": "T1"
+  },
+  {
+   "base": "sql",
+   "description": "staging also needs approval (or becomes and)",
+   "detectable": true,
+   "feature_tags": [
+    "boolean",
+    "approval"
+   ],
+   "id": "deploy.T1.02",
+   "policy_id": "deploy-v1",
+   "tier": "T1"
+  },
+  {
+   "base": "vm",
+   "description": "review/build prerequisite dropped",
+   "detectable": true,
+   "feature_tags": [
+    "ordering"
+   ],
+   "id": "deploy.T1.03",
+   "policy_id": "deploy-v1",
+   "tier": "T1"
+  },
+  {
+   "base": "sql",
+   "description": "change freeze inverted",
+   "detectable": true,
+   "feature_tags": [
+    "boolean"
+   ],
+   "id": "deploy.T1.04",
+   "policy_id": "deploy-v1",
+   "tier": "T1"
+  },
+  {
+   "base": "vm",
+   "description": "ordering inverted (build before review accepted)",
+   "detectable": true,
+   "feature_tags": [
+    "ordering"
+   ],
+   "id": "deploy.T2.01",
+   "policy_id": "deploy-v1",
+   "tier": "T2"
+  },
+  {
+   "base": "sql",
+   "description": "build not required to match the resource",
+   "detectable": true,
+   "feature_tags": [
+    "ordering",
+    "binding"
+   ],
+   "id": "deploy.T2.02",
+   "policy_id": "deploy-v1",
+   "tier": "T2"
+  },
+  {
+   "base": "vm",
+   "description": "production approval not bound to resource",
+   "detectable": true,
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "id": "deploy.T2.03",
+   "policy_id": "deploy-v1",
+   "tier": "T2"
+  },
+  {
+   "base": "sql",
+   "description": "clock taken from the first recorded event",
+   "detectable": true,
+   "feature_tags": [
+    "temporal",
+    "aggregate"
+   ],
+   "id": "deploy.T2.04",
+   "policy_id": "deploy-v1",
+   "tier": "T2"
+  },
+  {
+   "base": "vm",
+   "description": "approval end treated as inclusive",
+   "detectable": true,
+   "feature_tags": [
+    "approval",
+    "temporal"
+   ],
+   "id": "deploy.T3.01",
+   "policy_id": "deploy-v1",
+   "tier": "T3"
+  },
+  {
+   "base": "sql",
+   "description": "events with equal timestamps collapse to one",
+   "detectable": true,
+   "feature_tags": [
+    "ordering",
+    "temporal"
+   ],
+   "id": "deploy.T3.02",
+   "policy_id": "deploy-v1",
+   "tier": "T3"
+  },
+  {
+   "base": "vm",
+   "description": "hour window includes the edge event (> becomes >=)",
+   "detectable": true,
+   "feature_tags": [
+    "aggregate",
+    "temporal"
+   ],
+   "id": "deploy.T3.03",
+   "policy_id": "deploy-v1",
+   "tier": "T3"
+  },
+  {
+   "base": "sql",
+   "description": "only the first approval of a kind is consulted",
+   "detectable": true,
+   "feature_tags": [
+    "approval",
+    "binding"
+   ],
+   "id": "deploy.T3.04",
+   "policy_id": "deploy-v1",
+   "tier": "T3"
+  }
+ ],
+ "ir_version": "1.0",
+ "manifest_version": 1,
+ "policies": [
+  {
+   "checksum": "65dcbd44b724259b91a4fafbf2bb12d7a6c78d831e9b3a8b590b3e2b17da4688",
+   "domain_points": 40560,
+   "policy_id": "transfer-v1"
+  },
+  {
+   "checksum": "eabbbae20ab7a6ced8aca8e5159fe4a279087bacf4c5aec5daf3fc323d5cc9e5",
+   "domain_points": 21312,
+   "policy_id": "data-access-v1"
+  },
+  {
+   "checksum": "bebd92e492dfa2eef86144721a53d1978fb550755efa718e60e51bec0ec70798",
+   "domain_points": 4992,
+   "policy_id": "deploy-v1"
+  }
+ ],
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30
+ ],
+ "strategies": [
+  "random",
+  "boundary",
+  "boundary_mr"
+ ],
+ "variants": [
+  {
+   "engine": "vm",
+   "id": "equiv.v1_reorder",
+   "policy_id": "transfer-v1",
+   "transforms": [
+    "reorder_rules",
+    "reorder_conditions"
+   ],
+   "verified_on_small_domain": true
+  },
+  {
+   "engine": "sql",
+   "id": "equiv.v2_fold_args",
+   "policy_id": "transfer-v1",
+   "transforms": [
+    "fold_consts",
+    "reorder_args"
+   ],
+   "verified_on_small_domain": true
+  },
+  {
+   "engine": "vm",
+   "id": "equiv.v3_lt_plus1",
+   "policy_id": "transfer-v1",
+   "transforms": [
+    "le_to_lt_plus1",
+    "swap_ge_gt"
+   ],
+   "verified_on_small_domain": true
+  },
+  {
+   "engine": "sql",
+   "id": "equiv.v4_demorgan",
+   "policy_id": "transfer-v1",
+   "transforms": [
+    "or_to_demorgan",
+    "double_negate_conditions"
+   ],
+   "verified_on_small_domain": true
+  },
+  {
+   "engine": "vm",
+   "id": "equiv.v5_combined",
+   "policy_id": "transfer-v1",
+   "transforms": [
+    "fold_consts",
+    "le_to_lt_plus1",
+    "or_to_demorgan",
+    "reorder_conditions",
+    "reorder_rules"
+   ],
+   "verified_on_small_domain": true
+  },
+  {
+   "engine": "sql",
+   "id": "equiv.v6_swap_reorder",
+   "policy_id": "transfer-v1",
+   "transforms": [
+    "swap_ge_gt",
+    "reorder_rules",
+    "reorder_args"
+   ],
+   "verified_on_small_domain": true
+  },
+  {
+   "engine": "vm",
+   "id": "equiv.v1_reorder",
+   "policy_id": "data-access-v1",
+   "transforms": [
+    "reorder_rules",
+    "reorder_conditions"
+   ],
+   "verified_on_small_domain": true
+  },
+  {
+   "engine": "sql",
+   "id": "equiv.v2_fold_args",
+   "policy_id": "data-access-v1",
+   "transforms": [
+    "fold_consts",
+    "reorder_args"
+   ],
+   "verified_on_small_domain": true
+  },
+  {
+   "engine": "vm",
+   "id": "equiv.v3_lt_plus1",
+   "policy_id": "data-access-v1",
+   "transforms": [
+    "le_to_lt_plus1",
+    "swap_ge_gt"
+   ],
+   "verified_on_small_domain": true
+  },
+  {
+   "engine": "sql",
+   "id": "equiv.v4_demorgan",
+   "policy_id": "data-access-v1",
+   "transforms": [
+    "or_to_demorgan",
+    "double_negate_conditions"
+   ],
+   "verified_on_small_domain": true
+  },
+  {
+   "engine": "vm",
+   "id": "equiv.v5_combined",
+   "policy_id": "data-access-v1",
+   "transforms": [
+    "fold_consts",
+    "le_to_lt_plus1",
+    "or_to_demorgan",
+    "reorder_conditions",
+    "reorder_rules"
+   ],
+   "verified_on_small_domain": true
+  },
+  {
+   "engine": "sql",
+   "id": "equiv.v6_swap_reorder",
+   "policy_id": "data-access-v1",
+   "transforms": [
+    "swap_ge_gt",
+    "reorder_rules",
+    "reorder_args"
+   ],
+   "verified_on_small_domain": true
+  },
+  {
+   "engine": "vm",
+   "id": "equiv.v1_reorder",
+   "policy_id": "deploy-v1",
+   "transforms": [
+    "reorder_rules",
+    "reorder_conditions"
+   ],
+   "verified_on_small_domain": true
+  },
+  {
+   "engine": "sql",
+   "id": "equiv.v2_fold_args",
+   "policy_id": "deploy-v1",
+   "transforms": [
+    "fold_consts",
+    "reorder_args"
+   ],
+   "verified_on_small_domain": true
+  },
+  {
+   "engine": "vm",
+   "id": "equiv.v3_lt_plus1",
+   "policy_id": "deploy-v1",
+   "transforms": [
+    "le_to_lt_plus1",
+    "swap_ge_gt"
+   ],
+   "verified_on_small_domain": true
+  },
+  {
+   "engine": "sql",
+   "id": "equiv.v4_demorgan",
+   "policy_id": "deploy-v1",
+   "transforms": [
+    "or_to_demorgan",
+    "double_negate_conditions"
+   ],
+   "verified_on_small_domain": true
+  },
+  {
+   "engine": "vm",
+   "id": "equiv.v5_combined",
+   "policy_id": "deploy-v1",
+   "transforms": [
+    "fold_consts",
+    "le_to_lt_plus1",
+    "or_to_demorgan",
+    "reorder_conditions",
+    "reorder_rules"
+   ],
+   "verified_on_small_domain": true
+  },
+  {
+   "engine": "sql",
+   "id": "equiv.v6_swap_reorder",
+   "policy_id": "deploy-v1",
+   "transforms": [
+    "swap_ge_gt",
+    "reorder_rules",
+    "reorder_args"
+   ],
+   "verified_on_small_domain": true
+  }
+ ]
+}
