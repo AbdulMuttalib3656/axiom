@@ -1,0 +1,216 @@
+{
+  "ir_version": "1.0",
+  "policy_id": "deploy-v1",
+  "name": "Agent service deploy",
+  "description": "Review must precede build for the same resource; at most 3 deploys per hour; prod needs a resource-bound release approval; forbid during change freeze.",
+  "constants": {
+    "max_deploys_per_hour": 3,
+    "hour_seconds": 3600
+  },
+  "schema": {
+    "params": {
+      "target_env": {
+        "type": "enum",
+        "values": [
+          "staging",
+          "prod"
+        ]
+      }
+    },
+    "facts": {
+      "change_freeze": {
+        "type": "bool"
+      }
+    },
+    "event_fields": {}
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "effect": "permit",
+      "action": "deploy",
+      "conditions": [
+        {
+          "op": "seq",
+          "first": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "ref",
+                    "path": "event.kind"
+                  },
+                  {
+                    "op": "lit",
+                    "value": "review"
+                  }
+                ]
+              },
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "ref",
+                    "path": "event.resource"
+                  },
+                  {
+                    "op": "ref",
+                    "path": "action.resource"
+                  }
+                ]
+              }
+            ]
+          },
+          "then": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "ref",
+                    "path": "event.kind"
+                  },
+                  {
+                    "op": "lit",
+                    "value": "build"
+                  }
+                ]
+              },
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "ref",
+                    "path": "event.resource"
+                  },
+                  {
+                    "op": "ref",
+                    "path": "action.resource"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "lt",
+          "args": [
+            {
+              "op": "count",
+              "where": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "ref",
+                        "path": "event.kind"
+                      },
+                      {
+                        "op": "lit",
+                        "value": "deploy"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "and",
+                    "args": [
+                      {
+                        "op": "gt",
+                        "args": [
+                          {
+                            "op": "ref",
+                            "path": "event.ts"
+                          },
+                          {
+                            "op": "sub",
+                            "args": [
+                              {
+                                "op": "ref",
+                                "path": "state.now"
+                              },
+                              {
+                                "op": "const",
+                                "name": "hour_seconds"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "le",
+                        "args": [
+                          {
+                            "op": "ref",
+                            "path": "event.ts"
+                          },
+                          {
+                            "op": "ref",
+                            "path": "state.now"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "op": "const",
+              "name": "max_deploys_per_hour"
+            }
+          ]
+        },
+        {
+          "op": "or",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "op": "ref",
+                  "path": "action.params.target_env"
+                },
+                {
+                  "op": "lit",
+                  "value": "staging"
+                }
+              ]
+            },
+            {
+              "op": "approval_valid",
+              "kind": "prod_release",
+              "bind": [
+                "resource"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F1",
+      "effect": "forbid",
+      "action": "deploy",
+      "conditions": [
+        {
+          "op": "eq",
+          "args": [
+            {
+              "op": "ref",
+              "path": "state.facts.change_freeze"
+            },
+            {
+              "op": "lit",
+              "value": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

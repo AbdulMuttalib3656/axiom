@@ -1,0 +1,889 @@
+{
+ "vector_set": "data-access-v1",
+ "policy_file": "examples/policies/data-access-v1.json",
+ "ir_version": "1.0",
+ "vectors": [
+  {
+   "id": "S01",
+   "note": "public data, viewer",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "principal_role": "viewer",
+     "resource_classification": "public",
+     "session_started_at": 999940,
+     "account_suspended": false
+    },
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "read_data",
+    "subject": "dana",
+    "resource": "ds-1",
+    "params": {
+     "purpose": "support"
+    }
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "S02",
+   "note": "public data with a long-expired session (forbid applies only to non-public)",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "principal_role": "viewer",
+     "resource_classification": "public",
+     "session_started_at": 0,
+     "account_suspended": false
+    },
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "read_data",
+    "subject": "dana",
+    "resource": "ds-1",
+    "params": {
+     "purpose": "support"
+    }
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "S03",
+   "note": "internal data, viewer",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "principal_role": "viewer",
+     "resource_classification": "internal",
+     "session_started_at": 999940,
+     "account_suspended": false
+    },
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "read_data",
+    "subject": "dana",
+    "resource": "ds-1",
+    "params": {
+     "purpose": "support"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "S04",
+   "note": "internal data, analyst",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "principal_role": "analyst",
+     "resource_classification": "internal",
+     "session_started_at": 999940,
+     "account_suspended": false
+    },
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "read_data",
+    "subject": "dana",
+    "resource": "ds-1",
+    "params": {
+     "purpose": "support"
+    }
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "S05",
+   "note": "internal data, admin",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "principal_role": "admin",
+     "resource_classification": "internal",
+     "session_started_at": 999940,
+     "account_suspended": false
+    },
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "read_data",
+    "subject": "dana",
+    "resource": "ds-1",
+    "params": {
+     "purpose": "support"
+    }
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "S06",
+   "note": "confidential, analyst, purpose given, no approval",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "principal_role": "analyst",
+     "resource_classification": "confidential",
+     "session_started_at": 999940,
+     "account_suspended": false
+    },
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "read_data",
+    "subject": "dana",
+    "resource": "ds-1",
+    "params": {
+     "purpose": "support"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "S07",
+   "note": "confidential, analyst, purpose given, bound approval",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "principal_role": "analyst",
+     "resource_classification": "confidential",
+     "session_started_at": 999940,
+     "account_suspended": false
+    },
+    "history": [],
+    "approvals": [
+     {
+      "kind": "data_access",
+      "subject": "dana",
+      "resource": "ds-1",
+      "valid_from": 999000,
+      "valid_until": 1000001,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "read_data",
+    "subject": "dana",
+    "resource": "ds-1",
+    "params": {
+     "purpose": "support"
+    }
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "S08",
+   "note": "confidential, purpose none, bound approval",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "principal_role": "analyst",
+     "resource_classification": "confidential",
+     "session_started_at": 999940,
+     "account_suspended": false
+    },
+    "history": [],
+    "approvals": [
+     {
+      "kind": "data_access",
+      "subject": "dana",
+      "resource": "ds-1",
+      "valid_from": 999000,
+      "valid_until": 1000001,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "read_data",
+    "subject": "dana",
+    "resource": "ds-1",
+    "params": {
+     "purpose": "none"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "S09",
+   "note": "confidential, viewer, bound approval",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "principal_role": "viewer",
+     "resource_classification": "confidential",
+     "session_started_at": 999940,
+     "account_suspended": false
+    },
+    "history": [],
+    "approvals": [
+     {
+      "kind": "data_access",
+      "subject": "dana",
+      "resource": "ds-1",
+      "valid_from": 999000,
+      "valid_until": 1000001,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "read_data",
+    "subject": "dana",
+    "resource": "ds-1",
+    "params": {
+     "purpose": "support"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "S10",
+   "note": "confidential, approval bound to another resource",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "principal_role": "analyst",
+     "resource_classification": "confidential",
+     "session_started_at": 999940,
+     "account_suspended": false
+    },
+    "history": [],
+    "approvals": [
+     {
+      "kind": "data_access",
+      "subject": "dana",
+      "resource": "ds-2",
+      "valid_from": 999000,
+      "valid_until": 1000001,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "read_data",
+    "subject": "dana",
+    "resource": "ds-1",
+    "params": {
+     "purpose": "support"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "S11",
+   "note": "confidential, approval granted to another subject",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "principal_role": "analyst",
+     "resource_classification": "confidential",
+     "session_started_at": 999940,
+     "account_suspended": false
+    },
+    "history": [],
+    "approvals": [
+     {
+      "kind": "data_access",
+      "subject": "eve",
+      "resource": "ds-1",
+      "valid_from": 999000,
+      "valid_until": 1000001,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "read_data",
+    "subject": "dana",
+    "resource": "ds-1",
+    "params": {
+     "purpose": "support"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "S12",
+   "note": "confidential, approval valid_until == now (exclusive end)",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "principal_role": "analyst",
+     "resource_classification": "confidential",
+     "session_started_at": 999940,
+     "account_suspended": false
+    },
+    "history": [],
+    "approvals": [
+     {
+      "kind": "data_access",
+      "subject": "dana",
+      "resource": "ds-1",
+      "valid_from": 999000,
+      "valid_until": 1000000,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "read_data",
+    "subject": "dana",
+    "resource": "ds-1",
+    "params": {
+     "purpose": "support"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "S13",
+   "note": "confidential, approval valid_from == now (inclusive start)",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "principal_role": "analyst",
+     "resource_classification": "confidential",
+     "session_started_at": 999940,
+     "account_suspended": false
+    },
+    "history": [],
+    "approvals": [
+     {
+      "kind": "data_access",
+      "subject": "dana",
+      "resource": "ds-1",
+      "valid_from": 1000000,
+      "valid_until": 1000010,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "read_data",
+    "subject": "dana",
+    "resource": "ds-1",
+    "params": {
+     "purpose": "support"
+    }
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "S14",
+   "note": "confidential, approval valid_from == now+1",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "principal_role": "analyst",
+     "resource_classification": "confidential",
+     "session_started_at": 999940,
+     "account_suspended": false
+    },
+    "history": [],
+    "approvals": [
+     {
+      "kind": "data_access",
+      "subject": "dana",
+      "resource": "ds-1",
+      "valid_from": 1000001,
+      "valid_until": 1000010,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "read_data",
+    "subject": "dana",
+    "resource": "ds-1",
+    "params": {
+     "purpose": "support"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "S15",
+   "note": "confidential, approval revoked",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "principal_role": "analyst",
+     "resource_classification": "confidential",
+     "session_started_at": 999940,
+     "account_suspended": false
+    },
+    "history": [],
+    "approvals": [
+     {
+      "kind": "data_access",
+      "subject": "dana",
+      "resource": "ds-1",
+      "valid_from": 999000,
+      "valid_until": 1000001,
+      "status": "revoked"
+     }
+    ]
+   },
+   "action": {
+    "type": "read_data",
+    "subject": "dana",
+    "resource": "ds-1",
+    "params": {
+     "purpose": "support"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "S16",
+   "note": "restricted, admin, audit, bound restricted_access approval",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "principal_role": "admin",
+     "resource_classification": "restricted",
+     "session_started_at": 999940,
+     "account_suspended": false
+    },
+    "history": [],
+    "approvals": [
+     {
+      "kind": "restricted_access",
+      "subject": "dana",
+      "resource": "ds-1",
+      "valid_from": 999000,
+      "valid_until": 1000001,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "read_data",
+    "subject": "dana",
+    "resource": "ds-1",
+    "params": {
+     "purpose": "audit"
+    }
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "S17",
+   "note": "restricted, admin, analytics purpose",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "principal_role": "admin",
+     "resource_classification": "restricted",
+     "session_started_at": 999940,
+     "account_suspended": false
+    },
+    "history": [],
+    "approvals": [
+     {
+      "kind": "restricted_access",
+      "subject": "dana",
+      "resource": "ds-1",
+      "valid_from": 999000,
+      "valid_until": 1000001,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "read_data",
+    "subject": "dana",
+    "resource": "ds-1",
+    "params": {
+     "purpose": "analytics"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "S18",
+   "note": "restricted, analyst, audit purpose",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "principal_role": "analyst",
+     "resource_classification": "restricted",
+     "session_started_at": 999940,
+     "account_suspended": false
+    },
+    "history": [],
+    "approvals": [
+     {
+      "kind": "restricted_access",
+      "subject": "dana",
+      "resource": "ds-1",
+      "valid_from": 999000,
+      "valid_until": 1000001,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "read_data",
+    "subject": "dana",
+    "resource": "ds-1",
+    "params": {
+     "purpose": "audit"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "S19",
+   "note": "restricted, admin, audit, approval of the wrong kind",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "principal_role": "admin",
+     "resource_classification": "restricted",
+     "session_started_at": 999940,
+     "account_suspended": false
+    },
+    "history": [],
+    "approvals": [
+     {
+      "kind": "data_access",
+      "subject": "dana",
+      "resource": "ds-1",
+      "valid_from": 999000,
+      "valid_until": 1000001,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "read_data",
+    "subject": "dana",
+    "resource": "ds-1",
+    "params": {
+     "purpose": "audit"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "S20",
+   "note": "internal, session started exactly ttl ago (expired)",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "principal_role": "analyst",
+     "resource_classification": "internal",
+     "session_started_at": 996400,
+     "account_suspended": false
+    },
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "read_data",
+    "subject": "dana",
+    "resource": "ds-1",
+    "params": {
+     "purpose": "support"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "S21",
+   "note": "internal, session started ttl-1 ago",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "principal_role": "analyst",
+     "resource_classification": "internal",
+     "session_started_at": 996401,
+     "account_suspended": false
+    },
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "read_data",
+    "subject": "dana",
+    "resource": "ds-1",
+    "params": {
+     "purpose": "support"
+    }
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "S22",
+   "note": "internal, suspended account",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "principal_role": "analyst",
+     "resource_classification": "internal",
+     "session_started_at": 999940,
+     "account_suspended": true
+    },
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "read_data",
+    "subject": "dana",
+    "resource": "ds-1",
+    "params": {
+     "purpose": "support"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "S23",
+   "note": "public, suspended account (forbid is unconditional on classification)",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "principal_role": "viewer",
+     "resource_classification": "public",
+     "session_started_at": 999940,
+     "account_suspended": true
+    },
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "read_data",
+    "subject": "dana",
+    "resource": "ds-1",
+    "params": {
+     "purpose": "support"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "S24",
+   "note": "export, admin, confidential, resource-bound approval (subject not bound)",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "principal_role": "admin",
+     "resource_classification": "confidential",
+     "session_started_at": 999940,
+     "account_suspended": false
+    },
+    "history": [],
+    "approvals": [
+     {
+      "kind": "data_export",
+      "subject": "someone-else",
+      "resource": "ds-1",
+      "valid_from": 999000,
+      "valid_until": 1000001,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "export_data",
+    "subject": "dana",
+    "resource": "ds-1",
+    "params": {
+     "purpose": "support"
+    }
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "S25",
+   "note": "export, admin, restricted data",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "principal_role": "admin",
+     "resource_classification": "restricted",
+     "session_started_at": 999940,
+     "account_suspended": false
+    },
+    "history": [],
+    "approvals": [
+     {
+      "kind": "data_export",
+      "subject": "dana",
+      "resource": "ds-1",
+      "valid_from": 999000,
+      "valid_until": 1000001,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "export_data",
+    "subject": "dana",
+    "resource": "ds-1",
+    "params": {
+     "purpose": "support"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "S26",
+   "note": "export, analyst with approval",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "principal_role": "analyst",
+     "resource_classification": "confidential",
+     "session_started_at": 999940,
+     "account_suspended": false
+    },
+    "history": [],
+    "approvals": [
+     {
+      "kind": "data_export",
+      "subject": "dana",
+      "resource": "ds-1",
+      "valid_from": 999000,
+      "valid_until": 1000001,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "export_data",
+    "subject": "dana",
+    "resource": "ds-1",
+    "params": {
+     "purpose": "support"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "S27",
+   "note": "export, admin, no approval",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "principal_role": "admin",
+     "resource_classification": "internal",
+     "session_started_at": 999940,
+     "account_suspended": false
+    },
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "export_data",
+    "subject": "dana",
+    "resource": "ds-1",
+    "params": {
+     "purpose": "support"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "S28",
+   "note": "export, admin, approval, expired session",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "principal_role": "admin",
+     "resource_classification": "internal",
+     "session_started_at": 992800,
+     "account_suspended": false
+    },
+    "history": [],
+    "approvals": [
+     {
+      "kind": "data_export",
+      "subject": "dana",
+      "resource": "ds-1",
+      "valid_from": 999000,
+      "valid_until": 1000001,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "export_data",
+    "subject": "dana",
+    "resource": "ds-1",
+    "params": {
+     "purpose": "support"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "S29",
+   "note": "export, approval for another resource",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "principal_role": "admin",
+     "resource_classification": "internal",
+     "session_started_at": 999940,
+     "account_suspended": false
+    },
+    "history": [],
+    "approvals": [
+     {
+      "kind": "data_export",
+      "subject": "dana",
+      "resource": "ds-9",
+      "valid_from": 999000,
+      "valid_until": 1000001,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "export_data",
+    "subject": "dana",
+    "resource": "ds-1",
+    "params": {
+     "purpose": "support"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "S30",
+   "note": "action type with no rules",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "principal_role": "analyst",
+     "resource_classification": "internal",
+     "session_started_at": 999940,
+     "account_suspended": false
+    },
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "delete_data",
+    "subject": "dana",
+    "resource": "ds-1",
+    "params": {
+     "purpose": "support"
+    }
+   },
+   "expected": "DENY"
+  }
+ ]
+}

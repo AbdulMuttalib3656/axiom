@@ -1,0 +1,131 @@
+{
+  "ir_version": "1.0",
+  "policy_id": "absence-v1",
+  "name": "Absence semantics probe",
+  "description": "Pins down bottom (absent optional) behaviour: comparisons with absent operands are false, including ne; not() flips that.",
+  "constants": {
+    "five": 5
+  },
+  "schema": {
+    "params": {},
+    "facts": {
+      "level": {
+        "type": "int",
+        "min": 0,
+        "max": 10,
+        "optional": true
+      }
+    },
+    "event_fields": {}
+  },
+  "rules": [
+    {
+      "id": "R_ne",
+      "effect": "permit",
+      "action": "probe_ne",
+      "conditions": [
+        {
+          "op": "ne",
+          "args": [
+            {
+              "op": "ref",
+              "path": "state.facts.level"
+            },
+            {
+              "op": "const",
+              "name": "five"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_not_eq",
+      "effect": "permit",
+      "action": "probe_not_eq",
+      "conditions": [
+        {
+          "op": "not",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "op": "ref",
+                  "path": "state.facts.level"
+                },
+                {
+                  "op": "const",
+                  "name": "five"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_arith",
+      "effect": "permit",
+      "action": "probe_arith",
+      "conditions": [
+        {
+          "op": "gt",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "ref",
+                  "path": "state.facts.level"
+                },
+                {
+                  "op": "lit",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "op": "lit",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R_or",
+      "effect": "permit",
+      "action": "probe_absent_or_ne",
+      "conditions": [
+        {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "present",
+                  "path": "state.facts.level"
+                }
+              ]
+            },
+            {
+              "op": "ne",
+              "args": [
+                {
+                  "op": "ref",
+                  "path": "state.facts.level"
+                },
+                {
+                  "op": "const",
+                  "name": "five"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

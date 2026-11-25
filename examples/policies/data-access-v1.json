@@ -1,0 +1,423 @@
+{
+  "ir_version": "1.0",
+  "policy_id": "data-access-v1",
+  "name": "Sensitive data and tool access",
+  "description": "Role and classification gate data reads; confidential needs a declared purpose and a bound approval; restricted needs admin, audit purpose and a bound approval; exports need admin plus a resource-bound approval; non-public access needs a fresh session; suspended accounts are always denied.",
+  "constants": {
+    "session_ttl_seconds": 3600
+  },
+  "schema": {
+    "params": {
+      "purpose": {
+        "type": "enum",
+        "values": [
+          "none",
+          "support",
+          "analytics",
+          "audit"
+        ]
+      }
+    },
+    "facts": {
+      "principal_role": {
+        "type": "enum",
+        "values": [
+          "viewer",
+          "analyst",
+          "admin"
+        ]
+      },
+      "resource_classification": {
+        "type": "enum",
+        "values": [
+          "public",
+          "internal",
+          "confidential",
+          "restricted"
+        ]
+      },
+      "session_started_at": {
+        "type": "int",
+        "min": 0,
+        "max": 4102444800
+      },
+      "account_suspended": {
+        "type": "bool"
+      }
+    },
+    "event_fields": {}
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "effect": "permit",
+      "action": "read_data",
+      "conditions": [
+        {
+          "op": "eq",
+          "args": [
+            {
+              "op": "ref",
+              "path": "state.facts.resource_classification"
+            },
+            {
+              "op": "lit",
+              "value": "public"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "effect": "permit",
+      "action": "read_data",
+      "conditions": [
+        {
+          "op": "or",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "op": "ref",
+                  "path": "state.facts.principal_role"
+                },
+                {
+                  "op": "lit",
+                  "value": "analyst"
+                }
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "op": "ref",
+                  "path": "state.facts.principal_role"
+                },
+                {
+                  "op": "lit",
+                  "value": "admin"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "eq",
+          "args": [
+            {
+              "op": "ref",
+              "path": "state.facts.resource_classification"
+            },
+            {
+              "op": "lit",
+              "value": "internal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "effect": "permit",
+      "action": "read_data",
+      "conditions": [
+        {
+          "op": "or",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "op": "ref",
+                  "path": "state.facts.principal_role"
+                },
+                {
+                  "op": "lit",
+                  "value": "analyst"
+                }
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "op": "ref",
+                  "path": "state.facts.principal_role"
+                },
+                {
+                  "op": "lit",
+                  "value": "admin"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "eq",
+          "args": [
+            {
+              "op": "ref",
+              "path": "state.facts.resource_classification"
+            },
+            {
+              "op": "lit",
+              "value": "confidential"
+            }
+          ]
+        },
+        {
+          "op": "ne",
+          "args": [
+            {
+              "op": "ref",
+              "path": "action.params.purpose"
+            },
+            {
+              "op": "lit",
+              "value": "none"
+            }
+          ]
+        },
+        {
+          "op": "approval_valid",
+          "kind": "data_access",
+          "bind": [
+            "subject",
+            "resource"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "effect": "permit",
+      "action": "read_data",
+      "conditions": [
+        {
+          "op": "or",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "op": "ref",
+                  "path": "state.facts.principal_role"
+                },
+                {
+                  "op": "lit",
+                  "value": "admin"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "eq",
+          "args": [
+            {
+              "op": "ref",
+              "path": "state.facts.resource_classification"
+            },
+            {
+              "op": "lit",
+              "value": "restricted"
+            }
+          ]
+        },
+        {
+          "op": "eq",
+          "args": [
+            {
+              "op": "ref",
+              "path": "action.params.purpose"
+            },
+            {
+              "op": "lit",
+              "value": "audit"
+            }
+          ]
+        },
+        {
+          "op": "approval_valid",
+          "kind": "restricted_access",
+          "bind": [
+            "subject",
+            "resource"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R5",
+      "effect": "permit",
+      "action": "export_data",
+      "conditions": [
+        {
+          "op": "or",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "op": "ref",
+                  "path": "state.facts.principal_role"
+                },
+                {
+                  "op": "lit",
+                  "value": "admin"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "ne",
+          "args": [
+            {
+              "op": "ref",
+              "path": "state.facts.resource_classification"
+            },
+            {
+              "op": "lit",
+              "value": "restricted"
+            }
+          ]
+        },
+        {
+          "op": "approval_valid",
+          "kind": "data_export",
+          "bind": [
+            "resource"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F1",
+      "effect": "forbid",
+      "action": "read_data",
+      "conditions": [
+        {
+          "op": "ne",
+          "args": [
+            {
+              "op": "ref",
+              "path": "state.facts.resource_classification"
+            },
+            {
+              "op": "lit",
+              "value": "public"
+            }
+          ]
+        },
+        {
+          "op": "le",
+          "args": [
+            {
+              "op": "ref",
+              "path": "state.facts.session_started_at"
+            },
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "op": "ref",
+                  "path": "state.now"
+                },
+                {
+                  "op": "const",
+                  "name": "session_ttl_seconds"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "effect": "forbid",
+      "action": "export_data",
+      "conditions": [
+        {
+          "op": "ne",
+          "args": [
+            {
+              "op": "ref",
+              "path": "state.facts.resource_classification"
+            },
+            {
+              "op": "lit",
+              "value": "public"
+            }
+          ]
+        },
+        {
+          "op": "le",
+          "args": [
+            {
+              "op": "ref",
+              "path": "state.facts.session_started_at"
+            },
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "op": "ref",
+                  "path": "state.now"
+                },
+                {
+                  "op": "const",
+                  "name": "session_ttl_seconds"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "effect": "forbid",
+      "action": "read_data",
+      "conditions": [
+        {
+          "op": "eq",
+          "args": [
+            {
+              "op": "ref",
+              "path": "state.facts.account_suspended"
+            },
+            {
+              "op": "lit",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "effect": "forbid",
+      "action": "export_data",
+      "conditions": [
+        {
+          "op": "eq",
+          "args": [
+            {
+              "op": "ref",
+              "path": "state.facts.account_suspended"
+            },
+            {
+              "op": "lit",
+              "value": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

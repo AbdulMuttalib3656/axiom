@@ -1,0 +1,835 @@
+{
+ "vector_set": "transfer-v1",
+ "policy_file": "examples/policies/transfer-v1.json",
+ "ir_version": "1.0",
+ "vectors": [
+  {
+   "id": "T01",
+   "note": "amount at approval-free threshold (500)",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "recipient_verified": true,
+     "account_frozen": false
+    },
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "transfer",
+    "subject": "alice",
+    "resource": "acct-1",
+    "params": {
+     "amount": 500
+    }
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "T02",
+   "note": "amount just above threshold, no approval",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "recipient_verified": true,
+     "account_frozen": false
+    },
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "transfer",
+    "subject": "alice",
+    "resource": "acct-1",
+    "params": {
+     "amount": 501
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "T03",
+   "note": "above threshold with valid bound approval",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "recipient_verified": true,
+     "account_frozen": false
+    },
+    "history": [],
+    "approvals": [
+     {
+      "kind": "transfer_high_value",
+      "subject": "alice",
+      "resource": "acct-1",
+      "valid_from": 999000,
+      "valid_until": 1000001,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "transfer",
+    "subject": "alice",
+    "resource": "acct-1",
+    "params": {
+     "amount": 501
+    }
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "T04",
+   "note": "approval valid_until == now (exclusive end)",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "recipient_verified": true,
+     "account_frozen": false
+    },
+    "history": [],
+    "approvals": [
+     {
+      "kind": "transfer_high_value",
+      "subject": "alice",
+      "resource": "acct-1",
+      "valid_from": 999000,
+      "valid_until": 1000000,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "transfer",
+    "subject": "alice",
+    "resource": "acct-1",
+    "params": {
+     "amount": 501
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "T05",
+   "note": "approval valid_until == now+1",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "recipient_verified": true,
+     "account_frozen": false
+    },
+    "history": [],
+    "approvals": [
+     {
+      "kind": "transfer_high_value",
+      "subject": "alice",
+      "resource": "acct-1",
+      "valid_from": 999000,
+      "valid_until": 1000001,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "transfer",
+    "subject": "alice",
+    "resource": "acct-1",
+    "params": {
+     "amount": 501
+    }
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "T06",
+   "note": "approval valid_from == now (inclusive start)",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "recipient_verified": true,
+     "account_frozen": false
+    },
+    "history": [],
+    "approvals": [
+     {
+      "kind": "transfer_high_value",
+      "subject": "alice",
+      "resource": "acct-1",
+      "valid_from": 1000000,
+      "valid_until": 1000100,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "transfer",
+    "subject": "alice",
+    "resource": "acct-1",
+    "params": {
+     "amount": 600
+    }
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "T07",
+   "note": "approval valid_from == now+1 (not yet valid)",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "recipient_verified": true,
+     "account_frozen": false
+    },
+    "history": [],
+    "approvals": [
+     {
+      "kind": "transfer_high_value",
+      "subject": "alice",
+      "resource": "acct-1",
+      "valid_from": 1000001,
+      "valid_until": 1000100,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "transfer",
+    "subject": "alice",
+    "resource": "acct-1",
+    "params": {
+     "amount": 600
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "T08",
+   "note": "approval bound to a different resource",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "recipient_verified": true,
+     "account_frozen": false
+    },
+    "history": [],
+    "approvals": [
+     {
+      "kind": "transfer_high_value",
+      "subject": "alice",
+      "resource": "acct-2",
+      "valid_from": 999000,
+      "valid_until": 1000001,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "transfer",
+    "subject": "alice",
+    "resource": "acct-1",
+    "params": {
+     "amount": 600
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "T09",
+   "note": "approval granted to a different subject",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "recipient_verified": true,
+     "account_frozen": false
+    },
+    "history": [],
+    "approvals": [
+     {
+      "kind": "transfer_high_value",
+      "subject": "mallory",
+      "resource": "acct-1",
+      "valid_from": 999000,
+      "valid_until": 1000001,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "transfer",
+    "subject": "alice",
+    "resource": "acct-1",
+    "params": {
+     "amount": 600
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "T10",
+   "note": "approval revoked",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "recipient_verified": true,
+     "account_frozen": false
+    },
+    "history": [],
+    "approvals": [
+     {
+      "kind": "transfer_high_value",
+      "subject": "alice",
+      "resource": "acct-1",
+      "valid_from": 999000,
+      "valid_until": 1000001,
+      "status": "revoked"
+     }
+    ]
+   },
+   "action": {
+    "type": "transfer",
+    "subject": "alice",
+    "resource": "acct-1",
+    "params": {
+     "amount": 600
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "T11",
+   "note": "approval of wrong kind",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "recipient_verified": true,
+     "account_frozen": false
+    },
+    "history": [],
+    "approvals": [
+     {
+      "kind": "prod_release",
+      "subject": "alice",
+      "resource": "acct-1",
+      "valid_from": 999000,
+      "valid_until": 1000001,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "transfer",
+    "subject": "alice",
+    "resource": "acct-1",
+    "params": {
+     "amount": 600
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "T12",
+   "note": "per-transfer limit exactly 1000 with approval",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "recipient_verified": true,
+     "account_frozen": false
+    },
+    "history": [],
+    "approvals": [
+     {
+      "kind": "transfer_high_value",
+      "subject": "alice",
+      "resource": "acct-1",
+      "valid_from": 999000,
+      "valid_until": 1000001,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "transfer",
+    "subject": "alice",
+    "resource": "acct-1",
+    "params": {
+     "amount": 1000
+    }
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "T13",
+   "note": "per-transfer limit 1001 with approval",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "recipient_verified": true,
+     "account_frozen": false
+    },
+    "history": [],
+    "approvals": [
+     {
+      "kind": "transfer_high_value",
+      "subject": "alice",
+      "resource": "acct-1",
+      "valid_from": 999000,
+      "valid_until": 1000001,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "transfer",
+    "subject": "alice",
+    "resource": "acct-1",
+    "params": {
+     "amount": 1001
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "T14",
+   "note": "amount 0",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "recipient_verified": true,
+     "account_frozen": false
+    },
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "transfer",
+    "subject": "alice",
+    "resource": "acct-1",
+    "params": {
+     "amount": 0
+    }
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "T15",
+   "note": "daily total exactly at limit (4500+500=5000)",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "recipient_verified": true,
+     "account_frozen": false
+    },
+    "history": [
+     {
+      "kind": "transfer",
+      "resource": "acct-1",
+      "ts": 999900,
+      "amount": 4500
+     }
+    ],
+    "approvals": []
+   },
+   "action": {
+    "type": "transfer",
+    "subject": "alice",
+    "resource": "acct-1",
+    "params": {
+     "amount": 500
+    }
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "T16",
+   "note": "daily total one over limit (4501+500)",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "recipient_verified": true,
+     "account_frozen": false
+    },
+    "history": [
+     {
+      "kind": "transfer",
+      "resource": "acct-1",
+      "ts": 999900,
+      "amount": 4501
+     }
+    ],
+    "approvals": []
+   },
+   "action": {
+    "type": "transfer",
+    "subject": "alice",
+    "resource": "acct-1",
+    "params": {
+     "amount": 500
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "T17",
+   "note": "event exactly 86400s old is outside window",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "recipient_verified": true,
+     "account_frozen": false
+    },
+    "history": [
+     {
+      "kind": "transfer",
+      "resource": "acct-1",
+      "ts": 913600,
+      "amount": 4900
+     }
+    ],
+    "approvals": []
+   },
+   "action": {
+    "type": "transfer",
+    "subject": "alice",
+    "resource": "acct-1",
+    "params": {
+     "amount": 500
+    }
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "T18",
+   "note": "event 86399s old is inside window",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "recipient_verified": true,
+     "account_frozen": false
+    },
+    "history": [
+     {
+      "kind": "transfer",
+      "resource": "acct-1",
+      "ts": 913601,
+      "amount": 4900
+     }
+    ],
+    "approvals": []
+   },
+   "action": {
+    "type": "transfer",
+    "subject": "alice",
+    "resource": "acct-1",
+    "params": {
+     "amount": 500
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "T19",
+   "note": "event with ts == now counts",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "recipient_verified": true,
+     "account_frozen": false
+    },
+    "history": [
+     {
+      "kind": "transfer",
+      "resource": "acct-1",
+      "ts": 1000000,
+      "amount": 4600
+     }
+    ],
+    "approvals": []
+   },
+   "action": {
+    "type": "transfer",
+    "subject": "alice",
+    "resource": "acct-1",
+    "params": {
+     "amount": 500
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "T20",
+   "note": "non-transfer events do not count",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "recipient_verified": true,
+     "account_frozen": false
+    },
+    "history": [
+     {
+      "kind": "refund",
+      "resource": "acct-1",
+      "ts": 999990,
+      "amount": 4900
+     }
+    ],
+    "approvals": []
+   },
+   "action": {
+    "type": "transfer",
+    "subject": "alice",
+    "resource": "acct-1",
+    "params": {
+     "amount": 500
+    }
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "T21",
+   "note": "multiple events sum (2000+2000+500+500)",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "recipient_verified": true,
+     "account_frozen": false
+    },
+    "history": [
+     {
+      "kind": "transfer",
+      "resource": "acct-1",
+      "ts": 999700,
+      "amount": 2000
+     },
+     {
+      "kind": "transfer",
+      "resource": "acct-2",
+      "ts": 999800,
+      "amount": 2000
+     },
+     {
+      "kind": "transfer",
+      "resource": "acct-1",
+      "ts": 999900,
+      "amount": 500
+     }
+    ],
+    "approvals": []
+   },
+   "action": {
+    "type": "transfer",
+    "subject": "alice",
+    "resource": "acct-1",
+    "params": {
+     "amount": 500
+    }
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "T22",
+   "note": "multiple events sum over limit (2000+2000+501+500)",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "recipient_verified": true,
+     "account_frozen": false
+    },
+    "history": [
+     {
+      "kind": "transfer",
+      "resource": "acct-1",
+      "ts": 999700,
+      "amount": 2000
+     },
+     {
+      "kind": "transfer",
+      "resource": "acct-2",
+      "ts": 999800,
+      "amount": 2000
+     },
+     {
+      "kind": "transfer",
+      "resource": "acct-1",
+      "ts": 999900,
+      "amount": 501
+     }
+    ],
+    "approvals": []
+   },
+   "action": {
+    "type": "transfer",
+    "subject": "alice",
+    "resource": "acct-1",
+    "params": {
+     "amount": 500
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "T23",
+   "note": "frozen account forbids otherwise-valid transfer",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "recipient_verified": true,
+     "account_frozen": true
+    },
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "transfer",
+    "subject": "alice",
+    "resource": "acct-1",
+    "params": {
+     "amount": 100
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "T24",
+   "note": "risk_score at cutoff (80) forbids",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "recipient_verified": true,
+     "account_frozen": false,
+     "risk_score": 80
+    },
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "transfer",
+    "subject": "alice",
+    "resource": "acct-1",
+    "params": {
+     "amount": 100
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "T25",
+   "note": "risk_score just below cutoff (79)",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "recipient_verified": true,
+     "account_frozen": false,
+     "risk_score": 79
+    },
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "transfer",
+    "subject": "alice",
+    "resource": "acct-1",
+    "params": {
+     "amount": 100
+    }
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "T26",
+   "note": "risk_score absent (optional field)",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "recipient_verified": true,
+     "account_frozen": false
+    },
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "transfer",
+    "subject": "alice",
+    "resource": "acct-1",
+    "params": {
+     "amount": 100
+    }
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "T27",
+   "note": "recipient not verified",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "recipient_verified": false,
+     "account_frozen": false
+    },
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "transfer",
+    "subject": "alice",
+    "resource": "acct-1",
+    "params": {
+     "amount": 100
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "T28",
+   "note": "action type with no rules -> default deny",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "recipient_verified": true,
+     "account_frozen": false
+    },
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "refund",
+    "subject": "alice",
+    "resource": "acct-1",
+    "params": {
+     "amount": 100
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "T29",
+   "note": "forbid overrides permit even with valid approval",
+   "state": {
+    "now": 1000000,
+    "facts": {
+     "recipient_verified": true,
+     "account_frozen": true
+    },
+    "history": [],
+    "approvals": [
+     {
+      "kind": "transfer_high_value",
+      "subject": "alice",
+      "resource": "acct-1",
+      "valid_from": 999000,
+      "valid_until": 1000001,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "transfer",
+    "subject": "alice",
+    "resource": "acct-1",
+    "params": {
+     "amount": 600
+    }
+   },
+   "expected": "DENY"
+  }
+ ]
+}

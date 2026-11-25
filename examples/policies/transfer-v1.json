@@ -1,0 +1,228 @@
+{
+  "ir_version": "1.0",
+  "policy_id": "transfer-v1",
+  "name": "Agent funds transfer",
+  "description": "Per-transfer and rolling 24h limits, verified recipient, approval above a threshold, forbid when frozen or high risk.",
+  "constants": {
+    "per_transfer_limit": 1000,
+    "daily_limit": 5000,
+    "day_seconds": 86400,
+    "high_value_threshold": 500,
+    "risk_cutoff": 80
+  },
+  "schema": {
+    "params": {
+      "amount": {
+        "type": "int",
+        "min": 0,
+        "max": 1000000
+      }
+    },
+    "facts": {
+      "recipient_verified": {
+        "type": "bool"
+      },
+      "account_frozen": {
+        "type": "bool"
+      },
+      "risk_score": {
+        "type": "int",
+        "min": 0,
+        "max": 100,
+        "optional": true
+      }
+    },
+    "event_fields": {
+      "amount": {
+        "type": "int",
+        "min": 0,
+        "max": 1000000
+      }
+    }
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "effect": "permit",
+      "action": "transfer",
+      "conditions": [
+        {
+          "op": "eq",
+          "args": [
+            {
+              "op": "ref",
+              "path": "state.facts.recipient_verified"
+            },
+            {
+              "op": "lit",
+              "value": true
+            }
+          ]
+        },
+        {
+          "op": "le",
+          "args": [
+            {
+              "op": "ref",
+              "path": "action.params.amount"
+            },
+            {
+              "op": "const",
+              "name": "per_transfer_limit"
+            }
+          ]
+        },
+        {
+          "op": "le",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "sum",
+                  "field": "amount",
+                  "where": {
+                    "op": "and",
+                    "args": [
+                      {
+                        "op": "eq",
+                        "args": [
+                          {
+                            "op": "ref",
+                            "path": "event.kind"
+                          },
+                          {
+                            "op": "lit",
+                            "value": "transfer"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "and",
+                        "args": [
+                          {
+                            "op": "gt",
+                            "args": [
+                              {
+                                "op": "ref",
+                                "path": "event.ts"
+                              },
+                              {
+                                "op": "sub",
+                                "args": [
+                                  {
+                                    "op": "ref",
+                                    "path": "state.now"
+                                  },
+                                  {
+                                    "op": "const",
+                                    "name": "day_seconds"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "op": "le",
+                            "args": [
+                              {
+                                "op": "ref",
+                                "path": "event.ts"
+                              },
+                              {
+                                "op": "ref",
+                                "path": "state.now"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "op": "ref",
+                  "path": "action.params.amount"
+                }
+              ]
+            },
+            {
+              "op": "const",
+              "name": "daily_limit"
+            }
+          ]
+        },
+        {
+          "op": "or",
+          "args": [
+            {
+              "op": "le",
+              "args": [
+                {
+                  "op": "ref",
+                  "path": "action.params.amount"
+                },
+                {
+                  "op": "const",
+                  "name": "high_value_threshold"
+                }
+              ]
+            },
+            {
+              "op": "approval_valid",
+              "kind": "transfer_high_value",
+              "bind": [
+                "subject",
+                "resource"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F1",
+      "effect": "forbid",
+      "action": "transfer",
+      "conditions": [
+        {
+          "op": "eq",
+          "args": [
+            {
+              "op": "ref",
+              "path": "state.facts.account_frozen"
+            },
+            {
+              "op": "lit",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "effect": "forbid",
+      "action": "transfer",
+      "conditions": [
+        {
+          "op": "present",
+          "path": "state.facts.risk_score"
+        },
+        {
+          "op": "ge",
+          "args": [
+            {
+              "op": "ref",
+              "path": "state.facts.risk_score"
+            },
+            {
+              "op": "const",
+              "name": "risk_cutoff"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

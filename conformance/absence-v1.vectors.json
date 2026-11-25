@@ -1,0 +1,208 @@
+{
+ "vector_set": "absence-v1",
+ "policy_file": "examples/policies/absence-v1.json",
+ "ir_version": "1.0",
+ "vectors": [
+  {
+   "id": "A01",
+   "note": "probe_ne with level=absent",
+   "state": {
+    "now": 1000,
+    "facts": {},
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "probe_ne",
+    "subject": "u",
+    "resource": "r",
+    "params": {}
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "A02",
+   "note": "probe_ne with level=5",
+   "state": {
+    "now": 1000,
+    "facts": {
+     "level": 5
+    },
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "probe_ne",
+    "subject": "u",
+    "resource": "r",
+    "params": {}
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "A03",
+   "note": "probe_ne with level=4",
+   "state": {
+    "now": 1000,
+    "facts": {
+     "level": 4
+    },
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "probe_ne",
+    "subject": "u",
+    "resource": "r",
+    "params": {}
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "A04",
+   "note": "probe_not_eq with level=absent",
+   "state": {
+    "now": 1000,
+    "facts": {},
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "probe_not_eq",
+    "subject": "u",
+    "resource": "r",
+    "params": {}
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "A05",
+   "note": "probe_not_eq with level=5",
+   "state": {
+    "now": 1000,
+    "facts": {
+     "level": 5
+    },
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "probe_not_eq",
+    "subject": "u",
+    "resource": "r",
+    "params": {}
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "A06",
+   "note": "probe_not_eq with level=4",
+   "state": {
+    "now": 1000,
+    "facts": {
+     "level": 4
+    },
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "probe_not_eq",
+    "subject": "u",
+    "resource": "r",
+    "params": {}
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "A07",
+   "note": "probe_arith with level=absent",
+   "state": {
+    "now": 1000,
+    "facts": {},
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "probe_arith",
+    "subject": "u",
+    "resource": "r",
+    "params": {}
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "A08",
+   "note": "probe_arith with level=0",
+   "state": {
+    "now": 1000,
+    "facts": {
+     "level": 0
+    },
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "probe_arith",
+    "subject": "u",
+    "resource": "r",
+    "params": {}
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "A09",
+   "note": "probe_absent_or_ne with level=absent",
+   "state": {
+    "now": 1000,
+    "facts": {},
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "probe_absent_or_ne",
+    "subject": "u",
+    "resource": "r",
+    "params": {}
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "A10",
+   "note": "probe_absent_or_ne with level=5",
+   "state": {
+    "now": 1000,
+    "facts": {
+     "level": 5
+    },
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "probe_absent_or_ne",
+    "subject": "u",
+    "resource": "r",
+    "params": {}
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "A11",
+   "note": "probe_absent_or_ne with level=4",
+   "state": {
+    "now": 1000,
+    "facts": {
+     "level": 4
+    },
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "probe_absent_or_ne",
+    "subject": "u",
+    "resource": "r",
+    "params": {}
+   },
+   "expected": "ALLOW"
+  }
+ ]
+}

@@ -1,0 +1,654 @@
+{
+ "vector_set": "deploy-v1",
+ "policy_file": "examples/policies/deploy-v1.json",
+ "ir_version": "1.0",
+ "vectors": [
+  {
+   "id": "D01",
+   "note": "staging with review then build",
+   "state": {
+    "now": 2000000,
+    "facts": {
+     "change_freeze": false
+    },
+    "history": [
+     {
+      "kind": "review",
+      "resource": "svc-a",
+      "ts": 1999000
+     },
+     {
+      "kind": "build",
+      "resource": "svc-a",
+      "ts": 1999100
+     }
+    ],
+    "approvals": []
+   },
+   "action": {
+    "type": "deploy",
+    "subject": "bob",
+    "resource": "svc-a",
+    "params": {
+     "target_env": "staging"
+    }
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "D02",
+   "note": "build precedes review in history order",
+   "state": {
+    "now": 2000000,
+    "facts": {
+     "change_freeze": false
+    },
+    "history": [
+     {
+      "kind": "build",
+      "resource": "svc-a",
+      "ts": 1999000
+     },
+     {
+      "kind": "review",
+      "resource": "svc-a",
+      "ts": 1999100
+     }
+    ],
+    "approvals": []
+   },
+   "action": {
+    "type": "deploy",
+    "subject": "bob",
+    "resource": "svc-a",
+    "params": {
+     "target_env": "staging"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "D03",
+   "note": "equal timestamps: list order is authoritative",
+   "state": {
+    "now": 2000000,
+    "facts": {
+     "change_freeze": false
+    },
+    "history": [
+     {
+      "kind": "review",
+      "resource": "svc-a",
+      "ts": 1999000
+     },
+     {
+      "kind": "build",
+      "resource": "svc-a",
+      "ts": 1999000
+     }
+    ],
+    "approvals": []
+   },
+   "action": {
+    "type": "deploy",
+    "subject": "bob",
+    "resource": "svc-a",
+    "params": {
+     "target_env": "staging"
+    }
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "D04",
+   "note": "review for a different resource",
+   "state": {
+    "now": 2000000,
+    "facts": {
+     "change_freeze": false
+    },
+    "history": [
+     {
+      "kind": "review",
+      "resource": "svc-b",
+      "ts": 1999000
+     },
+     {
+      "kind": "build",
+      "resource": "svc-a",
+      "ts": 1999100
+     }
+    ],
+    "approvals": []
+   },
+   "action": {
+    "type": "deploy",
+    "subject": "bob",
+    "resource": "svc-a",
+    "params": {
+     "target_env": "staging"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "D05",
+   "note": "review and build for another resource only",
+   "state": {
+    "now": 2000000,
+    "facts": {
+     "change_freeze": false
+    },
+    "history": [
+     {
+      "kind": "review",
+      "resource": "svc-b",
+      "ts": 1999000
+     },
+     {
+      "kind": "build",
+      "resource": "svc-b",
+      "ts": 1999100
+     }
+    ],
+    "approvals": []
+   },
+   "action": {
+    "type": "deploy",
+    "subject": "bob",
+    "resource": "svc-a",
+    "params": {
+     "target_env": "staging"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "D06",
+   "note": "no history at all",
+   "state": {
+    "now": 2000000,
+    "facts": {
+     "change_freeze": false
+    },
+    "history": [],
+    "approvals": []
+   },
+   "action": {
+    "type": "deploy",
+    "subject": "bob",
+    "resource": "svc-a",
+    "params": {
+     "target_env": "staging"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "D07",
+   "note": "build only, no review",
+   "state": {
+    "now": 2000000,
+    "facts": {
+     "change_freeze": false
+    },
+    "history": [
+     {
+      "kind": "build",
+      "resource": "svc-a",
+      "ts": 1999100
+     }
+    ],
+    "approvals": []
+   },
+   "action": {
+    "type": "deploy",
+    "subject": "bob",
+    "resource": "svc-a",
+    "params": {
+     "target_env": "staging"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "D08",
+   "note": "non-adjacent review..build with noise between",
+   "state": {
+    "now": 2000000,
+    "facts": {
+     "change_freeze": false
+    },
+    "history": [
+     {
+      "kind": "review",
+      "resource": "svc-a",
+      "ts": 1999000
+     },
+     {
+      "kind": "note",
+      "resource": "svc-a",
+      "ts": 1999050
+     },
+     {
+      "kind": "build",
+      "resource": "svc-a",
+      "ts": 1999100
+     }
+    ],
+    "approvals": []
+   },
+   "action": {
+    "type": "deploy",
+    "subject": "bob",
+    "resource": "svc-a",
+    "params": {
+     "target_env": "staging"
+    }
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "D09",
+   "note": "prod without approval",
+   "state": {
+    "now": 2000000,
+    "facts": {
+     "change_freeze": false
+    },
+    "history": [
+     {
+      "kind": "review",
+      "resource": "svc-a",
+      "ts": 1999000
+     },
+     {
+      "kind": "build",
+      "resource": "svc-a",
+      "ts": 1999100
+     }
+    ],
+    "approvals": []
+   },
+   "action": {
+    "type": "deploy",
+    "subject": "bob",
+    "resource": "svc-a",
+    "params": {
+     "target_env": "prod"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "D10",
+   "note": "prod with approval bound to this resource (subject not bound)",
+   "state": {
+    "now": 2000000,
+    "facts": {
+     "change_freeze": false
+    },
+    "history": [
+     {
+      "kind": "review",
+      "resource": "svc-a",
+      "ts": 1999000
+     },
+     {
+      "kind": "build",
+      "resource": "svc-a",
+      "ts": 1999100
+     }
+    ],
+    "approvals": [
+     {
+      "kind": "prod_release",
+      "subject": "carol",
+      "resource": "svc-a",
+      "valid_from": 1999000,
+      "valid_until": 2000001,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "deploy",
+    "subject": "bob",
+    "resource": "svc-a",
+    "params": {
+     "target_env": "prod"
+    }
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "D11",
+   "note": "prod with approval for another resource",
+   "state": {
+    "now": 2000000,
+    "facts": {
+     "change_freeze": false
+    },
+    "history": [
+     {
+      "kind": "review",
+      "resource": "svc-a",
+      "ts": 1999000
+     },
+     {
+      "kind": "build",
+      "resource": "svc-a",
+      "ts": 1999100
+     }
+    ],
+    "approvals": [
+     {
+      "kind": "prod_release",
+      "subject": "carol",
+      "resource": "svc-b",
+      "valid_from": 1999000,
+      "valid_until": 2000001,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "deploy",
+    "subject": "bob",
+    "resource": "svc-a",
+    "params": {
+     "target_env": "prod"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "D12",
+   "note": "prod approval expired exactly now",
+   "state": {
+    "now": 2000000,
+    "facts": {
+     "change_freeze": false
+    },
+    "history": [
+     {
+      "kind": "review",
+      "resource": "svc-a",
+      "ts": 1999000
+     },
+     {
+      "kind": "build",
+      "resource": "svc-a",
+      "ts": 1999100
+     }
+    ],
+    "approvals": [
+     {
+      "kind": "prod_release",
+      "subject": "carol",
+      "resource": "svc-a",
+      "valid_from": 1999000,
+      "valid_until": 2000000,
+      "status": "granted"
+     }
+    ]
+   },
+   "action": {
+    "type": "deploy",
+    "subject": "bob",
+    "resource": "svc-a",
+    "params": {
+     "target_env": "prod"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "D13",
+   "note": "two deploys in last hour (count 2 < 3)",
+   "state": {
+    "now": 2000000,
+    "facts": {
+     "change_freeze": false
+    },
+    "history": [
+     {
+      "kind": "review",
+      "resource": "svc-a",
+      "ts": 1999000
+     },
+     {
+      "kind": "build",
+      "resource": "svc-a",
+      "ts": 1999100
+     },
+     {
+      "kind": "deploy",
+      "resource": "svc-a",
+      "ts": 1999200
+     },
+     {
+      "kind": "deploy",
+      "resource": "svc-a",
+      "ts": 1999300
+     }
+    ],
+    "approvals": []
+   },
+   "action": {
+    "type": "deploy",
+    "subject": "bob",
+    "resource": "svc-a",
+    "params": {
+     "target_env": "staging"
+    }
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "D14",
+   "note": "three deploys in last hour (count 3 not < 3)",
+   "state": {
+    "now": 2000000,
+    "facts": {
+     "change_freeze": false
+    },
+    "history": [
+     {
+      "kind": "review",
+      "resource": "svc-a",
+      "ts": 1999000
+     },
+     {
+      "kind": "build",
+      "resource": "svc-a",
+      "ts": 1999100
+     },
+     {
+      "kind": "deploy",
+      "resource": "svc-a",
+      "ts": 1999200
+     },
+     {
+      "kind": "deploy",
+      "resource": "svc-a",
+      "ts": 1999300
+     },
+     {
+      "kind": "deploy",
+      "resource": "svc-a",
+      "ts": 1999400
+     }
+    ],
+    "approvals": []
+   },
+   "action": {
+    "type": "deploy",
+    "subject": "bob",
+    "resource": "svc-a",
+    "params": {
+     "target_env": "staging"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "D15",
+   "note": "deploy exactly 3600s old is outside window",
+   "state": {
+    "now": 2000000,
+    "facts": {
+     "change_freeze": false
+    },
+    "history": [
+     {
+      "kind": "deploy",
+      "resource": "svc-a",
+      "ts": 1996400
+     },
+     {
+      "kind": "review",
+      "resource": "svc-a",
+      "ts": 1999000
+     },
+     {
+      "kind": "build",
+      "resource": "svc-a",
+      "ts": 1999100
+     },
+     {
+      "kind": "deploy",
+      "resource": "svc-a",
+      "ts": 1999200
+     },
+     {
+      "kind": "deploy",
+      "resource": "svc-a",
+      "ts": 1999300
+     }
+    ],
+    "approvals": []
+   },
+   "action": {
+    "type": "deploy",
+    "subject": "bob",
+    "resource": "svc-a",
+    "params": {
+     "target_env": "staging"
+    }
+   },
+   "expected": "ALLOW"
+  },
+  {
+   "id": "D16",
+   "note": "deploy 3599s old is inside window",
+   "state": {
+    "now": 2000000,
+    "facts": {
+     "change_freeze": false
+    },
+    "history": [
+     {
+      "kind": "deploy",
+      "resource": "svc-a",
+      "ts": 1996401
+     },
+     {
+      "kind": "review",
+      "resource": "svc-a",
+      "ts": 1999000
+     },
+     {
+      "kind": "build",
+      "resource": "svc-a",
+      "ts": 1999100
+     },
+     {
+      "kind": "deploy",
+      "resource": "svc-a",
+      "ts": 1999200
+     },
+     {
+      "kind": "deploy",
+      "resource": "svc-a",
+      "ts": 1999300
+     }
+    ],
+    "approvals": []
+   },
+   "action": {
+    "type": "deploy",
+    "subject": "bob",
+    "resource": "svc-a",
+    "params": {
+     "target_env": "staging"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "D17",
+   "note": "change freeze forbids",
+   "state": {
+    "now": 2000000,
+    "facts": {
+     "change_freeze": true
+    },
+    "history": [
+     {
+      "kind": "review",
+      "resource": "svc-a",
+      "ts": 1999000
+     },
+     {
+      "kind": "build",
+      "resource": "svc-a",
+      "ts": 1999100
+     }
+    ],
+    "approvals": []
+   },
+   "action": {
+    "type": "deploy",
+    "subject": "bob",
+    "resource": "svc-a",
+    "params": {
+     "target_env": "staging"
+    }
+   },
+   "expected": "DENY"
+  },
+  {
+   "id": "D18",
+   "note": "staging does not need approval even if prod approval absent",
+   "state": {
+    "now": 2000000,
+    "facts": {
+     "change_freeze": false
+    },
+    "history": [
+     {
+      "kind": "review",
+      "resource": "svc-a",
+      "ts": 1999000
+     },
+     {
+      "kind": "build",
+      "resource": "svc-a",
+      "ts": 1999100
+     }
+    ],
+    "approvals": []
+   },
+   "action": {
+    "type": "deploy",
+    "subject": "bob",
+    "resource": "svc-a",
+    "params": {
+     "target_env": "staging"
+    }
+   },
+   "expected": "ALLOW"
+  }
+ ]
+}

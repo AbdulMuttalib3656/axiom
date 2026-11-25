@@ -1,0 +1,59 @@
+{
+  "ir_version": "1.0",
+  "policy_id": "read-small-v1",
+  "name": "Tiny read policy (exhaustive-enumeration smoke policy)",
+  "description": "Small enough to enumerate exhaustively: member and level <= 2.",
+  "constants": {
+    "max_level": 2
+  },
+  "schema": {
+    "params": {
+      "level": {
+        "type": "int",
+        "min": 0,
+        "max": 3
+      }
+    },
+    "facts": {
+      "member": {
+        "type": "bool"
+      }
+    },
+    "event_fields": {}
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "effect": "permit",
+      "action": "read",
+      "conditions": [
+        {
+          "op": "eq",
+          "args": [
+            {
+              "op": "ref",
+              "path": "state.facts.member"
+            },
+            {
+              "op": "lit",
+              "value": true
+            }
+          ]
+        },
+        {
+          "op": "le",
+          "args": [
+            {
+              "op": "ref",
+              "path": "action.params.level"
+            },
+            {
+              "op": "const",
+              "name": "max_level"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
