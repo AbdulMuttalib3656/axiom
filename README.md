@@ -3,7 +3,7 @@
 **Differential testing for authorization policies.** AXIOM finds the cases where an authorization implementation (Open Policy Agent, a gateway rule, your own service code) decides ALLOW/DENY differently from the written policy, and shrinks each one to a small, reproducible witness.
 
 [![ci](https://github.com/AbdulMuttalib3656/axiom/actions/workflows/ci.yml/badge.svg)](https://github.com/AbdulMuttalib3656/axiom/actions/workflows/ci.yml)
-![python](https://img.shields.io/badge/python-3.11%2B-3776ab) ![react](https://img.shields.io/badge/react-18-61dafb) ![opa](https://img.shields.io/badge/Open%20Policy%20Agent-1.22-7d9199) ![tests](https://img.shields.io/badge/tests-242%20passing-2ea44f)
+![python](https://img.shields.io/badge/python-3.11%2B-3776ab) ![react](https://img.shields.io/badge/react-18-61dafb) ![opa](https://img.shields.io/badge/Open%20Policy%20Agent-1.22-7d9199) ![tests](https://img.shields.io/badge/tests-242%20passing-2ea44f) ![license](https://img.shields.io/badge/license-MIT-blue)
 
 Authorization rules are written once and implemented several times. Bugs hide at the boundaries: `<=` versus `<`, an approval accepted at its exact expiry second, a rolling window that includes the edge event, two identical events counted once. Example-based tests rarely probe these systematically. AXIOM generates boundary-directed cases from the policy itself, runs every implementation against an independent reference oracle, and reports each disagreement with its direction (*over-permissive* or *over-restrictive*).
 
@@ -209,3 +209,7 @@ The manifest (`benchmarks/MANIFEST.json`) is frozen and hash-checked. A mismatch
 ## Tech stack
 
 Python 3.11+ · FastAPI · Uvicorn · SQLite (WAL) · jsonschema · httpx · Hypothesis and pytest · React 18 · TypeScript 5 · Vite · TanStack Query · Vitest · Playwright · Open Policy Agent · Docker · GitHub Actions.
+
+## License
+
+[MIT](LICENSE) © 2026 Abdul Muttalib
