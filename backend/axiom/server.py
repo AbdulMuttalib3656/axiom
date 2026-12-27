@@ -23,6 +23,7 @@ def preflight() -> list[str]:
 
 def serve() -> None:
     for n in preflight(): print(f"note: {n}", file=sys.stderr)
+    print(f"starting axiom on {config.bind_host()}:{config.port()} allowed_hosts={sorted(config.allowed_server_hosts())}", file=sys.stderr, flush=True)
     import uvicorn
     uvicorn.run("axiom.api.app:create_app", factory=True, host=config.bind_host(), port=config.port(), log_level="warning",
                 proxy_headers=True, forwarded_allow_ips=os.environ.get("AXIOM_FORWARDED_ALLOW_IPS", "127.0.0.1"),

@@ -38,7 +38,7 @@ def reports_dir() -> Path:
     return Path(p) if p else ROOT / "data" / "reports"
 
 def port() -> int:
-    return int(os.environ.get("AXIOM_PORT", "8000"))
+    return int(os.environ.get("AXIOM_PORT") or os.environ.get("PORT") or "8000")
 
 def allowed_adapter_hosts() -> list[str]:
     extra = [h.strip() for h in os.environ.get("AXIOM_ADAPTER_ALLOWED_HOSTS", "").split(",") if h.strip()]
@@ -46,8 +46,12 @@ def allowed_adapter_hosts() -> list[str]:
 
 def allowed_server_hosts() -> set[str]:
     """Host-header values the API accepts (DNS-rebinding defence). Loopback always; add more with AXIOM_ALLOWED_HOSTS
-    (comma-separated hostnames or IPs, without port), e.g. when binding to 0.0.0.0 inside a container."""
+    (comma-separated hostnames or IPs, without port), e.g. when binding to 0.0.0.0 inside a container.
+    On Render, RENDER_EXTERNAL_HOSTNAME is also included automatically when set."""
     extra = {h.strip().lower() for h in os.environ.get("AXIOM_ALLOWED_HOSTS", "").split(",") if h.strip()}
+    render_host = os.environ.get("RENDER_EXTERNAL_HOSTNAME", "").strip().lower()
+    if render_host:
+        extra.add(render_host)
     return {"127.0.0.1", "localhost", "::1", "[::1]"} | extra
 
 def bind_host() -> str:

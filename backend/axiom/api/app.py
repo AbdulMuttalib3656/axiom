@@ -78,7 +78,9 @@ def create_app(db_path: str | Path | None = None, testing: bool = False) -> Fast
         t0 = time.perf_counter()
         rid = request.headers.get("x-request-id") or uuid.uuid4().hex[:12]
         try:
-            if _host_only(request.headers.get("host", "")) not in allowed_hosts:
+            host_hdr = request.headers.get("host", "")
+            if _host_only(host_hdr) not in allowed_hosts:
+                log.warning("host_not_allowed host=%r path=%s", host_hdr[:120], request.url.path[:120])
                 return err_response(ApiError("host_not_allowed", "Host header is not allowed"))
             if not authorized(request):
                 return JSONResponse({"error": {"code": "unauthorized", "message": "Authentication required.", "details": []}}, status_code=401,
@@ -191,7 +193,7 @@ def create_app(db_path: str | Path | None = None, testing: bool = False) -> Fast
 
     dist = config.ROOT / "frontend" / "dist"
     if dist.is_dir():
-        @app.get("/{full_path:path}", include_in_schema=False)
+        @app.api_route("/{full_path:path}", methods=["GET", "HEAD"], include_in_schema=False)
         async def spa(full_path: str):
             if full_path.startswith("api/"): raise ApiError("not_found", "Not found.")
             f = (dist / full_path).resolve()
