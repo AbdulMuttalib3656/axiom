@@ -3,11 +3,14 @@
 **Differential testing for authorization policies.** AXIOM finds the cases where an authorization implementation (Open Policy Agent, a gateway rule, your own service code) decides ALLOW/DENY differently from the written policy, and shrinks each one to a small, reproducible witness.
 
 [![ci](https://github.com/AbdulMuttalib3656/axiom/actions/workflows/ci.yml/badge.svg)](https://github.com/AbdulMuttalib3656/axiom/actions/workflows/ci.yml)
+[![live demo](https://img.shields.io/badge/live%20demo-Render-0b6b63)](https://axiom-vhk5.onrender.com/)
 ![python](https://img.shields.io/badge/python-3.11%2B-3776ab) ![react](https://img.shields.io/badge/react-18-61dafb) ![opa](https://img.shields.io/badge/Open%20Policy%20Agent-1.22-7d9199) ![tests](https://img.shields.io/badge/tests-242%20passing-2ea44f) ![license](https://img.shields.io/badge/license-MIT-blue)
 
 Authorization rules are written once and implemented several times. Bugs hide at the boundaries: `<=` versus `<`, an approval accepted at its exact expiry second, a rolling window that includes the edge event, two identical events counted once. Example-based tests rarely probe these systematically. AXIOM generates boundary-directed cases from the policy itself, runs every implementation against an independent reference oracle, and reports each disagreement with its direction (*over-permissive* or *over-restrictive*).
 
 ## Demo
+
+**[Try the live demo](https://axiom-vhk5.onrender.com/)** *(hosted on Render's free tier — first load may take ~50–90 s to wake up, and saved runs reset on restart).*
 
 [![AXIOM run summary: real Open Policy Agent agrees with the policy, a hand-written Rego version allows 26 requests it should deny](docs/media/run.png)](docs/media/axiom-demo.mp4)
 
