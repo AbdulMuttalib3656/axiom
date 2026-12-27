@@ -8,6 +8,7 @@ WORKDIR /ui
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY frontend/ ./
+COPY examples/ /examples/
 RUN npx vite build
 
 # ---- OPA binary (static build) for the OPA/Rego adapter
